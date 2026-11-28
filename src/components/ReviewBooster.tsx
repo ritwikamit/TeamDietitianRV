@@ -42,7 +42,6 @@ export function ReviewBooster() {
   const [lang, setLang] = useState<ReviewLang>('hi')
   const [reviewText, setReviewText] = useState('')
   const [loading, setLoading] = useState(false)
-  const [engineUsed, setEngineUsed] = useState<'ai' | 'offline' | null>(null)
   const [copied, setCopied] = useState(false)
   const [listening, setListening] = useState(false)
   const [recentReviews, setRecentReviews] = useState<string[]>([])
@@ -102,7 +101,6 @@ export function ReviewBooster() {
 
       const next = data.review.toLowerCase()
       setRecentReviews((prev) => [...prev.slice(-6), next])
-      setEngineUsed('ai')
       streamTypewriter(next)
     } catch {
       window.clearTimeout(timeoutId)
@@ -111,7 +109,6 @@ export function ReviewBooster() {
           ? devanagariToLatin(reviewText.trim()).toLowerCase()
           : generateOfflineHumanReview(lang)
       setRecentReviews((prev) => [...prev.slice(-6), fallback])
-      setEngineUsed('offline')
       streamTypewriter(fallback)
     } finally {
       setLoading(false)
@@ -154,7 +151,6 @@ export function ReviewBooster() {
     let textToCopy = reviewText.trim().toLowerCase()
     if (!textToCopy) {
       textToCopy = generateOfflineHumanReview(lang)
-      setEngineUsed('offline')
       setReviewText(textToCopy)
     }
     copyToClipboardRobust(textToCopy)
@@ -270,7 +266,6 @@ export function ReviewBooster() {
             onClick={() => {
               setReviewText('')
               setCopied(false)
-              setEngineUsed(null)
             }}
             aria-label="Reset review"
             className="p-2.5 border border-white/20 text-white/60 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
@@ -289,13 +284,6 @@ export function ReviewBooster() {
           COPY &amp; POST ON GOOGLE <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
-
-      {engineUsed && (
-        <p className="font-mono text-[11px] text-white/50">
-          ENGINE: {engineUsed === 'ai' ? 'OPENROUTER AI (VERCEL)' : 'LOCAL HYBRID FALLBACK'} · 100% UNIQUE &amp;
-          LOWERCASE
-        </p>
-      )}
     </div>
   )
 }
