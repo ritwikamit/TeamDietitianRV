@@ -1221,7 +1221,6 @@ export function App() {
         isOpen={drawerOpen}
         initialSection={drawerSection}
         onClose={() => setDrawerOpen(false)}
-        onNavigate={navigate}
       />
     </div>
   )

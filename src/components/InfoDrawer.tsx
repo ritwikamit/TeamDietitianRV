@@ -10,7 +10,6 @@ interface InfoDrawerProps {
   isOpen: boolean
   initialSection?: DrawerSection
   onClose: () => void
-  onNavigate?: (target: string) => void
 }
 
 const MENU_ITEMS: DrawerSection[] = ['SERVICES', 'GOAL EXPLORER', 'INSIGHTS', 'ABOUT', 'FAQ', "LET'S WORK"]
@@ -81,7 +80,7 @@ const SOCIAL_LINKS = {
     'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
 }
 
-export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onNavigate }: InfoDrawerProps) {
+export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDrawerProps) {
   const [section, setSection] = useState<DrawerSection>(initialSection)
   const [selectedGoal, setSelectedGoal] = useState(SERVICES[0].id)
   const [interest, setInterest] = useState('everyday-nutrition')
