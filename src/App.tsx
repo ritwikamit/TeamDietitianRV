@@ -430,11 +430,11 @@ export function App() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => openDrawer('MENU')}
-              className="md:hidden font-mono text-xs tracking-widest uppercase px-3 py-2 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] cursor-pointer"
+              className="md:hidden font-mono text-[11px] tracking-widest uppercase px-2.5 py-2 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] cursor-pointer"
             >
               MENU
             </button>
@@ -442,9 +442,9 @@ export function App() {
               href={WHATSAPP_DIRECT}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase px-4 py-2.5 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors"
+              className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs tracking-widest uppercase px-3 sm:px-4 py-2 sm:py-2.5 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors"
             >
-              <WhatsAppIcon className="w-4 h-4" />
+              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               ENQUIRE
             </a>
           </div>
@@ -452,8 +452,8 @@ export function App() {
       </header>
 
       {/* SECTION 1: Hero */}
-      <section id="top" className="relative min-h-screen overflow-hidden flex flex-col justify-center pt-20">
-        <div className="pointer-events-auto absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[88vh] sm:h-[92vh] md:h-[96vh] lg:h-[100vh] w-full max-w-5xl flex items-end justify-center px-2">
+      <section id="top" className="relative min-h-[100svh] overflow-hidden flex flex-col justify-center pt-16 sm:pt-20">
+        <div className="pointer-events-auto absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[74svh] sm:h-[88vh] md:h-[96vh] lg:h-[100vh] w-full max-w-5xl flex items-end justify-center px-2">
           <img
             src="/images/trans.webp"
             alt="Ranbir Virk, Team Dieticial"
@@ -462,19 +462,19 @@ export function App() {
           />
         </div>
 
-        <main className="relative z-20 flex-1 flex flex-col items-center justify-center px-4 text-center pointer-events-none">
+        <main className="relative z-20 flex-1 flex flex-col items-center justify-center px-4 text-center pointer-events-none pb-12 sm:pb-0">
           <h1 className="font-display uppercase leading-[0.88] tracking-tight select-none">
-            <span className="block text-stroke-white text-[17px] sm:text-[32px] md:text-[50px] lg:text-[70px]">
+            <span className="block text-stroke-white text-[22px] sm:text-[36px] md:text-[52px] lg:text-[70px]">
               BETTER EATING. HEALTHIER
             </span>
-            <span className="block text-[#CCFF00] text-[50px] sm:text-[90px] md:text-[135px] lg:text-[180px]">
+            <span className="block text-[#CCFF00] text-[56px] sm:text-[96px] md:text-[135px] lg:text-[180px]">
               <ScrambleText text={ROTATING_WORDS[wordIndex]} />
             </span>
           </h1>
 
           <p
             key={bioKey}
-            className="mt-6 max-w-xl text-sm sm:text-base text-white/90 font-sans leading-relaxed bg-[#030014]/55 backdrop-blur-[2px] px-4 py-2 rounded"
+            className="mt-4 sm:mt-6 max-w-[92vw] sm:max-w-xl text-xs sm:text-base text-white/90 font-sans leading-relaxed bg-[#030014]/60 backdrop-blur-[2px] px-3.5 sm:px-4 py-2 rounded"
           >
             {BIO_TEXT.split('').map((char, index) => (
               <motion.span
@@ -490,7 +490,7 @@ export function App() {
         </main>
 
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 overflow-hidden pb-1">
-          <div className="animate-marquee whitespace-nowrap font-display text-5xl sm:text-7xl md:text-8xl uppercase tracking-wider text-stroke-marquee">
+          <div className="animate-marquee whitespace-nowrap font-display text-4xl sm:text-7xl md:text-8xl uppercase tracking-wider text-stroke-marquee">
             <span className="pr-8">RANBIR VIRK // TEAM DIETICIAL // NUTRITION, ONE DAY AT A TIME //</span>
             <span className="pr-8" aria-hidden="true">
               RANBIR VIRK // TEAM DIETICIAL // NUTRITION, ONE DAY AT A TIME //
@@ -500,7 +500,7 @@ export function App() {
       </section>
 
       {/* SECTION 2: About & Philosophy */}
-      <section id="about" className="relative z-20 max-w-6xl mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+      <section id="about" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <div className="overflow-hidden border border-white/15 bg-black/40 aspect-[4/3]">
@@ -595,13 +595,13 @@ export function App() {
       </section>
 
       {/* SECTION 2.5: Auto-Playing Informative & Diet Videos */}
-      <section id="videos" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10 space-y-14">
+      <section id="videos" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10 space-y-12">
         <div>
           <BlurReveal>
             <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02 // INFORMATIVE VIDEOS</p>
-            <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">NUTRITION INSIGHTS IN MOTION.</h2>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">NUTRITION INSIGHTS IN MOTION.</h2>
           </BlurReveal>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
             {INFORMATIVE_VIDEOS.map((v) => (
               <AutoPlayVideoCard key={v.id} src={`/videos/opt/${v.id}.mp4`} label={v.label} />
             ))}
@@ -610,8 +610,8 @@ export function App() {
 
         <div>
           <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02B // DIET VIDEOS</p>
-          <h3 className="font-display text-3xl md:text-5xl uppercase mt-2">PRACTICAL MEAL GUIDES.</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+          <h3 className="font-display text-2xl sm:text-3xl md:text-5xl uppercase mt-2">PRACTICAL MEAL GUIDES.</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 sm:mt-8">
             {DIET_VIDEOS.map((v) => (
               <AutoPlayVideoCard key={v.id} src={`/videos/opt/${v.id}.mp4`} label={v.label} />
             ))}
@@ -620,21 +620,21 @@ export function App() {
       </section>
 
       {/* SECTION 2.75: Client Transformations Carousel */}
-      <section id="transformations" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <BlurReveal className="mb-12">
+      <section id="transformations" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10">
+        <BlurReveal className="mb-8 sm:mb-12">
           <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02C // CLIENT TRANSFORMATIONS</p>
-          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">REAL PEOPLE. REAL RESULTS.</h2>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">REAL PEOPLE. REAL RESULTS.</h2>
           <p className="text-white/65 mt-2 text-sm">
             1000+ clients helped with sustainable, psychology-based nutrition.
           </p>
         </BlurReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch border border-white/15 bg-black/40 p-5 sm:p-6 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch border border-white/15 bg-black/40 p-4 sm:p-6 md:p-8">
           <div className="lg:col-span-5">
             {activeSlide.type === 'video' ? (
               <AutoPlayVideoCard src={`/transformations/opt/${activeSlide.id}.mp4`} label={activeSlide.tag} />
             ) : (
-              <div className="relative aspect-[9/16] bg-[#030014] border border-white/15 overflow-hidden">
+              <div className="relative aspect-[4/5] sm:aspect-[9/16] max-h-[420px] sm:max-h-none bg-[#030014] border border-white/15 overflow-hidden">
                 <img
                   src={`/transformations/${activeSlide.id}.webp`}
                   alt={activeSlide.title}
@@ -730,10 +730,10 @@ export function App() {
       </section>
 
       {/* SECTION 3: Interactive Goal Explorer */}
-      <section id="goals" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <BlurReveal className="mb-12">
+      <section id="goals" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10">
+        <BlurReveal className="mb-8 sm:mb-12">
           <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02 // GOAL EXPLORER</p>
-          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">WHAT WOULD YOU LIKE TO WORK ON?</h2>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">WHAT WOULD YOU LIKE TO WORK ON?</h2>
           <p className="text-white/65 mt-2 text-sm">Pick a topic to explore. You can always change your mind.</p>
         </BlurReveal>
 
@@ -787,10 +787,10 @@ export function App() {
       </section>
 
       {/* SECTION 4: Services + 3-Step Process */}
-      <section id="services" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <BlurReveal className="mb-12">
+      <section id="services" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10">
+        <BlurReveal className="mb-8 sm:mb-12">
           <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">03 // SERVICES &amp; PROCESS</p>
-          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">FIND AN APPROACH THAT FEELS RIGHT FOR YOU.</h2>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">FIND AN APPROACH THAT FEELS RIGHT FOR YOU.</h2>
         </BlurReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -827,11 +827,11 @@ export function App() {
       </section>
 
       {/* SECTION 5: Insights Journal */}
-      <section id="insights" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <section id="insights" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
           <BlurReveal>
             <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">04 // INSIGHTS JOURNAL</p>
-            <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">A LITTLE FOOD FOR THOUGHT.</h2>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">A LITTLE FOOD FOR THOUGHT.</h2>
           </BlurReveal>
 
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter insights">
@@ -881,12 +881,12 @@ export function App() {
       </section>
 
       {/* SECTION 6: Consultation Enquiry -> WhatsApp Redirect */}
-      <section id="contact" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section id="contact" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
             <BlurReveal>
               <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">06 // CONSULTATION ENQUIRY</p>
-              <h2 className="font-display text-4xl md:text-6xl uppercase leading-[0.95] mt-2">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase leading-[0.95] mt-2">
                 LET&apos;S START WITH A CONVERSATION.
               </h2>
             </BlurReveal>
@@ -1220,7 +1220,13 @@ export function App() {
         </div>
       )}
 
-      <InfoDrawer key={drawerSection} isOpen={drawerOpen} initialSection={drawerSection} onClose={() => setDrawerOpen(false)} />
+      <InfoDrawer
+        key={drawerSection}
+        isOpen={drawerOpen}
+        initialSection={drawerSection}
+        onClose={() => setDrawerOpen(false)}
+        onNavigate={navigate}
+      />
     </div>
   )
 }

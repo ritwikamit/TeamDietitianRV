@@ -10,6 +10,7 @@ interface InfoDrawerProps {
   isOpen: boolean
   initialSection?: DrawerSection
   onClose: () => void
+  onNavigate?: (target: string) => void
 }
 
 const MENU_ITEMS: DrawerSection[] = ['SERVICES', 'GOAL EXPLORER', 'INSIGHTS', 'ABOUT', 'FAQ', "LET'S WORK"]
@@ -80,7 +81,7 @@ const SOCIAL_LINKS = {
     'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
 }
 
-export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDrawerProps) {
+export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onNavigate }: InfoDrawerProps) {
   const [section, setSection] = useState<DrawerSection>(initialSection)
   const [selectedGoal, setSelectedGoal] = useState(SERVICES[0].id)
   const [interest, setInterest] = useState('everyday-nutrition')
@@ -167,28 +168,65 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDra
 
             <div className="p-6 md:p-10 flex-1">
               {section === 'MENU' && (
-                <nav aria-label="Drawer sections" className="flex flex-col divide-y divide-white/10">
-                  {MENU_ITEMS.map((item, idx) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => {
-                        setSubmittedUrl(null)
-                        setError(null)
-                        setSection(item)
+                <div className="space-y-8">
+                  <nav aria-label="Quick page links" className="grid grid-cols-2 gap-2.5">
+                    {[
+                      { label: 'ABOUT', href: '#about' },
+                      { label: 'VIDEOS', href: '#videos' },
+                      { label: 'TRANSFORMATIONS', href: '#transformations' },
+                      { label: 'GOALS', href: '#goals' },
+                      { label: 'SERVICES', href: '#services' },
+                      { label: 'INSIGHTS', href: '#insights' },
+                      { label: 'LOCATION', href: '#location' },
+                      { label: 'FAQ', href: '#faq' },
+                    ].map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => onClose()}
+                        className="px-3.5 py-2.5 border border-white/15 font-mono text-xs tracking-wider text-white/85 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                    <a
+                      href="/review"
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault()
+                          onClose()
+                          onNavigate('/review')
+                        }
                       }}
-                      className="group flex items-center justify-between py-5 text-left cursor-pointer"
+                      className="col-span-2 px-3.5 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold tracking-wider text-center hover:bg-white transition-colors"
                     >
-                      <span className="font-display text-3xl md:text-5xl tracking-wide group-hover:text-[#CCFF00] transition-colors">
-                        {item}
-                      </span>
-                      <span className="font-mono text-xs text-white/50 group-hover:text-[#CCFF00] flex items-center gap-2">
-                        0{idx + 1}
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </button>
-                  ))}
-                </nav>
+                      LEAVE A GOOGLE REVIEW →
+                    </a>
+                  </nav>
+
+                  <nav aria-label="Drawer sections" className="flex flex-col divide-y divide-white/10">
+                    {MENU_ITEMS.map((item, idx) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => {
+                          setSubmittedUrl(null)
+                          setError(null)
+                          setSection(item)
+                        }}
+                        className="group flex items-center justify-between py-4 text-left cursor-pointer"
+                      >
+                        <span className="font-display text-3xl sm:text-4xl tracking-wide group-hover:text-[#CCFF00] transition-colors">
+                          {item}
+                        </span>
+                        <span className="font-mono text-xs text-white/50 group-hover:text-[#CCFF00] flex items-center gap-2">
+                          0{idx + 1}
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </button>
+                    ))}
+                  </nav>
+                </div>
               )}
 
               {section === 'SERVICES' && (

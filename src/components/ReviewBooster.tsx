@@ -150,7 +150,7 @@ export function ReviewBooster() {
   }
 
   return (
-    <div className="border border-white/15 bg-[#333333]/50 backdrop-blur-md p-6 sm:p-8 md:p-10 space-y-6">
+    <div className="border border-white/15 bg-[#333333]/50 backdrop-blur-md p-4 sm:p-8 md:p-10 space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Star Rating */}
         <div className="flex items-center gap-1.5" role="group" aria-label="Select star rating">
@@ -270,7 +270,7 @@ export function ReviewBooster() {
         <button
           type="button"
           onClick={handlePostToGoogle}
-          className="inline-flex items-center gap-2 px-5 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
         >
           COPY &amp; POST ON GOOGLE <ExternalLink className="w-3.5 h-3.5" />
         </button>
