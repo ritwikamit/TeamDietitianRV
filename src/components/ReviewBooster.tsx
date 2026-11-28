@@ -9,7 +9,7 @@ import {
 } from '../utils/reviewEngine'
 
 const GOOGLE_MAPS_REVIEW_URL =
-  'https://www.google.com/search?q=Team+Dietitian+Ranbir+Virk+Chandigarh#lrd=0x390fef7bb6d35225:0x5d5db922e57fd765,3'
+  'https://www.google.com/maps/place/Team+Dietitian+Ranbir+Virk/@30.6776756,76.7238973,17z/data=!3m1!4b1!4m6!3m5!1s0x390fef7bb6d35225:0x5d5db922e57fd765!8m2!3d30.6776756!4d76.7238973!16s%2Fg%2F11w_nbyhc9'
 
 type SpeechRec = {
   lang: string
@@ -134,7 +134,7 @@ export function ReviewBooster() {
     setListening(true)
   }
 
-  const handlePostToGoogle = () => {
+  const handleCopyBeforeOpen = () => {
     let textToCopy = reviewText.trim().toLowerCase()
     if (!textToCopy) {
       textToCopy = generateOfflineHumanReview(lang)
@@ -143,7 +143,6 @@ export function ReviewBooster() {
     }
     copyToClipboardRobust(textToCopy)
     setCopied(true)
-    window.open(GOOGLE_MAPS_REVIEW_URL, '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -264,13 +263,15 @@ export function ReviewBooster() {
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={handlePostToGoogle}
+        <a
+          href={GOOGLE_MAPS_REVIEW_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={handleCopyBeforeOpen}
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
         >
           COPY &amp; POST ON GOOGLE <ExternalLink className="w-3.5 h-3.5" />
-        </button>
+        </a>
       </div>
 
       {engineUsed && (
