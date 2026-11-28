@@ -1086,8 +1086,8 @@ export function App() {
 
       {/* Redesigned Footer */}
       <footer className="relative z-20 border-t border-white/10 bg-[#030014]/95 py-12">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <a href="#top">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <a href="#top" className="-ml-1 sm:ml-0 self-start">
             <BrandLogo size="footer" />
           </a>
 
