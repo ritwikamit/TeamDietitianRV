@@ -453,12 +453,12 @@ export function App() {
 
       {/* SECTION 1: Hero */}
       <section id="top" className="relative min-h-[100svh] overflow-hidden flex flex-col justify-center pt-16 sm:pt-20">
-        <div className="pointer-events-auto absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[74svh] sm:h-[88vh] md:h-[96vh] lg:h-[100vh] w-full max-w-5xl flex items-end justify-center px-2">
+        <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-10 h-[92svh] sm:h-[92vh] md:h-[96vh] lg:h-[100vh] w-full sm:max-w-5xl sm:left-1/2 sm:-translate-x-1/2 flex items-end justify-center">
           <img
             src="/images/trans.webp"
             alt="Ranbir Virk, Team Dieticial"
             fetchPriority="high"
-            className="h-full max-w-full w-auto object-contain object-bottom brightness-95 grayscale contrast-125 drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)] hover:scale-[1.04] transition-transform duration-700 ease-out"
+            className="h-full w-full sm:w-auto object-cover object-top sm:object-contain sm:object-bottom brightness-95 grayscale contrast-125 drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)] hover:scale-[1.04] transition-transform duration-700 ease-out"
           />
         </div>
 
