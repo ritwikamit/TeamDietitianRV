@@ -9,6 +9,7 @@ import { InfoDrawer, type DrawerSection } from './components/InfoDrawer'
 import { LegalModal, type LegalDocType } from './components/LegalModal'
 import { ParticleBackground } from './components/ParticleBackground'
 import { Preloader } from './components/Preloader'
+import { ReviewBooster } from './components/ReviewBooster'
 import { ScrollToTop } from './components/ScrollToTop'
 import { FacebookIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './components/SocialIcons'
 import { buildWhatsAppUrl, WHATSAPP_DIRECT } from './utils/whatsapp'
@@ -341,6 +342,9 @@ export function App() {
             </a>
             <a href="#faq" className="text-white/70 hover:text-[#CCFF00] transition-colors">
               FAQ
+            </a>
+            <a href="#reviews" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              REVIEWS
             </a>
           </nav>
 
@@ -964,7 +968,20 @@ export function App() {
         </div>
       </section>
 
-      {/* SECTION 7: Location Map */}
+      {/* SECTION 7: Hybrid AI Google Review Booster */}
+      <section id="reviews" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <BlurReveal className="mb-10">
+          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">07 // CLIENT FEEDBACK</p>
+          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">SHARE YOUR EXPERIENCE.</h2>
+          <p className="text-white/65 mt-2 text-sm">
+            Generate or speak your honest review in English or Hinglish, then copy &amp; post directly to Google.
+          </p>
+        </BlurReveal>
+
+        <ReviewBooster />
+      </section>
+
+      {/* SECTION 8: Location Map */}
       <section id="location" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <BlurReveal>

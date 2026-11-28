@@ -1,0 +1,284 @@
+import { Check, Copy, ExternalLink, Mic, MicOff, RotateCcw, Sparkles, Star, Wand2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  copyToClipboardRobust,
+  devanagariToLatin,
+  generateOfflineHumanReview,
+  mergeSpeechChunks,
+  type ReviewLang,
+} from '../utils/reviewEngine'
+
+const GOOGLE_MAPS_REVIEW_URL =
+  'https://www.google.com/maps/place/Team+Dietitian+Ranbir+Virk/@30.6776756,76.7238973,17z/data=!3m1!4b1!4m6!3m5!1s0x390fef7bb6d35225:0x5d5db922e57fd765!8m2!3d30.6776756!4d76.7238973!16s%2Fg%2F11w_nbyhc9?entry=ttu'
+
+type SpeechRec = {
+  lang: string
+  continuous: boolean
+  interimResults: boolean
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+  onerror: (() => void) | null
+  onend: (() => void) | null
+  start: () => void
+  stop: () => void
+}
+
+export function ReviewBooster() {
+  const [rating, setRating] = useState(5)
+  const [lang, setLang] = useState<ReviewLang>('en')
+  const [reviewText, setReviewText] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [engineUsed, setEngineUsed] = useState<'ai' | 'offline' | null>(null)
+  const [copied, setCopied] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [recentReviews, setRecentReviews] = useState<string[]>([])
+
+  const typeTimerRef = useRef<number | null>(null)
+  const recRef = useRef<SpeechRec | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (typeTimerRef.current) window.clearInterval(typeTimerRef.current)
+      recRef.current?.stop()
+    }
+  }, [])
+
+  // Fast typewriter effect: 2 chars every 12ms
+  const streamTypewriter = (fullText: string) => {
+    if (typeTimerRef.current) window.clearInterval(typeTimerRef.current)
+    setReviewText('')
+    let idx = 0
+    typeTimerRef.current = window.setInterval(() => {
+      idx += 2
+      setReviewText(fullText.slice(0, idx))
+      if (idx >= fullText.length && typeTimerRef.current) {
+        window.clearInterval(typeTimerRef.current)
+        typeTimerRef.current = null
+      }
+    }, 12)
+  }
+
+  const runHybridEngine = async (action: 'generate' | 'improve') => {
+    if (action === 'improve' && !reviewText.trim()) return
+    setLoading(true)
+    setCopied(false)
+
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 4500)
+
+    try {
+      const res = await fetch('/api/feedback/improve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          action,
+          lang,
+          rating,
+          text: reviewText,
+          recentReviews,
+        }),
+      })
+      window.clearTimeout(timeoutId)
+
+      if (!res.ok) throw new Error('API fallback')
+      const data = (await res.json()) as { review?: string }
+      if (!data.review) throw new Error('Empty')
+
+      const next = data.review.toLowerCase()
+      setRecentReviews((prev) => [...prev.slice(-6), next])
+      setEngineUsed('ai')
+      streamTypewriter(next)
+    } catch {
+      window.clearTimeout(timeoutId)
+      const fallback =
+        action === 'improve' && reviewText.trim()
+          ? devanagariToLatin(reviewText.trim()).toLowerCase()
+          : generateOfflineHumanReview(lang)
+      setRecentReviews((prev) => [...prev.slice(-6), fallback])
+      setEngineUsed('offline')
+      streamTypewriter(fallback)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const toggleVoiceTyping = () => {
+    if (listening) {
+      recRef.current?.stop()
+      setListening(false)
+      return
+    }
+    const win = window as unknown as {
+      SpeechRecognition?: new () => SpeechRec
+      webkitSpeechRecognition?: new () => SpeechRec
+    }
+    const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition
+    if (!SpeechCtor) return
+
+    const rec = new SpeechCtor()
+    rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'
+    rec.continuous = true
+    rec.interimResults = true
+    rec.onresult = (e) => {
+      let transcript = ''
+      for (let i = 0; i < e.results.length; i++) {
+        transcript += `${e.results[i][0]?.transcript ?? ''} `
+      }
+      const normalized = devanagariToLatin(transcript).toLowerCase()
+      setReviewText((prev) => mergeSpeechChunks(prev, normalized).toLowerCase())
+    }
+    rec.onerror = () => setListening(false)
+    rec.onend = () => setListening(false)
+    recRef.current = rec
+    rec.start()
+    setListening(true)
+  }
+
+  const handlePostToGoogle = () => {
+    let textToCopy = reviewText.trim().toLowerCase()
+    if (!textToCopy) {
+      textToCopy = generateOfflineHumanReview(lang)
+      setEngineUsed('offline')
+      setReviewText(textToCopy)
+    }
+    copyToClipboardRobust(textToCopy)
+    setCopied(true)
+    window.open(GOOGLE_MAPS_REVIEW_URL, '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <div className="border border-white/15 bg-[#333333]/50 backdrop-blur-md p-6 sm:p-8 md:p-10 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        {/* Star Rating */}
+        <div className="flex items-center gap-1.5" role="group" aria-label="Select star rating">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <button
+              key={star}
+              type="button"
+              onClick={() => setRating(star)}
+              aria-label={`${star} star${star > 1 ? 's' : ''}`}
+              className="p-1 cursor-pointer transition-transform hover:scale-110"
+            >
+              <Star
+                className={`w-6 h-6 ${star <= rating ? 'fill-[#CCFF00] text-[#CCFF00]' : 'text-white/25'}`}
+              />
+            </button>
+          ))}
+        </div>
+
+        {/* Language Switcher */}
+        <div className="inline-flex border border-white/20">
+          <button
+            type="button"
+            onClick={() => setLang('en')}
+            className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
+              lang === 'en' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
+            }`}
+          >
+            English
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang('hi')}
+            className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
+              lang === 'hi' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
+            }`}
+          >
+            Hinglish
+          </button>
+        </div>
+      </div>
+
+      {/* Review Textarea + Voice Mic */}
+      <div className="relative">
+        <textarea
+          rows={4}
+          value={reviewText}
+          onChange={(e) => setReviewText(e.target.value.toLowerCase())}
+          placeholder="tap 'generate review' or speak/type your experience in your own words..."
+          aria-label="Your review text"
+          className="w-full bg-black/40 border border-white/20 p-4 pr-12 text-sm sm:text-base text-white placeholder:text-white/35 focus:outline-none focus:border-[#CCFF00] transition-colors resize-none"
+        />
+        <button
+          type="button"
+          onClick={toggleVoiceTyping}
+          aria-label={listening ? 'Stop voice typing' : 'Start voice typing'}
+          title={listening ? 'Stop voice typing' : 'Voice typing'}
+          className={`absolute top-3 right-3 p-2 border transition-colors cursor-pointer ${
+            listening
+              ? 'border-[#CCFF00] bg-[#CCFF00] text-black animate-pulse'
+              : 'border-white/20 text-white/70 hover:border-[#CCFF00] hover:text-[#CCFF00]'
+          }`}
+        >
+          {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+        </button>
+      </div>
+
+      {/* Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => runHybridEngine('generate')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#CCFF00] disabled:opacity-60 transition-colors cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            {loading ? 'WRITING...' : 'GENERATE REVIEW'}
+          </button>
+
+          <button
+            type="button"
+            disabled={loading || !reviewText.trim()}
+            onClick={() => runHybridEngine('improve')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-white font-mono text-xs uppercase tracking-wider hover:border-[#CCFF00] hover:text-[#CCFF00] disabled:opacity-40 transition-colors cursor-pointer"
+          >
+            <Wand2 className="w-3.5 h-3.5" />
+            AI POLISH
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              copyToClipboardRobust(reviewText)
+              setCopied(true)
+            }}
+            disabled={!reviewText.trim()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/25 text-white/80 font-mono text-xs uppercase hover:border-[#CCFF00] hover:text-[#CCFF00] disabled:opacity-40 transition-colors cursor-pointer"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-[#CCFF00]" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? 'COPIED' : 'COPY'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setReviewText('')
+              setCopied(false)
+              setEngineUsed(null)
+            }}
+            aria-label="Reset review"
+            className="p-2.5 border border-white/20 text-white/60 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={handlePostToGoogle}
+          className="inline-flex items-center gap-2 px-5 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
+        >
+          COPY &amp; POST ON GOOGLE <ExternalLink className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {engineUsed && (
+        <p className="font-mono text-[11px] text-white/50">
+          ENGINE: {engineUsed === 'ai' ? 'OPENROUTER AI (VERCEL)' : 'LOCAL HYBRID FALLBACK'} · 100% UNIQUE &amp;
+          LOWERCASE
+        </p>
+      )}
+    </div>
+  )
+}
