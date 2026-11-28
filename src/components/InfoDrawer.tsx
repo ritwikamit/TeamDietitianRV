@@ -191,13 +191,9 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onNavigat
                     ))}
                     <a
                       href="/review"
-                      onClick={(e) => {
-                        if (onNavigate) {
-                          e.preventDefault()
-                          onClose()
-                          onNavigate('/review')
-                        }
-                      }}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => onClose()}
                       className="col-span-2 px-3.5 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold tracking-wider text-center hover:bg-white transition-colors"
                     >
                       LEAVE A GOOGLE REVIEW →

@@ -143,10 +143,7 @@ export function ReviewBooster() {
     }
     copyToClipboardRobust(textToCopy)
     setCopied(true)
-    const win = window.open(GOOGLE_MAPS_REVIEW_URL, '_blank', 'noopener,noreferrer')
-    if (!win) {
-      window.location.href = GOOGLE_MAPS_REVIEW_URL
-    }
+    window.open(GOOGLE_MAPS_REVIEW_URL, '_blank', 'noopener,noreferrer')
   }
 
   return (

@@ -420,10 +420,8 @@ export function App() {
             </a>
             <a
               href="/review"
-              onClick={(e) => {
-                e.preventDefault()
-                navigate('/review')
-              }}
+              target="_blank"
+              rel="noreferrer"
               className="text-white/70 hover:text-[#CCFF00] transition-colors"
             >
               REVIEWS
@@ -1145,10 +1143,8 @@ export function App() {
           <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] text-white/60">
             <a
               href="/review"
-              onClick={(e) => {
-                e.preventDefault()
-                navigate('/review')
-              }}
+              target="_blank"
+              rel="noreferrer"
               className="text-[#CCFF00] hover:underline"
             >
               Leave a Review
