@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#CCFF00" />
+  <!-- Minimal geometric R -->
+  <path
+    d="M15 44V20H25.5C29.5 20 32 22.3 32 26C32 29.4 29.8 31.6 26.2 32L32.5 44"
+    stroke="#030014"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Minimal geometric V -->
+  <path
+    d="M37 20L44 44L51 20"
+    stroke="#030014"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,15 @@
+export const WHATSAPP_NUMBER = '917766833773'
+export const WHATSAPP_DIRECT =
+  "https://wa.me/917766833773?text=Hello%20Team%20Dieticial%2C%20I'd%20like%20to%20know%20more%20about%20your%20nutrition%20consultation%20options."
+
+export function buildWhatsAppUrl(name: string, contact: string, interest: string) {
+  const labelMap: Record<string, string> = {
+    'everyday-nutrition': 'Everyday nutrition',
+    'weight-management': 'Weight management',
+    'fitness-nutrition': 'Fitness nutrition',
+    'not-sure': 'Not sure yet',
+  }
+  const topic = labelMap[interest] ?? interest
+  const text = `Hello Team Dieticial, I'd like to know more about your nutrition consultation options.\nName: ${name}\nContact: ${contact}\nInterest: ${topic}`
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+}

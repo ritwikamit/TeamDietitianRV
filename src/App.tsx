@@ -1,0 +1,1084 @@
+import { motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, ExternalLink, MapPin, Phone, X } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { AutoPlayVideoCard } from './components/AutoPlayVideoCard'
+import { BlurReveal } from './components/BlurReveal'
+import { BrandLogo } from './components/BrandLogo'
+import { CookieBanner } from './components/CookieBanner'
+import { InfoDrawer, type DrawerSection } from './components/InfoDrawer'
+import { LegalModal, type LegalDocType } from './components/LegalModal'
+import { ParticleBackground } from './components/ParticleBackground'
+import { Preloader } from './components/Preloader'
+import { ScrollToTop } from './components/ScrollToTop'
+import { FacebookIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './components/SocialIcons'
+import { buildWhatsAppUrl, WHATSAPP_DIRECT } from './utils/whatsapp'
+
+const ROTATING_WORDS = ['EVERYDAY', 'BALANCE', 'STRONGER'] as const
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+const BIO_TEXT =
+  "Healthy eating doesn't have to mean giving up everything you enjoy. Explore nutrition guidance that fits real life, and take your next step towards habits you can keep."
+
+type ServiceId = 'everyday-nutrition' | 'weight-management' | 'fitness-nutrition'
+type InsightFilter = 'ALL' | 'EVERYDAY MEALS' | 'HABITS' | 'ROUTINES'
+
+const SERVICES = [
+  {
+    id: 'everyday-nutrition' as ServiceId,
+    tag: '01 // EVERYDAY ROUTINES',
+    title: 'EVERYDAY NUTRITION',
+    goalPrompt: 'Make food choices feel a little simpler.',
+    summary:
+      'A practical starting point for people looking to make more balanced food choices and build routines around everyday life.',
+    details:
+      'Focuses on realistic meal structure around home-cooked Indian food, work hours, and family schedules—without rigid rules.',
+  },
+  {
+    id: 'weight-management' as ServiceId,
+    tag: '02 // BALANCED APPROACH',
+    title: 'WEIGHT MANAGEMENT',
+    goalPrompt: 'Explore a balanced approach without quick-fix promises.',
+    summary:
+      'Explore food habits and realistic goals in a supportive setting. No promises of a particular weight or timeline.',
+    details:
+      'Built around sustainable portions, mindful eating, and consistent daily habits rather than crash diets or temporary restrictions.',
+  },
+  {
+    id: 'fitness-nutrition' as ServiceId,
+    tag: '03 // ACTIVE LIFESTYLE',
+    title: 'FITNESS NUTRITION',
+    goalPrompt: 'Learn how eating habits can fit alongside an active routine.',
+    summary:
+      'Explore how food choices, meal routines and activity can work together to support an active lifestyle.',
+    details:
+      'Supports everyday energy and recovery around walking, strength training, or active routines using familiar foods.',
+  },
+]
+
+const STEPS = [
+  { num: '01', title: 'SAY HELLO', desc: 'Tell us how you would like to be contacted on WhatsApp.' },
+  { num: '02', title: 'TALK THROUGH YOUR GOALS', desc: 'Discuss your routine and what you would like to work on during a consultation.' },
+  { num: '03', title: 'FIND YOUR NEXT STEP', desc: 'Explore suitable options with Ranbir Virk that fit your everyday life.' },
+]
+
+const INSIGHTS = [
+  {
+    id: 'balanced-meal',
+    category: 'EVERYDAY MEALS' as const,
+    readTime: '3 MIN READ',
+    title: 'BUILDING A BALANCED INDIAN MEAL',
+    excerpt: 'How dal, roti or rice, sabzi, paneer or curd, and fresh salad come together without overcomplicating your kitchen.',
+    body: 'A balanced meal does not require exotic ingredients. Pairing a familiar protein source like dal, paneer, curd, or eggs with seasonal vegetables, whole grains, and mindful portions creates steady energy that fits right into your home routine.',
+  },
+  {
+    id: 'busy-days',
+    category: 'ROUTINES' as const,
+    readTime: '4 MIN READ',
+    title: 'PLANNING MEALS FOR BUSY DAYS',
+    excerpt: 'Simple prep habits that keep workday breakfasts and lunches realistic when your schedule is packed.',
+    body: 'When workdays get hectic, skipping meals often leads to rushed convenience choices later. Keeping a few staple ingredients prepped—soaked oats, washed greens, or portioned paneer—makes a balanced breakfast or packed lunch take minutes.',
+  },
+  {
+    id: 'nutrition-advice',
+    category: 'HABITS' as const,
+    readTime: '3 MIN READ',
+    title: 'MAKING SENSE OF NUTRITION ADVICE',
+    excerpt: 'Why extreme rules rarely last, and how to focus on consistency over perfection.',
+    body: 'Conflicting nutrition trends can make everyday eating feel exhausting. Instead of chasing short-term restrictions, focus on repeatable habits you can maintain across workdays, weekends, and family meals.',
+  },
+  {
+    id: 'fit-routine',
+    category: 'HABITS' as const,
+    readTime: '3 MIN READ',
+    title: 'CREATING HABITS THAT FIT YOUR ROUTINE',
+    excerpt: 'You do not have to change everything overnight. Start with one choice that feels achievable today.',
+    body: 'Lasting progress comes from small, manageable adjustments—like adding a serving of vegetables to lunch, staying hydrated through the afternoon, or setting a consistent meal rhythm that respects your workday.',
+  },
+]
+
+const FAQS = [
+  { q: 'How do I get started?', a: 'Send an enquiry through the WhatsApp form below. The team can explain the available options and next steps.' },
+  { q: 'Do I need to choose a service first?', a: 'No. You can select "Not sure yet" when you enquire.' },
+  { q: 'Are online consultations available?', a: 'Please get in touch on WhatsApp (+91 77668 33773) to confirm current consultation options.' },
+  { q: 'How much does a consultation cost?', a: 'Contact the team via WhatsApp for current consultation options and pricing.' },
+  { q: 'Is this website a substitute for medical advice?', a: 'No. Website information is general education and is not a diagnosis or a replacement for care from your healthcare professional.' },
+]
+
+const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/fit.ranbir/',
+  facebook: 'https://www.facebook.com/profile.php?id=61571903441272&ref=PROFILE_EDIT_xav_ig_profile_page_web#',
+  threads: 'https://www.threads.com/@fit.ranbir',
+  googleForm:
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
+  phone: 'tel:+917766833773',
+}
+
+const INFORMATIVE_VIDEOS = [
+  { id: 'DZ92-rfhpDi', label: 'Informative // 01' },
+  { id: 'DaDYX9CBNEg', label: 'Informative // 02' },
+  { id: 'DcNlwj9Rl_h', label: 'Informative // 03' },
+  { id: 'DfuQX11BmvY', label: 'Informative // 04' },
+]
+
+const DIET_VIDEOS = [
+  { id: 'Dac6tvUMt-f', label: 'Diet Guide // 01' },
+  { id: 'DaaYOvgtoGg', label: 'Diet Guide // 02' },
+  { id: 'DZ91BiKtSgc', label: 'Diet Guide // 03' },
+]
+
+const TRANSFORMATION_SLIDES = [
+  {
+    id: 'Da4U8QEx4Ep',
+    type: 'video' as const,
+    tag: '01 // TRANSFORMATION REEL',
+    title: 'PSYCHOLOGY-BASED FAT LOSS IN ACTION',
+    focus: 'Sustainable Routine & Mindful Eating',
+    summary:
+      'Consistent home-cooked meals, realistic portion awareness, and mindset shifts that stick without crash dieting.',
+    highlights: ['Home-cooked Indian meals', 'Zero extreme restrictions', 'Long-term habit building'],
+    url: 'https://www.instagram.com/reel/Da4U8QEx4Ep/',
+  },
+  {
+    id: 'BbE5pLlgBFg',
+    type: 'post' as const,
+    tag: '02 // CLIENT JOURNEY',
+    title: 'SUSTAINABLE LIFESTYLE SHIFT',
+    focus: 'Everyday Nutrition & Consistency',
+    summary:
+      'Built around simple daily meal structure and steady progress rather than temporary quick-fix plans.',
+    highlights: ['Balanced daily portions', 'Workday meal planning', 'Practical food swaps'],
+    url: 'https://www.instagram.com/p/BbE5pLlgBFg/',
+  },
+  {
+    id: 'BbMWznTgSOA',
+    type: 'post' as const,
+    tag: '03 // CLIENT JOURNEY',
+    title: 'REAL FOOD, REAL PROGRESS',
+    focus: 'Balanced Meals Without Deprivation',
+    summary:
+      'Demonstrating how familiar Indian staples support sustainable fat loss when paired with the right routine.',
+    highlights: ['No favorite foods cut out', 'Clear weekly check-ins', 'Sustainable energy levels'],
+    url: 'https://www.instagram.com/p/BbMWznTgSOA/',
+  },
+  {
+    id: 'BpG9IvYAspK',
+    type: 'post' as const,
+    tag: '04 // CLIENT JOURNEY',
+    title: 'HABIT-FIRST TRANSFORMATION',
+    focus: 'Mindset & Portion Awareness',
+    summary:
+      'Focused on breaking the start-over cycle through psychology-based coaching and realistic daily habits.',
+    highlights: ['Psychology-based approach', 'Flexible social eating', 'Steady routine adherence'],
+    url: 'https://www.instagram.com/p/BpG9IvYAspK/',
+  },
+  {
+    id: 'DFpuvXLNQTN',
+    type: 'post' as const,
+    tag: '05 // CLIENT JOURNEY',
+    title: 'BUSY SCHEDULE, BALANCED ROUTINE',
+    focus: 'Practical Workday Nutrition',
+    summary:
+      'Structured around packed workdays with simple prep habits and zero complicated recipes.',
+    highlights: ['Quick breakfast routines', 'Balanced lunchboxes', 'Stress-free tracking'],
+    url: 'https://www.instagram.com/p/DFpuvXLNQTN/',
+  },
+  {
+    id: 'DcgvCbJmVQH',
+    type: 'post' as const,
+    tag: '06 // CLIENT JOURNEY',
+    title: 'CONFIDENT, LASTING WELLBEING',
+    focus: 'Long-Term Maintenance',
+    summary:
+      'Building confidence around food choices so healthy habits stay effortless long after the initial goal.',
+    highlights: ['Sustainable maintenance', '1-on-1 guidance', 'Real-life flexibility'],
+    url: 'https://www.instagram.com/p/DcgvCbJmVQH/',
+  },
+]
+
+function ScrambleText({ text }: { text: string }) {
+  const [display, setDisplay] = useState(text)
+
+  useEffect(() => {
+    let frame = 0
+    const totalFrames = 18
+    const id = window.setInterval(() => {
+      frame += 1
+      const resolvedCount = Math.floor((frame / totalFrames) * text.length)
+      const next = text
+        .split('')
+        .map((char, idx) => (idx < resolvedCount ? char : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]))
+        .join('')
+      setDisplay(next)
+      if (frame >= totalFrames) {
+        window.clearInterval(id)
+        setDisplay(text)
+      }
+    }, 35)
+    return () => window.clearInterval(id)
+  }, [text])
+
+  return <span>{display}</span>
+}
+
+export function App() {
+  const [wordIndex, setWordIndex] = useState(0)
+  const [bioKey, setBioKey] = useState(0)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [drawerSection, setDrawerSection] = useState<DrawerSection>('MENU')
+  const [navVisible, setNavVisible] = useState(true)
+
+  const [selectedGoal, setSelectedGoal] = useState<ServiceId>('everyday-nutrition')
+  const [transformIdx, setTransformIdx] = useState(0)
+  const [insightFilter, setInsightFilter] = useState<InsightFilter>('ALL')
+  const [activeArticle, setActiveArticle] = useState<(typeof INSIGHTS)[number] | null>(null)
+  const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null)
+  const [openFaq, setOpenFaq] = useState<number | null>(0)
+
+  const [name, setName] = useState('')
+  const [contact, setContact] = useState('')
+  const [interest, setInterest] = useState<string>('everyday-nutrition')
+  const [consent, setConsent] = useState(false)
+  const [formError, setFormError] = useState<string | null>(null)
+  const [submittedUrl, setSubmittedUrl] = useState<string | null>(null)
+
+  useEffect(() => {
+    const wordTimer = window.setInterval(() => setWordIndex((p) => (p + 1) % ROTATING_WORDS.length), 4000)
+    const bioTimer = window.setInterval(() => setBioKey((p) => p + 1), 7000)
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveArticle(null)
+        setLegalDoc(null)
+      }
+    }
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const currentY = window.scrollY
+      const inHero = currentY < window.innerHeight * 0.75
+      if (inHero) {
+        setNavVisible(true)
+      } else if (currentY > lastY + 4) {
+        setNavVisible(false)
+      } else if (currentY < lastY - 4) {
+        setNavVisible(true)
+      }
+      lastY = currentY
+    }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.clearInterval(wordTimer)
+      window.clearInterval(bioTimer)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  const activeGoal = SERVICES.find((s) => s.id === selectedGoal) ?? SERVICES[0]
+  const activeSlide = TRANSFORMATION_SLIDES[transformIdx]
+  const filteredInsights = insightFilter === 'ALL' ? INSIGHTS : INSIGHTS.filter((i) => i.category === insightFilter)
+
+  const openDrawer = (section: DrawerSection) => {
+    setDrawerSection(section)
+    setDrawerOpen(true)
+  }
+
+  const jumpToEnquiry = (serviceId: string) => {
+    setInterest(serviceId)
+    setSubmittedUrl(null)
+    setFormError(null)
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!name.trim()) return setFormError('Enter your name.')
+    const c = contact.trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) && !/^[+\d\s()-]{7,}$/.test(c)) {
+      return setFormError('Enter a valid email address or phone number.')
+    }
+    if (!consent) return setFormError('Please confirm that we may contact you.')
+    setFormError(null)
+    const waUrl = buildWhatsAppUrl(name.trim(), c, interest)
+    setSubmittedUrl(waUrl)
+    window.open(waUrl, '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <div className="relative min-h-screen bg-[#030014] text-white font-sans overflow-x-hidden">
+      <Preloader />
+      <ParticleBackground />
+
+      {/* Transparent Auto-Hiding Header */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 bg-transparent transition-transform duration-300 ${
+          navVisible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
+        <div className="px-4 sm:px-6 md:px-12 py-4 sm:py-5 flex items-center justify-between gap-2">
+          <a href="#top" aria-label="Ranbir Virk Home">
+            <BrandLogo />
+          </a>
+
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest">
+            <a href="#about" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              ABOUT
+            </a>
+            <a href="#videos" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              VIDEOS
+            </a>
+            <a href="#transformations" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              TRANSFORMATIONS
+            </a>
+            <a href="#goals" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              GOALS
+            </a>
+            <a href="#services" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              SERVICES
+            </a>
+            <a href="#insights" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              INSIGHTS
+            </a>
+            <a href="#faq" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+              FAQ
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => openDrawer('MENU')}
+              className="md:hidden font-mono text-xs tracking-widest uppercase px-3 py-2 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] cursor-pointer"
+            >
+              MENU
+            </button>
+            <a
+              href={WHATSAPP_DIRECT}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase px-4 py-2.5 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              ENQUIRE
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* SECTION 1: Hero */}
+      <section id="top" className="relative min-h-screen overflow-hidden flex flex-col justify-center pt-20">
+        <div className="pointer-events-auto absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[88vh] sm:h-[92vh] md:h-[96vh] lg:h-[100vh] w-full max-w-5xl flex items-end justify-center px-2">
+          <img
+            src="/images/trans.png"
+            alt="Ranbir Virk, Team Dieticial"
+            className="h-full max-w-full w-auto object-contain object-bottom brightness-95 grayscale contrast-125 drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)] hover:scale-[1.04] transition-transform duration-700 ease-out"
+          />
+        </div>
+
+        <main className="relative z-20 flex-1 flex flex-col items-center justify-center px-4 text-center pointer-events-none">
+          <h1 className="font-display uppercase leading-[0.88] tracking-tight select-none">
+            <span className="block text-stroke-white text-[17px] sm:text-[32px] md:text-[50px] lg:text-[70px]">
+              BETTER EATING. HEALTHIER
+            </span>
+            <span className="block text-[#CCFF00] text-[50px] sm:text-[90px] md:text-[135px] lg:text-[180px]">
+              <ScrambleText text={ROTATING_WORDS[wordIndex]} />
+            </span>
+          </h1>
+
+          <p
+            key={bioKey}
+            className="mt-6 max-w-xl text-sm sm:text-base text-white/90 font-sans leading-relaxed bg-[#030014]/55 backdrop-blur-[2px] px-4 py-2 rounded"
+          >
+            {BIO_TEXT.split('').map((char, index) => (
+              <motion.span
+                key={`${bioKey}-${index}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: index * 0.02, duration: 0.05 }}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </p>
+        </main>
+
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 overflow-hidden pb-1">
+          <div className="animate-marquee whitespace-nowrap font-display text-5xl sm:text-7xl md:text-8xl uppercase tracking-wider text-stroke-marquee">
+            <span className="pr-8">RANBIR VIRK // TEAM DIETICIAL // NUTRITION, ONE DAY AT A TIME //</span>
+            <span className="pr-8" aria-hidden="true">
+              RANBIR VIRK // TEAM DIETICIAL // NUTRITION, ONE DAY AT A TIME //
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: About & Philosophy */}
+      <section id="about" className="relative z-20 max-w-6xl mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden border border-white/15 bg-black/40 aspect-[4/3]">
+              <img
+                src="/images/indian-meal.jpg"
+                alt="Balanced home-style Indian meal with dal, roti, rice, paneer, vegetables, salad, and curd"
+                loading="lazy"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 space-y-6">
+            <BlurReveal>
+              <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">01 // DIETITIAN RANBIR VIRK</p>
+              <h2 className="font-display text-4xl md:text-6xl uppercase leading-[0.95] mt-2">
+                FOOD SHOULD FIT YOUR LIFE, NOT THE OTHER WAY AROUND.
+              </h2>
+            </BlurReveal>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div className="border border-white/15 bg-black/40 p-3">
+                <p className="font-display text-2xl text-[#CCFF00]">1000+</p>
+                <p className="font-mono text-[11px] text-white/70 uppercase">Clients Helped</p>
+              </div>
+              <div className="border border-white/15 bg-black/40 p-3">
+                <p className="font-display text-lg text-white">SUSTAINABLE</p>
+                <p className="font-mono text-[11px] text-white/70 uppercase">Weight Loss</p>
+              </div>
+              <div className="border border-white/15 bg-black/40 p-3">
+                <p className="font-display text-lg text-white">PSYCHOLOGY</p>
+                <p className="font-mono text-[11px] text-white/70 uppercase">Based Fat Loss</p>
+              </div>
+            </div>
+            <p className="text-white/80 leading-relaxed">
+              Between work, family and everything else, looking after yourself can feel like another thing on the to-do
+              list. Start with small, realistic changes. Find an approach to food that feels manageable, enjoyable and
+              right for your routine.
+            </p>
+            <p className="inline-flex items-center gap-2 font-mono text-xs text-white/70">
+              <MapPin className="w-4 h-4 text-[#CCFF00]" /> CHANDIGARH, INDIA
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={SOCIAL_LINKS.googleForm}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-4 py-2.5 bg-[#CCFF00] text-black hover:bg-white transition-colors"
+              >
+                BOOK FREE ONLINE CONSULTATION <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 border border-white/20 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4" /> INSTAGRAM
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 border border-white/20 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+              >
+                <FacebookIcon className="w-4 h-4" /> FACEBOOK
+              </a>
+              <a
+                href={WHATSAPP_DIRECT}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 border border-[#CCFF00]/60 text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4" /> WHATSAPP
+              </a>
+              <a
+                href={SOCIAL_LINKS.phone}
+                className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 border border-white/20 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5" /> +91 77668 33773
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2.5: Auto-Playing Informative & Diet Videos */}
+      <section id="videos" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10 space-y-14">
+        <div>
+          <BlurReveal>
+            <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02 // INFORMATIVE VIDEOS</p>
+            <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">NUTRITION INSIGHTS IN MOTION.</h2>
+          </BlurReveal>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            {INFORMATIVE_VIDEOS.map((v) => (
+              <AutoPlayVideoCard key={v.id} src={`/videos/${v.id}.mp4`} label={v.label} />
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02B // DIET VIDEOS</p>
+          <h3 className="font-display text-3xl md:text-5xl uppercase mt-2">PRACTICAL MEAL GUIDES.</h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+            {DIET_VIDEOS.map((v) => (
+              <AutoPlayVideoCard key={v.id} src={`/videos/${v.id}.mp4`} label={v.label} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2.75: Client Transformations Carousel */}
+      <section id="transformations" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <BlurReveal className="mb-12">
+          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02C // CLIENT TRANSFORMATIONS</p>
+          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">REAL PEOPLE. REAL RESULTS.</h2>
+          <p className="text-white/65 mt-2 text-sm">
+            1000+ clients helped with sustainable, psychology-based nutrition.
+          </p>
+        </BlurReveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch border border-white/15 bg-black/40 p-5 sm:p-6 md:p-8">
+          <div className="lg:col-span-5">
+            {activeSlide.type === 'video' ? (
+              <AutoPlayVideoCard src={`/transformations/${activeSlide.id}.mp4`} label={activeSlide.tag} />
+            ) : (
+              <div className="relative aspect-[9/16] bg-[#030014] border border-white/15 overflow-hidden">
+                <img
+                  src={`/transformations/${activeSlide.id}.jpg`}
+                  alt={activeSlide.title}
+                  className="w-full h-full object-contain bg-black"
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-6 py-2">
+            <div className="space-y-4">
+              <span className="font-mono text-xs text-[#CCFF00] uppercase tracking-widest">{activeSlide.tag}</span>
+              <h3 className="font-display text-3xl md:text-5xl uppercase leading-tight">{activeSlide.title}</h3>
+              <p className="font-mono text-xs text-white/65 uppercase tracking-wider">
+                FOCUS: <span className="text-white">{activeSlide.focus}</span>
+              </p>
+              <p className="text-white/80 text-base md:text-lg leading-relaxed">{activeSlide.summary}</p>
+
+              <ul className="space-y-2 pt-2">
+                {activeSlide.highlights.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-sm text-white/80 font-mono">
+                    <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-4 space-y-5">
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={activeSlide.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-xs px-5 py-3 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+                >
+                  VIEW ORIGINAL POST <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.googleForm}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-5 py-3 bg-[#CCFF00] text-black hover:bg-white transition-colors"
+                >
+                  BOOK FREE CONSULTATION <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              {/* Dots on left, Prev/Next Arrows below right of the box */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/10">
+                <div className="flex items-center gap-2">
+                  {TRANSFORMATION_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-label={`Go to transformation ${idx + 1}`}
+                      onClick={() => setTransformIdx(idx)}
+                      className={`h-1.5 transition-all cursor-pointer ${
+                        idx === transformIdx ? 'w-8 bg-[#CCFF00]' : 'w-3 bg-white/25 hover:bg-white/50'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2.5 ml-auto">
+                  <span className="font-mono text-xs text-white/60 mr-1">
+                    0{transformIdx + 1} / 0{TRANSFORMATION_SLIDES.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Previous transformation"
+                    onClick={() =>
+                      setTransformIdx((prev) => (prev - 1 + TRANSFORMATION_SLIDES.length) % TRANSFORMATION_SLIDES.length)
+                    }
+                    className="p-2.5 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next transformation"
+                    onClick={() => setTransformIdx((prev) => (prev + 1) % TRANSFORMATION_SLIDES.length)}
+                    className="p-2.5 border border-[#CCFF00] bg-[#CCFF00] text-black hover:bg-white transition-colors cursor-pointer"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: Interactive Goal Explorer */}
+      <section id="goals" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <BlurReveal className="mb-12">
+          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02 // GOAL EXPLORER</p>
+          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">WHAT WOULD YOU LIKE TO WORK ON?</h2>
+          <p className="text-white/65 mt-2 text-sm">Pick a topic to explore. You can always change your mind.</p>
+        </BlurReveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 flex flex-col gap-3" role="radiogroup" aria-label="Nutrition goals">
+            {SERVICES.map((s) => {
+              const selected = s.id === selectedGoal
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setSelectedGoal(s.id)}
+                  className={`p-5 text-left border transition-all cursor-pointer ${
+                    selected
+                      ? 'border-[#CCFF00] bg-[#CCFF00]/10 text-white'
+                      : 'border-white/15 bg-black/30 text-white/70 hover:border-white/40'
+                  }`}
+                >
+                  <span className="font-mono text-xs text-[#CCFF00] block">{s.tag}</span>
+                  <span className="font-display text-2xl block mt-1">{s.title}</span>
+                  <span className="text-xs text-white/65 block mt-1">{s.goalPrompt}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div
+            aria-live="polite"
+            className="lg:col-span-7 border border-white/15 bg-[#333333]/40 backdrop-blur-md p-8 md:p-10 flex flex-col justify-between"
+          >
+            <div className="space-y-4">
+              <span className="font-mono text-xs text-[#CCFF00]">SELECTED FOCUS // {activeGoal.tag}</span>
+              <h3 className="font-display text-3xl md:text-5xl">{activeGoal.title}</h3>
+              <p className="text-white/85 text-base md:text-lg leading-relaxed">{activeGoal.summary}</p>
+              <p className="text-white/65 text-sm leading-relaxed">{activeGoal.details}</p>
+            </div>
+            <div className="pt-8">
+              <button
+                type="button"
+                onClick={() => jumpToEnquiry(activeGoal.id)}
+                className="inline-flex items-center gap-2 bg-[#CCFF00] text-black font-mono text-xs font-semibold tracking-widest uppercase px-6 py-3.5 hover:bg-white transition-colors cursor-pointer"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                ENQUIRE ABOUT {activeGoal.title}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: Services + 3-Step Process */}
+      <section id="services" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <BlurReveal className="mb-12">
+          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">03 // SERVICES &amp; PROCESS</p>
+          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">FIND AN APPROACH THAT FEELS RIGHT FOR YOU.</h2>
+        </BlurReveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          {SERVICES.map((s) => (
+            <div
+              key={s.id}
+              className="border border-white/15 bg-black/35 p-7 flex flex-col justify-between hover:border-[#CCFF00] transition-colors"
+            >
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-[#CCFF00]">{s.tag}</p>
+                <h3 className="font-display text-3xl">{s.title}</h3>
+                <p className="text-sm text-white/75 leading-relaxed">{s.summary}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => jumpToEnquiry(s.id)}
+                className="mt-6 inline-flex items-center gap-2 font-mono text-xs text-[#CCFF00] hover:underline cursor-pointer"
+              >
+                ENQUIRE ON WHATSAPP <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {STEPS.map((st) => (
+            <div key={st.num} className="border-t border-white/20 pt-5">
+              <span className="font-display text-3xl text-[#CCFF00]">{st.num}</span>
+              <h3 className="font-display text-xl mt-2">{st.title}</h3>
+              <p className="text-sm text-white/70 mt-1.5 leading-relaxed">{st.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 5: Insights Journal */}
+      <section id="insights" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <BlurReveal>
+            <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">04 // INSIGHTS JOURNAL</p>
+            <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">A LITTLE FOOD FOR THOUGHT.</h2>
+          </BlurReveal>
+
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter insights">
+            {(['ALL', 'EVERYDAY MEALS', 'HABITS', 'ROUTINES'] as const).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={insightFilter === cat}
+                onClick={() => setInsightFilter(cat)}
+                className={`font-mono text-xs px-4 py-2 border transition-colors cursor-pointer ${
+                  insightFilter === cat
+                    ? 'bg-[#CCFF00] text-black border-[#CCFF00] font-semibold'
+                    : 'border-white/20 text-white/70 hover:border-white/50'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredInsights.map((article) => (
+            <article
+              key={article.id}
+              className="border border-white/15 bg-black/35 p-7 flex flex-col justify-between hover:border-[#CCFF00]/60 transition-colors"
+            >
+              <div>
+                <div className="flex items-center justify-between font-mono text-xs text-[#CCFF00]">
+                  <span>{article.category}</span>
+                  <span className="text-white/50">{article.readTime}</span>
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl mt-3">{article.title}</h3>
+                <p className="text-sm text-white/75 mt-2 leading-relaxed">{article.excerpt}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveArticle(article)}
+                className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-[#CCFF00] hover:underline cursor-pointer"
+              >
+                READ ARTICLE <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 6: FAQ */}
+      <section id="faq" className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <BlurReveal>
+          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">05 // FAQ</p>
+          <h2 className="font-display text-4xl md:text-5xl uppercase mt-2 mb-10">FREQUENTLY ASKED QUESTIONS</h2>
+        </BlurReveal>
+
+        <div className="divide-y divide-white/10 border-y border-white/10">
+          {FAQS.map((item, idx) => {
+            const expanded = openFaq === idx
+            return (
+              <div key={item.q} className="py-4">
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onClick={() => setOpenFaq(expanded ? null : idx)}
+                  className="w-full flex items-center justify-between text-left font-medium text-base md:text-lg py-2 cursor-pointer"
+                >
+                  <span>{item.q}</span>
+                  <ChevronDown className={`w-5 h-5 shrink-0 transition-transform ${expanded ? 'rotate-180 text-[#CCFF00]' : ''}`} />
+                </button>
+                {expanded && <p className="text-sm text-white/70 pt-2 pb-2 leading-relaxed">{item.a}</p>}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* SECTION 7: Consultation Enquiry -> WhatsApp Redirect */}
+      <section id="contact" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <BlurReveal>
+              <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">06 // CONSULTATION ENQUIRY</p>
+              <h2 className="font-display text-4xl md:text-6xl uppercase leading-[0.95] mt-2">
+                LET&apos;S START WITH A CONVERSATION.
+              </h2>
+            </BlurReveal>
+            <p className="text-white/75 leading-relaxed">
+              Tell us how to reach you and what you are interested in. Every enquiry opens directly on WhatsApp (+91
+              77668 33773), or you can fill out the free online consultation form directly.
+            </p>
+            <div className="pt-2">
+              <a
+                href={SOCIAL_LINKS.googleForm}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-xs px-5 py-3 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors"
+              >
+                BOOK FREE ONLINE CONSULTATION (FORM) <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-[#333333]/60 backdrop-blur-md border border-white/10 p-7 md:p-10">
+            {submittedUrl ? (
+              <div className="p-6 border border-[#CCFF00]/40 bg-black/30 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#CCFF00] shrink-0 mt-0.5" />
+                <div className="space-y-2">
+                  <p className="font-mono text-sm text-[#CCFF00]">REDIRECTING TO WHATSAPP (+91 77668 33773)</p>
+                  <p className="text-sm text-white/80">
+                    Thanks for reaching out. Your enquiry has been prepared for WhatsApp. This is not a confirmed
+                    appointment.
+                  </p>
+                  <div className="flex flex-wrap gap-4 pt-1">
+                    <a
+                      href={submittedUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 font-mono text-xs text-[#CCFF00] underline"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" /> OPEN WHATSAPP
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmittedUrl(null)
+                        setName('')
+                        setContact('')
+                        setConsent(false)
+                      }}
+                      className="font-mono text-xs text-white/65 underline cursor-pointer"
+                    >
+                      SEND ANOTHER ENQUIRY
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                {formError && (
+                  <div role="alert" className="p-3 border border-red-400/50 bg-red-950/40 font-mono text-xs text-red-200">
+                    {formError}
+                  </div>
+                )}
+
+                <div>
+                  <label htmlFor="contact-name" className="block font-mono text-xs text-white/60 mb-2">
+                    YOUR NAME
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your name"
+                    className="w-full bg-transparent border-b border-white/40 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[#CCFF00] transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-method" className="block font-mono text-xs text-white/60 mb-2">
+                    EMAIL ADDRESS OR PHONE NUMBER
+                  </label>
+                  <input
+                    id="contact-method"
+                    type="text"
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
+                    placeholder="you@example.com or +91 98765 43210"
+                    className="w-full bg-transparent border-b border-white/40 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[#CCFF00] transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-interest" className="block font-mono text-xs text-white/60 mb-2">
+                    WHAT ARE YOU INTERESTED IN?
+                  </label>
+                  <select
+                    id="contact-interest"
+                    value={interest}
+                    onChange={(e) => setInterest(e.target.value)}
+                    className="w-full bg-transparent border-b border-white/40 py-2.5 text-white focus:outline-none focus:border-[#CCFF00] transition-colors"
+                  >
+                    <option value="everyday-nutrition" className="bg-[#333333] text-white">
+                      Everyday nutrition
+                    </option>
+                    <option value="weight-management" className="bg-[#333333] text-white">
+                      Weight management
+                    </option>
+                    <option value="fitness-nutrition" className="bg-[#333333] text-white">
+                      Fitness nutrition
+                    </option>
+                    <option value="not-sure" className="bg-[#333333] text-white">
+                      Not sure yet
+                    </option>
+                  </select>
+                </div>
+
+                <label className="flex items-start gap-3 text-xs text-white/75 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-0.5 accent-[#CCFF00] w-4 h-4"
+                  />
+                  <span>I agree to be contacted about this enquiry.</span>
+                </label>
+
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#CCFF00] text-black font-mono font-semibold text-sm tracking-widest uppercase py-3.5 hover:bg-white transition-colors cursor-pointer"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  SEND ENQUIRY ON WHATSAPP
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Redesigned Footer */}
+      <footer className="relative z-20 border-t border-white/10 bg-[#030014]/95 py-12">
+        <div className="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <a href="#top">
+            <BrandLogo size="footer" />
+          </a>
+
+          <div className="flex flex-wrap items-center gap-5 font-mono text-xs text-white/75">
+            <a
+              href={SOCIAL_LINKS.facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="p-2 border border-white/15 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+            >
+              <FacebookIcon className="w-5 h-5" />
+            </a>
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="p-2 border border-white/15 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+            >
+              <InstagramIcon className="w-5 h-5" />
+            </a>
+            <a
+              href={SOCIAL_LINKS.threads}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Threads"
+              className="p-2 border border-white/15 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+            >
+              <ThreadsIcon className="w-5 h-5" />
+            </a>
+            <a
+              href={WHATSAPP_DIRECT}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="p-2 border border-[#CCFF00]/50 text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+            </a>
+            <span className="inline-flex items-center gap-1.5 pl-2 text-white/70">
+              <MapPin className="w-4 h-4 text-[#CCFF00]" /> CHANDIGARH, INDIA
+            </span>
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6 md:px-12 mt-10 pt-6 border-t border-white/10 flex flex-col items-center text-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] text-white/60">
+            <button type="button" onClick={() => setLegalDoc('privacy')} className="hover:text-[#CCFF00] cursor-pointer">
+              Privacy Policy
+            </button>
+            <button type="button" onClick={() => setLegalDoc('cookies')} className="hover:text-[#CCFF00] cursor-pointer">
+              Cookies Policy
+            </button>
+            <button type="button" onClick={() => setLegalDoc('terms')} className="hover:text-[#CCFF00] cursor-pointer">
+              Terms &amp; Conditions
+            </button>
+          </div>
+          <p className="font-mono text-xs text-white/60">
+            © 2026 Dietitian | Ranbir Virk. All Rights Reserved.
+          </p>
+          <a
+            href="https://wa.me/917766833773?text=Hello%20ACCustomLabs%2C%20I%20would%20like%20to%20enquire%20about%20web%20design%20%26%20development."
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 font-mono text-xs leading-none text-white/75 hover:text-[#CCFF00] transition-colors"
+          >
+            <span>Designed and Developed by</span>
+            <img
+              src="/images/ac-custom-labs-logo-transparent.png"
+              alt="ACCustomLabs"
+              className="h-4 w-auto object-contain shrink-0"
+            />
+          </a>
+        </div>
+      </footer>
+
+      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
+      <CookieBanner onOpenPolicy={() => setLegalDoc('cookies')} />
+      <ScrollToTop />
+
+      {/* Article Reader Modal */}
+      {activeArticle && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setActiveArticle(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-article-title"
+            className="bg-[#333333] border border-white/15 max-w-xl w-full p-7 md:p-9 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between font-mono text-xs text-[#CCFF00]">
+              <span>
+                {activeArticle.category} · {activeArticle.readTime}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveArticle(null)}
+                aria-label="Close article"
+                className="p-1 text-white/70 hover:text-[#CCFF00] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <h3 id="modal-article-title" className="font-display text-3xl">
+              {activeArticle.title}
+            </h3>
+            <p className="text-white/85 leading-relaxed text-sm md:text-base">{activeArticle.body}</p>
+          </div>
+        </div>
+      )}
+
+      <InfoDrawer key={drawerSection} isOpen={drawerOpen} initialSection={drawerSection} onClose={() => setDrawerOpen(false)} />
+    </div>
+  )
+}
+
+export default App
