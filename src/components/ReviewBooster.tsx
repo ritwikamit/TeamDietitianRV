@@ -50,11 +50,13 @@ export function ReviewBooster() {
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
   const [listening, setListening] = useState(false)
+  const [speechError, setSpeechError] = useState<string | null>(null)
   const [recentReviews, setRecentReviews] = useState<string[]>([])
   const [reviewTargetUrl] = useState(() => getGoogleReviewUrl())
 
   const typeTimerRef = useRef<number | null>(null)
   const recRef = useRef<SpeechRec | null>(null)
+  const baseTextRef = useRef('')
 
   useEffect(() => {
     return () => {
