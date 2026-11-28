@@ -10,6 +10,8 @@ import {
 
 const DESKTOP_REVIEW_DIALOG_URL =
   'https://www.google.com/search?q=Team+Dietitian+Ranbir+Virk+Chandigarh#lrd=0x390fef7bb6d35225:0x5d5db922e57fd765,3'
+const MOBILE_SEARCH_PLACE_URL =
+  'https://www.google.com/search?q=Team+Dietitian+Ranbir+Virk+Chandigarh#sv=CAwSqwEKBmxjbF9wdhIqCgFxEiVUZWFtIERpZXRpdGlhbiBSYW5iaXIgVmlyayBDaGFuZGlnYXJoEggKAmhsEgJlbhJXCgNwdnESUENnMHZaeTh4TVhkZmJtSjVhR001U2lWVVpXRnRJRVJwWlhScGRHbGhiaUJTWVc1aWFYSWdWbWx5YXlCRGFHRnVaR2xuWVhKb2dBRUJrQUVCGhJsb2NhbC1wbGFjZS12aWV3ZXIYCiDnlvP_Dw'
 
 function getGoogleReviewUrl(): string {
   const placeId = import.meta.env.VITE_GOOGLE_PLACE_ID as string | undefined
@@ -19,6 +21,9 @@ function getGoogleReviewUrl(): string {
   const customUrl = import.meta.env.VITE_GOOGLE_REVIEW_URL as string | undefined
   if (customUrl) return customUrl
 
+  if (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    return MOBILE_SEARCH_PLACE_URL
+  }
   return DESKTOP_REVIEW_DIALOG_URL
 }
 
