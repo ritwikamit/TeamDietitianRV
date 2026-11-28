@@ -10,7 +10,6 @@ import {
 
 const DESKTOP_REVIEW_DIALOG_URL =
   'https://www.google.com/search?q=Team+Dietitian+Ranbir+Virk+Chandigarh#lrd=0x390fef7bb6d35225:0x5d5db922e57fd765,3'
-const MOBILE_MAPS_CID_URL = 'https://www.google.com/maps?cid=6727739441715861349'
 
 function getGoogleReviewUrl(): string {
   const placeId = import.meta.env.VITE_GOOGLE_PLACE_ID as string | undefined
@@ -20,9 +19,6 @@ function getGoogleReviewUrl(): string {
   const customUrl = import.meta.env.VITE_GOOGLE_REVIEW_URL as string | undefined
   if (customUrl) return customUrl
 
-  if (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-    return MOBILE_MAPS_CID_URL
-  }
   return DESKTOP_REVIEW_DIALOG_URL
 }
 
