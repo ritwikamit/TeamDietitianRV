@@ -8,8 +8,23 @@ import {
   type ReviewLang,
 } from '../utils/reviewEngine'
 
-const GOOGLE_MAPS_REVIEW_URL =
-  'https://www.google.com/maps/place/Team+Dietitian+Ranbir+Virk/@30.6776756,76.7238973,17z/data=!3m1!4b1!4m6!3m5!1s0x390fef7bb6d35225:0x5d5db922e57fd765!8m2!3d30.6776756!4d76.7238973!16s%2Fg%2F11w_nbyhc9'
+const DESKTOP_REVIEW_DIALOG_URL =
+  'https://www.google.com/search?q=Team+Dietitian+Ranbir+Virk+Chandigarh#lrd=0x390fef7bb6d35225:0x5d5db922e57fd765,3'
+const MOBILE_MAPS_CID_URL = 'https://www.google.com/maps?cid=6727739441715861349'
+
+function getGoogleReviewUrl(): string {
+  const placeId = import.meta.env.VITE_GOOGLE_PLACE_ID as string | undefined
+  if (placeId) {
+    return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
+  }
+  const customUrl = import.meta.env.VITE_GOOGLE_REVIEW_URL as string | undefined
+  if (customUrl) return customUrl
+
+  if (typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    return MOBILE_MAPS_CID_URL
+  }
+  return DESKTOP_REVIEW_DIALOG_URL
+}
 
 type SpeechRec = {
   lang: string
@@ -31,6 +46,7 @@ export function ReviewBooster() {
   const [copied, setCopied] = useState(false)
   const [listening, setListening] = useState(false)
   const [recentReviews, setRecentReviews] = useState<string[]>([])
+  const [reviewTargetUrl] = useState(() => getGoogleReviewUrl())
 
   const typeTimerRef = useRef<number | null>(null)
   const recRef = useRef<SpeechRec | null>(null)
@@ -264,7 +280,7 @@ export function ReviewBooster() {
         </div>
 
         <a
-          href={GOOGLE_MAPS_REVIEW_URL}
+          href={reviewTargetUrl}
           target="_blank"
           rel="noreferrer"
           onClick={handleCopyBeforeOpen}
