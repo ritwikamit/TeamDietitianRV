@@ -223,6 +223,7 @@ function ScrambleText({ text }: { text: string }) {
 }
 
 export function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname)
   const [wordIndex, setWordIndex] = useState(0)
   const [bioKey, setBioKey] = useState(0)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -265,15 +266,32 @@ export function App() {
       }
       lastY = currentY
     }
+    const onPopState = () => setPathname(window.location.pathname)
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('popstate', onPopState)
     return () => {
       window.clearInterval(wordTimer)
       window.clearInterval(bioTimer)
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('popstate', onPopState)
     }
   }, [])
+
+  const isReviewPage = pathname === '/review' || pathname === '/reviews'
+
+  useEffect(() => {
+    document.title = isReviewPage
+      ? 'Leave a Review — Dietitian Ranbir Virk | Team Dieticial'
+      : 'Dietitian Ranbir Virk — Team Dieticial | Sustainable & Psychology-Based Nutrition'
+  }, [isReviewPage])
+
+  const navigate = (to: string) => {
+    window.history.pushState({}, '', to)
+    setPathname(to)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const activeGoal = SERVICES.find((s) => s.id === selectedGoal) ?? SERVICES[0]
   const activeSlide = TRANSFORMATION_SLIDES[transformIdx]
@@ -303,6 +321,56 @@ export function App() {
     const waUrl = buildWhatsAppUrl(name.trim(), c, interest)
     setSubmittedUrl(waUrl)
     window.open(waUrl, '_blank', 'noopener,noreferrer')
+  }
+
+  if (isReviewPage) {
+    return (
+      <div className="relative min-h-screen bg-[#030014] text-white font-sans overflow-x-hidden flex flex-col">
+        <ParticleBackground />
+        <header className="relative z-40 px-4 sm:px-6 md:px-12 py-5 flex items-center justify-between gap-3">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault()
+              navigate('/')
+            }}
+            aria-label="Back to Dietitian Ranbir Virk Home"
+          >
+            <BrandLogo />
+          </a>
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault()
+              navigate('/')
+            }}
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase px-4 py-2.5 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> HOME
+          </a>
+        </header>
+
+        <main className="relative z-20 flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 md:px-12 py-12 md:py-20">
+          <BlurReveal className="mb-10">
+            <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">CLIENT FEEDBACK // GOOGLE REVIEW</p>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-7xl uppercase mt-2 leading-[0.95]">
+              SHARE YOUR EXPERIENCE.
+            </h1>
+            <p className="text-white/70 mt-3 text-sm sm:text-base max-w-2xl">
+              Generate or speak your honest review for Dietitian Ranbir Virk in English or Hinglish, then copy &amp;
+              post directly to Google.
+            </p>
+          </BlurReveal>
+          <ReviewBooster />
+        </main>
+
+        <footer className="relative z-20 border-t border-white/10 bg-[#030014]/95 py-8 text-center">
+          <p className="font-mono text-xs text-white/55">© 2026 Dietitian | Ranbir Virk. All Rights Reserved.</p>
+        </footer>
+        <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
+        <CookieBanner onOpenPolicy={() => setLegalDoc('cookies')} />
+      </div>
+    )
   }
 
   return (
@@ -343,7 +411,14 @@ export function App() {
             <a href="#faq" className="text-white/70 hover:text-[#CCFF00] transition-colors">
               FAQ
             </a>
-            <a href="#reviews" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+            <a
+              href="/review"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/review')
+              }}
+              className="text-white/70 hover:text-[#CCFF00] transition-colors"
+            >
               REVIEWS
             </a>
           </nav>
@@ -796,35 +871,7 @@ export function App() {
         </div>
       </section>
 
-      {/* SECTION 6: FAQ */}
-      <section id="faq" className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <BlurReveal>
-          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">05 // FAQ</p>
-          <h2 className="font-display text-4xl md:text-5xl uppercase mt-2 mb-10">FREQUENTLY ASKED QUESTIONS</h2>
-        </BlurReveal>
-
-        <div className="divide-y divide-white/10 border-y border-white/10">
-          {FAQS.map((item, idx) => {
-            const expanded = openFaq === idx
-            return (
-              <div key={item.q} className="py-4">
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setOpenFaq(expanded ? null : idx)}
-                  className="w-full flex items-center justify-between text-left font-medium text-base md:text-lg py-2 cursor-pointer"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown className={`w-5 h-5 shrink-0 transition-transform ${expanded ? 'rotate-180 text-[#CCFF00]' : ''}`} />
-                </button>
-                {expanded && <p className="text-sm text-white/70 pt-2 pb-2 leading-relaxed">{item.a}</p>}
-              </div>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* SECTION 7: Consultation Enquiry -> WhatsApp Redirect */}
+      {/* SECTION 6: Consultation Enquiry -> WhatsApp Redirect */}
       <section id="contact" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
@@ -968,26 +1015,13 @@ export function App() {
         </div>
       </section>
 
-      {/* SECTION 7: Hybrid AI Google Review Booster */}
-      <section id="reviews" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <BlurReveal className="mb-10">
-          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">07 // CLIENT FEEDBACK</p>
-          <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">SHARE YOUR EXPERIENCE.</h2>
-          <p className="text-white/65 mt-2 text-sm">
-            Generate or speak your honest review in English or Hinglish, then copy &amp; post directly to Google.
-          </p>
-        </BlurReveal>
-
-        <ReviewBooster />
-      </section>
-
-      {/* SECTION 8: Location Map */}
-      <section id="location" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      {/* SECOND LAST SECTION: Compact Location Map */}
+      <section id="location" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-16 border-t border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <BlurReveal>
-            <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">07 // LOCATION</p>
-            <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">FIND US ON THE MAP.</h2>
-            <p className="text-white/65 mt-2 text-sm">Team Dietitian Ranbir Virk · Chandigarh, India</p>
+            <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">LOCATION</p>
+            <h2 className="font-display text-3xl md:text-5xl uppercase mt-2">FIND US ON THE MAP.</h2>
+            <p className="text-white/65 mt-1 text-sm">Team Dietitian Ranbir Virk · Chandigarh, India</p>
           </BlurReveal>
 
           <a
@@ -1008,8 +1042,36 @@ export function App() {
             src={SOCIAL_LINKS.mapsEmbed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="w-full h-[340px] md:h-[420px] border-0 grayscale contrast-125 invert-[0.9] hue-rotate-180"
+            className="w-full h-[220px] md:h-[270px] border-0 grayscale contrast-125 invert-[0.9] hue-rotate-180"
           />
+        </div>
+      </section>
+
+      {/* LAST SECTION: FAQ */}
+      <section id="faq" className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 md:px-12 py-20 border-t border-white/10">
+        <BlurReveal>
+          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">FAQ</p>
+          <h2 className="font-display text-4xl md:text-5xl uppercase mt-2 mb-10">FREQUENTLY ASKED QUESTIONS</h2>
+        </BlurReveal>
+
+        <div className="divide-y divide-white/10 border-y border-white/10">
+          {FAQS.map((item, idx) => {
+            const expanded = openFaq === idx
+            return (
+              <div key={item.q} className="py-4">
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onClick={() => setOpenFaq(expanded ? null : idx)}
+                  className="w-full flex items-center justify-between text-left font-medium text-base md:text-lg py-2 cursor-pointer"
+                >
+                  <span>{item.q}</span>
+                  <ChevronDown className={`w-5 h-5 shrink-0 transition-transform ${expanded ? 'rotate-180 text-[#CCFF00]' : ''}`} />
+                </button>
+                {expanded && <p className="text-sm text-white/70 pt-2 pb-2 leading-relaxed">{item.a}</p>}
+              </div>
+            )
+          })}
         </div>
       </section>
 
@@ -1072,6 +1134,16 @@ export function App() {
 
         <div className="max-w-6xl mx-auto px-6 md:px-12 mt-10 pt-6 border-t border-white/10 flex flex-col items-center text-center gap-3">
           <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] text-white/60">
+            <a
+              href="/review"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/review')
+              }}
+              className="text-[#CCFF00] hover:underline"
+            >
+              Leave a Review
+            </a>
             <button type="button" onClick={() => setLegalDoc('privacy')} className="hover:text-[#CCFF00] cursor-pointer">
               Privacy Policy
             </button>
