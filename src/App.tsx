@@ -618,57 +618,85 @@ export function App() {
       </section>
 
       {/* SECTION 2.75: Client Transformations Carousel */}
-      <section id="transformations" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-white/10">
-        <BlurReveal className="mb-8 sm:mb-12">
-          <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02C // CLIENT TRANSFORMATIONS</p>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">REAL PEOPLE. REAL RESULTS.</h2>
-          <p className="text-white/65 mt-2 text-sm">
-            1000+ clients helped with sustainable, psychology-based nutrition.
-          </p>
-        </BlurReveal>
+      <section id="transformations" className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 md:px-10 py-12 sm:py-16 border-t border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+          <BlurReveal>
+            <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">02C // CLIENT TRANSFORMATIONS</p>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl uppercase mt-1.5">REAL PEOPLE. REAL RESULTS.</h2>
+            <p className="text-white/65 mt-1 text-xs sm:text-sm">
+              1000+ clients helped with sustainable, psychology-based nutrition.
+            </p>
+          </BlurReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch border border-white/15 bg-black/40 p-4 sm:p-6 md:p-8">
-          <div className="lg:col-span-5">
-            {activeSlide.type === 'video' ? (
-              <AutoPlayVideoCard src={`/transformations/opt/${activeSlide.id}.mp4`} label={activeSlide.tag} />
-            ) : (
-              <div className="relative aspect-[4/5] sm:aspect-[9/16] max-h-[420px] sm:max-h-none bg-[#030014] border border-white/15 overflow-hidden">
-                <img
-                  src={`/transformations/${activeSlide.id}.webp`}
-                  alt={activeSlide.title}
-                  loading="lazy"
-                  className="w-full h-full object-contain bg-black"
-                />
-              </div>
-            )}
+          <div className="flex items-center gap-2.5 self-end sm:self-auto shrink-0">
+            <span className="font-mono text-xs text-white/60 mr-1">
+              0{transformIdx + 1} / 0{TRANSFORMATION_SLIDES.length}
+            </span>
+            <button
+              type="button"
+              aria-label="Previous transformation"
+              onClick={() =>
+                setTransformIdx((prev) => (prev - 1 + TRANSFORMATION_SLIDES.length) % TRANSFORMATION_SLIDES.length)
+              }
+              className="w-11 h-11 flex items-center justify-center border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next transformation"
+              onClick={() => setTransformIdx((prev) => (prev + 1) % TRANSFORMATION_SLIDES.length)}
+              className="w-11 h-11 flex items-center justify-center border border-[#CCFF00] bg-[#CCFF00] text-black hover:bg-white transition-colors cursor-pointer"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center border border-white/15 bg-black/40 p-4 sm:p-6">
+          <div className="md:col-span-4 flex justify-center">
+            <div className="w-full max-w-[230px] sm:max-w-[260px] max-h-[340px] sm:max-h-[400px] overflow-hidden">
+              {activeSlide.type === 'video' ? (
+                <AutoPlayVideoCard src={`/transformations/opt/${activeSlide.id}.mp4`} label={activeSlide.tag} />
+              ) : (
+                <div className="relative aspect-[4/5] bg-[#030014] border border-white/15 overflow-hidden">
+                  <img
+                    src={`/transformations/${activeSlide.id}.webp`}
+                    alt={activeSlide.title}
+                    loading="lazy"
+                    className="w-full h-full object-contain bg-black"
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-6 py-2">
-            <div className="space-y-4">
+          <div className="md:col-span-8 flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
               <span className="font-mono text-xs text-[#CCFF00] uppercase tracking-widest">{activeSlide.tag}</span>
-              <h3 className="font-display text-3xl md:text-5xl uppercase leading-tight">{activeSlide.title}</h3>
+              <h3 className="font-display text-2xl sm:text-3xl md:text-4xl uppercase leading-tight">{activeSlide.title}</h3>
               <p className="font-mono text-xs text-white/65 uppercase tracking-wider">
                 FOCUS: <span className="text-white">{activeSlide.focus}</span>
               </p>
-              <p className="text-white/80 text-base md:text-lg leading-relaxed">{activeSlide.summary}</p>
+              <p className="text-white/80 text-sm sm:text-base leading-relaxed">{activeSlide.summary}</p>
 
-              <ul className="space-y-2 pt-2">
+              <ul className="space-y-1.5 pt-1">
                 {activeSlide.highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm text-white/80 font-mono">
-                    <CheckCircle2 className="w-4 h-4 text-[#CCFF00] shrink-0" />
+                  <li key={item} className="flex items-center gap-2 text-xs sm:text-sm text-white/80 font-mono">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#CCFF00] shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pt-4 space-y-5">
-              <div className="flex flex-wrap gap-3">
+            <div className="pt-2 space-y-4">
+              <div className="flex flex-wrap gap-2.5">
                 <a
                   href={activeSlide.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-xs px-5 py-3 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+                  className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
                 >
                   VIEW ORIGINAL POST <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -676,15 +704,14 @@ export function App() {
                   href={SOCIAL_LINKS.googleForm}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-5 py-3 bg-[#CCFF00] text-black hover:bg-white transition-colors"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-4 py-2.5 bg-[#CCFF00] text-black hover:bg-white transition-colors"
                 >
                   BOOK FREE CONSULTATION <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
 
-              {/* Dots on left, Prev/Next Arrows below right of the box */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/10">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                <div className="flex items-center gap-1.5">
                   {TRANSFORMATION_SLIDES.map((s, idx) => (
                     <button
                       key={s.id}
@@ -692,23 +719,20 @@ export function App() {
                       aria-label={`Go to transformation ${idx + 1}`}
                       onClick={() => setTransformIdx(idx)}
                       className={`h-1.5 transition-all cursor-pointer ${
-                        idx === transformIdx ? 'w-8 bg-[#CCFF00]' : 'w-3 bg-white/25 hover:bg-white/50'
+                        idx === transformIdx ? 'w-7 bg-[#CCFF00]' : 'w-2.5 bg-white/25 hover:bg-white/50'
                       }`}
                     />
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2.5 ml-auto">
-                  <span className="font-mono text-xs text-white/60 mr-1">
-                    0{transformIdx + 1} / 0{TRANSFORMATION_SLIDES.length}
-                  </span>
+                <div className="flex items-center gap-2 ml-auto">
                   <button
                     type="button"
                     aria-label="Previous transformation"
                     onClick={() =>
                       setTransformIdx((prev) => (prev - 1 + TRANSFORMATION_SLIDES.length) % TRANSFORMATION_SLIDES.length)
                     }
-                    className="p-2.5 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
@@ -716,7 +740,7 @@ export function App() {
                     type="button"
                     aria-label="Next transformation"
                     onClick={() => setTransformIdx((prev) => (prev + 1) % TRANSFORMATION_SLIDES.length)}
-                    className="p-2.5 border border-[#CCFF00] bg-[#CCFF00] text-black hover:bg-white transition-colors cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center border border-[#CCFF00] bg-[#CCFF00] text-black hover:bg-white transition-colors cursor-pointer"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </button>
