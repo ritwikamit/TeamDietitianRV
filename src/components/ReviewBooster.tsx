@@ -9,7 +9,7 @@ import {
 } from '../utils/reviewEngine'
 
 const GOOGLE_MAPS_REVIEW_URL =
-  'https://www.google.com/maps/place/Team+Dietitian+Ranbir+Virk/@30.6776756,76.7238973,17z/data=!3m1!4b1!4m6!3m5!1s0x390fef7bb6d35225:0x5d5db922e57fd765!8m2!3d30.6776756!4d76.7238973!16s%2Fg%2F11w_nbyhc9?entry=ttu'
+  'https://www.google.com/search?q=Team+Dietitian+Ranbir+Virk+Chandigarh#lrd=0x390fef7bb6d35225:0x5d5db922e57fd765,3'
 
 type SpeechRec = {
   lang: string
@@ -24,7 +24,7 @@ type SpeechRec = {
 
 export function ReviewBooster() {
   const [rating, setRating] = useState(5)
-  const [lang, setLang] = useState<ReviewLang>('en')
+  const [lang, setLang] = useState<ReviewLang>('hi')
   const [reviewText, setReviewText] = useState('')
   const [loading, setLoading] = useState(false)
   const [engineUsed, setEngineUsed] = useState<'ai' | 'offline' | null>(null)
@@ -143,7 +143,10 @@ export function ReviewBooster() {
     }
     copyToClipboardRobust(textToCopy)
     setCopied(true)
-    window.open(GOOGLE_MAPS_REVIEW_URL, '_blank', 'noopener,noreferrer')
+    const win = window.open(GOOGLE_MAPS_REVIEW_URL, '_blank', 'noopener,noreferrer')
+    if (!win) {
+      window.location.href = GOOGLE_MAPS_REVIEW_URL
+    }
   }
 
   return (
@@ -170,21 +173,21 @@ export function ReviewBooster() {
         <div className="inline-flex border border-white/20">
           <button
             type="button"
-            onClick={() => setLang('en')}
-            className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
-              lang === 'en' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
-            }`}
-          >
-            English
-          </button>
-          <button
-            type="button"
             onClick={() => setLang('hi')}
             className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
               lang === 'hi' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
             }`}
           >
             Hinglish
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang('en')}
+            className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
+              lang === 'en' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
+            }`}
+          >
+            English
           </button>
         </div>
       </div>

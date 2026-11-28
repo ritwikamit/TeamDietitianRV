@@ -37,7 +37,7 @@ export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
         muted={muted}
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={label}
         className="w-full h-full object-cover"
       />

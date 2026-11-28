@@ -38,10 +38,11 @@ const PERSPECTIVES = [
 ]
 
 const LENGTH_MODES = [
-  'very short and lazy (5 to 9 words total, 1 casual fragment)',
-  'short 1-liner (10 to 16 words, casual mobile text)',
-  'relaxed 2-part thought joined by .. or a comma (16 to 26 words)',
-  'casual detailed note with 2-3 quick observations (25 to 38 words)',
+  'short 1-liner (12 to 18 words, casual mobile text)',
+  'relaxed 2-part thought joined by .. or a comma (20 to 30 words)',
+  'relaxed 2-part thought joined by .. or a comma (22 to 32 words)',
+  'casual detailed note with 2-3 specific observations about meals, routine, and guidance (28 to 44 words)',
+  'casual detailed note with 2-3 specific observations about fat loss, whatsapp support, and habits (30 to 46 words)',
 ]
 
 export default async function handler(req: Req, res: Res) {
@@ -60,7 +61,7 @@ export default async function handler(req: Req, res: Res) {
     return res.status(503).json({ error: 'AI key not configured' })
   }
 
-  const { action = 'generate', lang = 'en', rating = 5, text = '', recentReviews = [] } = req.body ?? {}
+  const { action = 'generate', lang = 'hi', rating = 5, text = '', recentReviews = [] } = req.body ?? {}
   const perspective = PERSPECTIVES[Math.floor(Math.random() * PERSPECTIVES.length)]
   const lengthMode = LENGTH_MODES[Math.floor(Math.random() * LENGTH_MODES.length)]
   const nonce = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`

@@ -20,7 +20,7 @@ export function Preloader() {
           aria-label="Loading Dietitian Ranbir Virk"
         >
           <img
-            src="/images/logo-white.png"
+            src="/images/logo-white.webp"
             alt="Dietitian Ranbir Virk"
             className="h-20 sm:h-28 md:h-32 w-auto object-contain"
           />

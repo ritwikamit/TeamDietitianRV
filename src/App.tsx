@@ -1,18 +1,21 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, ExternalLink, MapPin, Phone, X } from 'lucide-react'
-import { useEffect, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { AutoPlayVideoCard } from './components/AutoPlayVideoCard'
 import { BlurReveal } from './components/BlurReveal'
 import { BrandLogo } from './components/BrandLogo'
 import { CookieBanner } from './components/CookieBanner'
 import { InfoDrawer, type DrawerSection } from './components/InfoDrawer'
 import { LegalModal, type LegalDocType } from './components/LegalModal'
-import { ParticleBackground } from './components/ParticleBackground'
 import { Preloader } from './components/Preloader'
 import { ReviewBooster } from './components/ReviewBooster'
 import { ScrollToTop } from './components/ScrollToTop'
 import { FacebookIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './components/SocialIcons'
 import { buildWhatsAppUrl, WHATSAPP_DIRECT } from './utils/whatsapp'
+
+const ParticleBackground = lazy(() =>
+  import('./components/ParticleBackground').then((m) => ({ default: m.ParticleBackground }))
+)
 
 const ROTATING_WORDS = ['EVERYDAY', 'BALANCE', 'STRONGER'] as const
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
@@ -326,7 +329,9 @@ export function App() {
   if (isReviewPage) {
     return (
       <div className="relative min-h-screen bg-[#030014] text-white font-sans overflow-x-hidden flex flex-col">
+        <Suspense fallback={null}>
         <ParticleBackground />
+      </Suspense>
         <header className="relative z-40 px-4 sm:px-6 md:px-12 py-5 flex items-center justify-between gap-3">
           <a
             href="/"
@@ -376,7 +381,9 @@ export function App() {
   return (
     <div className="relative min-h-screen bg-[#030014] text-white font-sans overflow-x-hidden">
       <Preloader />
-      <ParticleBackground />
+      <Suspense fallback={null}>
+        <ParticleBackground />
+      </Suspense>
 
       {/* Transparent Auto-Hiding Header */}
       <header
@@ -448,8 +455,9 @@ export function App() {
       <section id="top" className="relative min-h-screen overflow-hidden flex flex-col justify-center pt-20">
         <div className="pointer-events-auto absolute bottom-0 left-1/2 -translate-x-1/2 z-10 h-[88vh] sm:h-[92vh] md:h-[96vh] lg:h-[100vh] w-full max-w-5xl flex items-end justify-center px-2">
           <img
-            src="/images/trans.png"
+            src="/images/trans.webp"
             alt="Ranbir Virk, Team Dieticial"
+            fetchPriority="high"
             className="h-full max-w-full w-auto object-contain object-bottom brightness-95 grayscale contrast-125 drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)] hover:scale-[1.04] transition-transform duration-700 ease-out"
           />
         </div>
@@ -497,7 +505,7 @@ export function App() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden border border-white/15 bg-black/40 aspect-[4/3]">
               <img
-                src="/images/indian-meal.jpg"
+                src="/images/indian-meal.webp"
                 alt="Balanced home-style Indian meal with dal, roti, rice, paneer, vegetables, salad, and curd"
                 loading="lazy"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
@@ -595,7 +603,7 @@ export function App() {
           </BlurReveal>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
             {INFORMATIVE_VIDEOS.map((v) => (
-              <AutoPlayVideoCard key={v.id} src={`/videos/${v.id}.mp4`} label={v.label} />
+              <AutoPlayVideoCard key={v.id} src={`/videos/opt/${v.id}.mp4`} label={v.label} />
             ))}
           </div>
         </div>
@@ -605,7 +613,7 @@ export function App() {
           <h3 className="font-display text-3xl md:text-5xl uppercase mt-2">PRACTICAL MEAL GUIDES.</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
             {DIET_VIDEOS.map((v) => (
-              <AutoPlayVideoCard key={v.id} src={`/videos/${v.id}.mp4`} label={v.label} />
+              <AutoPlayVideoCard key={v.id} src={`/videos/opt/${v.id}.mp4`} label={v.label} />
             ))}
           </div>
         </div>
@@ -624,12 +632,13 @@ export function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch border border-white/15 bg-black/40 p-5 sm:p-6 md:p-8">
           <div className="lg:col-span-5">
             {activeSlide.type === 'video' ? (
-              <AutoPlayVideoCard src={`/transformations/${activeSlide.id}.mp4`} label={activeSlide.tag} />
+              <AutoPlayVideoCard src={`/transformations/opt/${activeSlide.id}.mp4`} label={activeSlide.tag} />
             ) : (
               <div className="relative aspect-[9/16] bg-[#030014] border border-white/15 overflow-hidden">
                 <img
-                  src={`/transformations/${activeSlide.id}.jpg`}
+                  src={`/transformations/${activeSlide.id}.webp`}
                   alt={activeSlide.title}
+                  loading="lazy"
                   className="w-full h-full object-contain bg-black"
                 />
               </div>

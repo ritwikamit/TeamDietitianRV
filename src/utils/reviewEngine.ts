@@ -94,23 +94,22 @@ function applyHumanSlips(text: string): string {
 
 const usedInSession = new Set<string>()
 
-export function generateOfflineHumanReview(lang: ReviewLang = 'en'): string {
+export function generateOfflineHumanReview(lang: ReviewLang = 'hi'): string {
   const lazy = lang === 'hi' ? HI_LAZY : EN_LAZY
   const openers = lang === 'hi' ? HI_OPENERS : EN_OPENERS
   const details = lang === 'hi' ? HI_DETAILS : EN_DETAILS
   const closings = lang === 'hi' ? HI_CLOSINGS : EN_CLOSINGS
 
   for (let attempt = 0; attempt < 12; attempt++) {
-    const format = Math.floor(Math.random() * 5)
+    // 20% quick 1-liner, 80% detailed 2-part or 3-part reviews
+    const roll = Math.random()
     let candidate = ''
-    if (format === 0) {
+    if (roll < 0.2) {
       candidate = pick(lazy)
-    } else if (format === 1) {
+    } else if (roll < 0.45) {
       candidate = `${pick(openers)}, ${pick(details)}`
-    } else if (format === 2) {
+    } else if (roll < 0.65) {
       candidate = `${pick(details)}.. ${pick(closings)}`
-    } else if (format === 3) {
-      candidate = `${pick(details)} (${pick(closings)})`
     } else {
       candidate = `${pick(openers)}.. ${pick(details)} ${pick(closings)}`
     }
