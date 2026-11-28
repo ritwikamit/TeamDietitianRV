@@ -109,6 +109,8 @@ const SOCIAL_LINKS = {
   threads: 'https://www.threads.com/@fit.ranbir',
   googleForm:
     'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
+  maps: 'https://www.google.com/maps/place/Team+Dietitian+Ranbir+Virk/@30.6776756,76.7238973,17z/data=!3m1!4b1!4m6!3m5!1s0x390fef7bb6d35225:0x5d5db922e57fd765!8m2!3d30.6776756!4d76.7238973!16s%2Fg%2F11w_nbyhc9?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
+  mapsEmbed: 'https://maps.google.com/maps?q=30.6776756,76.7238973&z=16&output=embed',
   phone: 'tel:+917766833773',
 }
 
@@ -450,9 +452,14 @@ export function App() {
               list. Start with small, realistic changes. Find an approach to food that feels manageable, enjoyable and
               right for your routine.
             </p>
-            <p className="inline-flex items-center gap-2 font-mono text-xs text-white/70">
-              <MapPin className="w-4 h-4 text-[#CCFF00]" /> CHANDIGARH, INDIA
-            </p>
+            <a
+              href={SOCIAL_LINKS.maps}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 font-mono text-xs text-white/70 hover:text-[#CCFF00] transition-colors"
+            >
+              <MapPin className="w-4 h-4 text-[#CCFF00]" /> CHANDIGARH, INDIA <ExternalLink className="w-3 h-3" />
+            </a>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={SOCIAL_LINKS.googleForm}
@@ -957,6 +964,38 @@ export function App() {
         </div>
       </section>
 
+      {/* SECTION 7: Location Map */}
+      <section id="location" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-24 border-t border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <BlurReveal>
+            <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">07 // LOCATION</p>
+            <h2 className="font-display text-4xl md:text-6xl uppercase mt-2">FIND US ON THE MAP.</h2>
+            <p className="text-white/65 mt-2 text-sm">Team Dietitian Ranbir Virk · Chandigarh, India</p>
+          </BlurReveal>
+
+          <a
+            href={SOCIAL_LINKS.maps}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-5 py-3 bg-[#CCFF00] text-black hover:bg-white transition-colors self-start md:self-auto"
+          >
+            <MapPin className="w-4 h-4" />
+            OPEN IN GOOGLE MAPS
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="border border-white/15 bg-black/50 overflow-hidden">
+          <iframe
+            title="Team Dietitian Ranbir Virk Location Map"
+            src={SOCIAL_LINKS.mapsEmbed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-[340px] md:h-[420px] border-0 grayscale contrast-125 invert-[0.9] hue-rotate-180"
+          />
+        </div>
+      </section>
+
       {/* Redesigned Footer */}
       <footer className="relative z-20 border-t border-white/10 bg-[#030014]/95 py-12">
         <div className="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
@@ -1001,9 +1040,16 @@ export function App() {
             >
               <WhatsAppIcon className="w-5 h-5" />
             </a>
-            <span className="inline-flex items-center gap-1.5 pl-2 text-white/70">
-              <MapPin className="w-4 h-4 text-[#CCFF00]" /> CHANDIGARH, INDIA
-            </span>
+            <a
+              href={SOCIAL_LINKS.maps}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Location on Google Maps"
+              className="inline-flex items-center gap-1.5 p-2 px-3 border border-white/15 text-white/75 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+            >
+              <MapPin className="w-5 h-5 text-[#CCFF00]" />
+              <span>CHANDIGARH, INDIA</span>
+            </a>
           </div>
         </div>
 
