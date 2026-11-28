@@ -26,12 +26,18 @@ function getGoogleReviewUrl(): string {
   return DESKTOP_REVIEW_DIALOG_URL
 }
 
+type SpeechResultItem = {
+  isFinal: boolean
+  0?: { transcript: string }
+}
+
 type SpeechRec = {
   lang: string
   continuous: boolean
   interimResults: boolean
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
-  onerror: (() => void) | null
+  maxAlternatives: number
+  onresult: ((e: { results: ArrayLike<SpeechResultItem> }) => void) | null
+  onerror: ((e: { error?: string }) => void) | null
   onend: (() => void) | null
   start: () => void
   stop: () => void
@@ -126,22 +132,48 @@ export function ReviewBooster() {
       webkitSpeechRecognition?: new () => SpeechRec
     }
     const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition
-    if (!SpeechCtor) return
+    if (!SpeechCtor) {
+      setSpeechError('Voice typing requires Chrome, Edge, or Safari.')
+      return
+    }
+
+    setSpeechError(null)
+    baseTextRef.current = reviewText.trim()
 
     const rec = new SpeechCtor()
     rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'
     rec.continuous = true
     rec.interimResults = true
+    rec.maxAlternatives = 1
+
     rec.onresult = (e) => {
-      let transcript = ''
+      let finalChunk = ''
+      let interimChunk = ''
       for (let i = 0; i < e.results.length; i++) {
-        transcript += `${e.results[i][0]?.transcript ?? ''} `
+        const res = e.results[i]
+        const raw = res[0]?.transcript ?? ''
+        const normalized = devanagariToLatin(raw).toLowerCase().trim()
+        if (!normalized) continue
+        if (res.isFinal) {
+          finalChunk = mergeSpeechChunks(finalChunk, normalized)
+        } else {
+          interimChunk = mergeSpeechChunks(interimChunk, normalized)
+        }
       }
-      const normalized = devanagariToLatin(transcript).toLowerCase()
-      setReviewText((prev) => mergeSpeechChunks(prev, normalized).toLowerCase())
+      const combined = mergeSpeechChunks(baseTextRef.current, mergeSpeechChunks(finalChunk, interimChunk))
+      setReviewText(combined.toLowerCase())
     }
-    rec.onerror = () => setListening(false)
-    rec.onend = () => setListening(false)
+
+    rec.onerror = (ev) => {
+      setListening(false)
+      if (ev.error === 'not-allowed') {
+        setSpeechError('Microphone permission denied.')
+      }
+    }
+    rec.onend = () => {
+      setListening(false)
+    }
+
     recRef.current = rec
     rec.start()
     setListening(true)
@@ -224,6 +256,13 @@ export function ReviewBooster() {
           {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
         </button>
       </div>
+
+      {listening && (
+        <p className="font-mono text-[11px] text-[#CCFF00]">
+          LISTENING ({lang === 'hi' ? 'HINGLISH' : 'ENGLISH'})... SPEAK NATURALLY
+        </p>
+      )}
+      {speechError && <p className="font-mono text-[11px] text-red-300">{speechError}</p>}
 
       {/* Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">

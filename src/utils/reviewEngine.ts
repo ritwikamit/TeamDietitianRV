@@ -124,16 +124,70 @@ export function generateOfflineHumanReview(lang: ReviewLang = 'hi'): string {
   return applyHumanSlips(`${pick(details)}.. ${pick(closings)}`)
 }
 
+const HINGLISH_WORD_MAP: Record<string, string> = {
+  बहुत: 'bohot',
+  अच्छा: 'achha',
+  अच्छी: 'achhi',
+  अच्छे: 'achhe',
+  नहीं: 'nahi',
+  मैं: 'main',
+  मेरा: 'mera',
+  मेरी: 'meri',
+  मेरे: 'mere',
+  हैं: 'hain',
+  है: 'hai',
+  हूँ: 'hu',
+  हूं: 'hu',
+  था: 'tha',
+  थी: 'thi',
+  थे: 'the',
+  और: 'aur',
+  किया: 'kiya',
+  दिया: 'diya',
+  लिया: 'liya',
+  मिला: 'mila',
+  मिली: 'mili',
+  खाना: 'khana',
+  खाने: 'khane',
+  घर: 'ghar',
+  वजन: 'wajan',
+  कम: 'kam',
+  रणबीर: 'ranbir',
+  विरक: 'virk',
+  सर: 'sir',
+  डाइट: 'diet',
+  प्लान: 'plan',
+  बढ़िया: 'badiya',
+  मस्त: 'mast',
+  कोई: 'koi',
+  दिक्कत: 'dikkat',
+  मदद: 'madad',
+  वजह: 'wajah',
+  साथ: 'saath',
+  लिए: 'liye',
+  से: 'se',
+  में: 'me',
+  पर: 'par',
+  को: 'ko',
+  का: 'ka',
+  की: 'ki',
+  के: 'ke',
+}
+
 export function devanagariToLatin(str: string): string {
   if (!str || !/[\u0900-\u097F]/.test(str)) return str
 
+  // Map common Hindi words first for natural Hinglish spelling
+  const wordMapped = str.replace(/[\u0900-\u097F]+/g, (word) => HINGLISH_WORD_MAP[word] ?? word)
+  if (!/[\u0900-\u097F]/.test(wordMapped)) return wordMapped.replace(/\s+/g, ' ').toLowerCase()
+
   const VOWELS: Record<string, string> = {
     अ: 'a', आ: 'aa', इ: 'i', ई: 'ee', उ: 'u', ऊ: 'oo', ऋ: 'ri',
-    ए: 'e', ऐ: 'ai', ओ: 'o', औ: 'au', अं: 'an', अः: 'ah',
+    ए: 'e', ऐ: 'ai', ओ: 'o', औ: 'au', अं: 'an', अः: 'ah', ऑ: 'o',
   }
   const MATRAS: Record<string, string> = {
     'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri',
-    'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au',
+    'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ॉ': 'o', 'ॅ': 'e',
   }
   const CONSONANTS: Record<string, string> = {
     क: 'k', ख: 'kh', ग: 'g', घ: 'gh', ङ: 'ng',
@@ -145,7 +199,7 @@ export function devanagariToLatin(str: string): string {
     श: 'sh', ष: 'sh', स: 's', ह: 'h',
   }
 
-  const text = str
+  const text = wordMapped
     .replace(/क़/g, 'q')
     .replace(/ख़/g, 'kh')
     .replace(/ग़/g, 'g')
