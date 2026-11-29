@@ -61,3 +61,21 @@ body::-webkit-scrollbar {
     animation: none;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-standee,
+  #printable-standee * {
+    visibility: visible;
+  }
+  #printable-standee {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

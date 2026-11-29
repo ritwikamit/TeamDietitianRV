@@ -9,6 +9,7 @@ import { InfoDrawer, type DrawerSection } from './components/InfoDrawer'
 import { LegalModal, type LegalDocType } from './components/LegalModal'
 import { Preloader } from './components/Preloader'
 import { ReviewBooster } from './components/ReviewBooster'
+import { ReviewStandee } from './components/ReviewStandee'
 import { ScrollToTop } from './components/ScrollToTop'
 import { FacebookIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './components/SocialIcons'
 import { buildWhatsAppUrl, WHATSAPP_DIRECT } from './utils/whatsapp'
@@ -102,7 +103,7 @@ const INSIGHTS = [
 const FAQS = [
   { q: 'How do I get started?', a: 'Send an enquiry through the WhatsApp form below. The team can explain the available options and next steps.' },
   { q: 'Do I need to choose a service first?', a: 'No. You can select "Not sure yet" when you enquire.' },
-  { q: 'Are online consultations available?', a: 'Please get in touch on WhatsApp (+91 77668 33773) to confirm current consultation options.' },
+  { q: 'Are online consultations available?', a: 'Please get in touch on WhatsApp (+91 79865 07960) to confirm current consultation options.' },
   { q: 'How much does a consultation cost?', a: 'Contact the team via WhatsApp for current consultation options and pricing.' },
   { q: 'Is this website a substitute for medical advice?', a: 'No. Website information is general education and is not a diagnosis or a replacement for care from your healthcare professional.' },
 ]
@@ -115,7 +116,7 @@ const SOCIAL_LINKS = {
     'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
   maps: 'https://www.google.com/maps/place/Team+Dietitian+Ranbir+Virk/@30.6776756,76.7238973,17z/data=!3m1!4b1!4m6!3m5!1s0x390fef7bb6d35225:0x5d5db922e57fd765!8m2!3d30.6776756!4d76.7238973!16s%2Fg%2F11w_nbyhc9?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
   mapsEmbed: 'https://maps.google.com/maps?q=30.6776756,76.7238973&z=16&output=embed',
-  phone: 'tel:+917766833773',
+  phone: 'tel:+917986507960',
 }
 
 const INFORMATIVE_VIDEOS = [
@@ -367,6 +368,7 @@ export function App() {
             </p>
           </BlurReveal>
           <ReviewBooster />
+          <ReviewStandee />
         </main>
 
         <footer className="relative z-20 border-t border-white/10 bg-[#030014]/95 py-8 text-center">
@@ -585,7 +587,7 @@ export function App() {
                 href={SOCIAL_LINKS.phone}
                 className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 border border-white/20 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
               >
-                <Phone className="w-3.5 h-3.5" /> +91 77668 33773
+                <Phone className="w-3.5 h-3.5" /> +91 79865 07960
               </a>
             </div>
           </div>
@@ -914,7 +916,7 @@ export function App() {
             </BlurReveal>
             <p className="text-white/75 leading-relaxed">
               Tell us how to reach you and what you are interested in. Every enquiry opens directly on WhatsApp (+91
-              77668 33773), or you can fill out the free online consultation form directly.
+              79865 07960), or you can fill out the free online consultation form directly.
             </p>
             <div className="pt-2">
               <a
@@ -933,7 +935,7 @@ export function App() {
               <div className="p-6 border border-[#CCFF00]/40 bg-black/30 flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-[#CCFF00] shrink-0 mt-0.5" />
                 <div className="space-y-2">
-                  <p className="font-mono text-sm text-[#CCFF00]">REDIRECTING TO WHATSAPP (+91 77668 33773)</p>
+                  <p className="font-mono text-sm text-[#CCFF00]">REDIRECTING TO WHATSAPP (+91 79865 07960)</p>
                   <p className="text-sm text-white/80">
                     Thanks for reaching out. Your enquiry has been prepared for WhatsApp. This is not a confirmed
                     appointment.

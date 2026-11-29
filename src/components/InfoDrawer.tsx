@@ -340,15 +340,15 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDra
                 <div>
                   <h2 className="font-display text-4xl text-[#CCFF00] mb-2">WHATSAPP CONSULTATION ENQUIRY</h2>
                   <p className="text-sm text-white/70 mb-6">
-                    Tell us how to reach you and what you are interested in. Submitting redirects to WhatsApp (+91 77668
-                    33773).
+                    Tell us how to reach you and what you are interested in. Submitting redirects to WhatsApp (+91 79865
+                    07960).
                   </p>
 
                   {submittedUrl ? (
                     <div className="p-6 border border-[#CCFF00]/40 bg-black/20 flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[#CCFF00] shrink-0 mt-0.5" />
                       <div className="space-y-2">
-                        <p className="font-mono text-sm text-[#CCFF00]">OPENING WHATSAPP (+91 77668 33773)</p>
+                        <p className="font-mono text-sm text-[#CCFF00]">OPENING WHATSAPP (+91 79865 07960)</p>
                         <p className="text-sm text-white/80">
                           Thanks for reaching out. Your enquiry has been prepared for WhatsApp. This is not a confirmed
                           appointment.

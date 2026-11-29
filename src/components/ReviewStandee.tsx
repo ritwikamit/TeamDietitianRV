@@ -1,0 +1,92 @@
+import QRCode from 'qrcode'
+import { Download, Printer } from 'lucide-react'
+import { useEffect, useState } from 'react'
+
+export function ReviewStandee() {
+  const [qrDataUrl, setQrDataUrl] = useState<string>('')
+  const [reviewPageUrl] = useState(() =>
+    typeof window !== 'undefined' ? `${window.location.origin}/review` : 'https://team-dietitian-rv.vercel.app/review'
+  )
+
+  useEffect(() => {
+    QRCode.toDataURL(reviewPageUrl, {
+      width: 560,
+      margin: 2,
+      color: {
+        dark: '#030014',
+        light: '#FFFFFF',
+      },
+    })
+      .then((url) => setQrDataUrl(url))
+      .catch(() => {})
+  }, [reviewPageUrl])
+
+  const handlePrintPdf = () => {
+    window.print()
+  }
+
+  return (
+    <section className="mt-14 pt-12 border-t border-white/10 flex flex-col items-center text-center">
+      <div className="mb-6 space-y-2">
+        <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">COUNTER DISPLAY // QR STANDEE</p>
+        <h2 className="font-display text-3xl sm:text-4xl uppercase">PRINTABLE CLINIC STANDEE</h2>
+        <p className="text-white/65 text-xs sm:text-sm max-w-md mx-auto">
+          Download as PDF or print this standee for your desk. Scanning the QR opens this review page directly.
+        </p>
+      </div>
+
+      {/* Centered Counter Standee Card */}
+      <div
+        id="printable-standee"
+        className="mx-auto w-full max-w-[380px] bg-[#030014] border-2 border-[#CCFF00] p-7 sm:p-9 flex flex-col items-center text-center shadow-[0_25px_70px_rgba(204,255,0,0.12)]"
+      >
+        <img
+          src="/images/logo-white.webp"
+          alt="Dietitian Ranbir Virk — Transform With Nutrition"
+          className="h-14 sm:h-16 w-auto object-contain mb-5"
+        />
+
+        <p className="font-mono text-[11px] tracking-[0.25em] text-[#CCFF00] uppercase">SCAN TO SHARE YOUR REVIEW</p>
+        <h3 className="font-display text-3xl uppercase text-white mt-1.5 leading-tight">
+          LOVED YOUR CONSULTATION?
+        </h3>
+
+        <div className="my-6 p-3.5 bg-white border-4 border-[#CCFF00] inline-flex items-center justify-center">
+          {qrDataUrl ? (
+            <img src={qrDataUrl} alt="Scan to leave a review for Dietitian Ranbir Virk" className="w-48 h-48 sm:w-52 sm:h-52" />
+          ) : (
+            <div className="w-48 h-48 sm:w-52 sm:h-52 bg-neutral-200 animate-pulse" />
+          )}
+        </div>
+
+        <p className="text-xs text-white/80 leading-relaxed max-w-[260px]">
+          Point your phone camera at the QR code to write or speak a quick review in Hinglish or English.
+        </p>
+
+        <div className="mt-5 pt-4 border-t border-white/15 w-full flex items-center justify-between font-mono text-[10px] text-white/60 uppercase">
+          <span>CHANDIGARH, INDIA</span>
+          <span className="text-[#CCFF00]">+91 79865 07960</span>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3 print:hidden">
+        <button
+          type="button"
+          onClick={handlePrintPdf}
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
+        >
+          <Download className="w-4 h-4" />
+          DOWNLOAD STANDEE PDF
+        </button>
+        <button
+          type="button"
+          onClick={handlePrintPdf}
+          className="inline-flex items-center gap-2 px-5 py-3 border border-white/25 text-white font-mono text-xs uppercase tracking-widest hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
+        >
+          <Printer className="w-4 h-4" />
+          PRINT STANDEE
+        </button>
+      </div>
+    </section>
+  )
+}

@@ -14,7 +14,7 @@ const LEGAL_CONTENT: Record<LegalDocType, { title: string; updated: string; sect
     sections: [
       {
         heading: '1. Information You Share',
-        body: 'When you submit a consultation enquiry on this website, we collect only your name, contact detail (email or phone number), and broad nutrition interest so we can respond via WhatsApp (+91 77668 33773) or the consultation form.',
+        body: 'When you submit a consultation enquiry on this website, we collect only your name, contact detail (email or phone number), and broad nutrition interest so we can respond via WhatsApp (+91 79865 07960) or the consultation form.',
       },
       {
         heading: '2. No Sensitive Medical Intake',

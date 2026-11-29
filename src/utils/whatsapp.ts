@@ -1,6 +1,6 @@
-export const WHATSAPP_NUMBER = '917766833773'
+export const WHATSAPP_NUMBER = '917986507960'
 export const WHATSAPP_DIRECT =
-  "https://wa.me/917766833773?text=Hello%20Team%20Dieticial%2C%20I'd%20like%20to%20know%20more%20about%20your%20nutrition%20consultation%20options."
+  "https://wa.me/917986507960?text=Hello%20Team%20Dieticial%2C%20I'd%20like%20to%20know%20more%20about%20your%20nutrition%20consultation%20options."
 
 export function buildWhatsAppUrl(name: string, contact: string, interest: string) {
   const labelMap: Record<string, string> = {
