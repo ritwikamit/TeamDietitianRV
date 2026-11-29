@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, ExternalLink, MapPin, Phone, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
+import { AboutModal } from './components/AboutModal'
 import { AutoPlayVideoCard } from './components/AutoPlayVideoCard'
 import { BlurReveal } from './components/BlurReveal'
 import { BrandLogo } from './components/BrandLogo'
@@ -238,6 +239,7 @@ export function App() {
   const [transformIdx, setTransformIdx] = useState(0)
   const [insightFilter, setInsightFilter] = useState<InsightFilter>('ALL')
   const [activeArticle, setActiveArticle] = useState<(typeof INSIGHTS)[number] | null>(null)
+  const [aboutOpen, setAboutOpen] = useState(false)
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
@@ -255,6 +257,7 @@ export function App() {
       if (e.key === 'Escape') {
         setActiveArticle(null)
         setLegalDoc(null)
+        setAboutOpen(false)
       }
     }
     let lastY = window.scrollY
@@ -399,23 +402,18 @@ export function App() {
           </a>
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest">
-            <a href="#about" className="text-white/70 hover:text-[#CCFF00] transition-colors">
+            <button
+              type="button"
+              onClick={() => setAboutOpen(true)}
+              className="text-white/70 hover:text-[#CCFF00] transition-colors cursor-pointer"
+            >
               ABOUT
-            </a>
-            <a href="#videos" className="text-white/70 hover:text-[#CCFF00] transition-colors">
-              VIDEOS
-            </a>
+            </button>
             <a href="#transformations" className="text-white/70 hover:text-[#CCFF00] transition-colors">
               TRANSFORMATIONS
             </a>
-            <a href="#goals" className="text-white/70 hover:text-[#CCFF00] transition-colors">
-              GOALS
-            </a>
             <a href="#services" className="text-white/70 hover:text-[#CCFF00] transition-colors">
               SERVICES
-            </a>
-            <a href="#insights" className="text-white/70 hover:text-[#CCFF00] transition-colors">
-              INSIGHTS
             </a>
             <a href="#faq" className="text-white/70 hover:text-[#CCFF00] transition-colors">
               FAQ
@@ -1205,6 +1203,7 @@ export function App() {
       </footer>
 
       <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
+      <AboutModal isOpen={aboutOpen} onClose={() => setAboutOpen(false)} />
       <CookieBanner onOpenPolicy={() => setLegalDoc('cookies')} />
       <ScrollToTop />
 
@@ -1247,6 +1246,7 @@ export function App() {
         isOpen={drawerOpen}
         initialSection={drawerSection}
         onClose={() => setDrawerOpen(false)}
+        onOpenAbout={() => setAboutOpen(true)}
       />
     </div>
   )

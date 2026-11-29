@@ -7,14 +7,35 @@ interface AutoPlayVideoCardProps {
 }
 
 export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [shouldLoad, setShouldLoad] = useState(false)
   const [muted, setMuted] = useState(true)
+
+  // Only attach video src when near the viewport so initial page load is instant
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+
+    const loadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true)
+          loadObserver.disconnect()
+        }
+      },
+      { rootMargin: '250px' }
+    )
+
+    loadObserver.observe(el)
+    return () => loadObserver.disconnect()
+  }, [])
 
   useEffect(() => {
     const el = videoRef.current
-    if (!el) return
+    if (!el || !shouldLoad) return
 
-    const observer = new IntersectionObserver(
+    const playObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           el.play().catch(() => {})
@@ -25,19 +46,22 @@ export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
       { threshold: 0.35 }
     )
 
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+    playObserver.observe(el)
+    return () => playObserver.disconnect()
+  }, [shouldLoad])
 
   return (
-    <div className="group relative aspect-[9/16] bg-black/50 border border-white/15 overflow-hidden hover:border-[#CCFF00] transition-colors">
+    <div
+      ref={containerRef}
+      className="group relative aspect-[9/16] bg-black/50 border border-white/15 overflow-hidden hover:border-[#CCFF00] transition-colors"
+    >
       <video
         ref={videoRef}
-        src={src}
+        src={shouldLoad ? src : undefined}
         muted={muted}
         loop
         playsInline
-        preload="none"
+        preload="metadata"
         aria-label={label}
         className="w-full h-full object-cover"
       />

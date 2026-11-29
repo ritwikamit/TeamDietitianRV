@@ -10,18 +10,15 @@ interface InfoDrawerProps {
   isOpen: boolean
   initialSection?: DrawerSection
   onClose: () => void
+  onOpenAbout?: () => void
 }
 
 const NAV_LINKS = [
-  { label: 'ABOUT', href: '#about', external: false },
-  { label: 'VIDEOS', href: '#videos', external: false },
-  { label: 'TRANSFORMATIONS', href: '#transformations', external: false },
-  { label: 'GOALS', href: '#goals', external: false },
-  { label: 'SERVICES', href: '#services', external: false },
-  { label: 'INSIGHTS', href: '#insights', external: false },
-  { label: 'LOCATION', href: '#location', external: false },
-  { label: 'FAQ', href: '#faq', external: false },
-  { label: 'REVIEWS', href: '/review', external: true },
+  { label: 'ABOUT', href: '#about', external: false, isAbout: true },
+  { label: 'TRANSFORMATIONS', href: '#transformations', external: false, isAbout: false },
+  { label: 'SERVICES', href: '#services', external: false, isAbout: false },
+  { label: 'FAQ', href: '#faq', external: false, isAbout: false },
+  { label: 'REVIEWS', href: '/review', external: true, isAbout: false },
 ]
 
 const SERVICES = [
@@ -90,7 +87,7 @@ const SOCIAL_LINKS = {
     'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
 }
 
-export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDrawerProps) {
+export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbout }: InfoDrawerProps) {
   const [section, setSection] = useState<DrawerSection>(initialSection)
   const [selectedGoal, setSelectedGoal] = useState(SERVICES[0].id)
   const [interest, setInterest] = useState('everyday-nutrition')
@@ -184,7 +181,15 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDra
                       href={item.href}
                       target={item.external ? '_blank' : undefined}
                       rel={item.external ? 'noreferrer' : undefined}
-                      onClick={() => onClose()}
+                      onClick={(e) => {
+                        if (item.isAbout && onOpenAbout) {
+                          e.preventDefault()
+                          onClose()
+                          onOpenAbout()
+                          return
+                        }
+                        onClose()
+                      }}
                       className="group flex items-center justify-between py-4 text-left"
                     >
                       <span className="font-display text-3xl sm:text-4xl tracking-wide text-white group-hover:text-[#CCFF00] transition-colors">
