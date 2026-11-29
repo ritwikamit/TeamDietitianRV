@@ -399,8 +399,8 @@ export function App() {
           navVisible ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
-        <div className="px-4 sm:px-6 md:px-12 py-4 sm:py-5 flex items-center justify-between gap-2">
-          <a href="#top" aria-label="Ranbir Virk Home">
+        <div className="px-3 sm:px-6 md:px-12 py-3.5 sm:py-5 flex items-center justify-between gap-2">
+          <a href="#top" aria-label="Ranbir Virk Home" className="min-w-0 shrink">
             <BrandLogo />
           </a>
 
@@ -423,28 +423,30 @@ export function App() {
             </a>
             <a
               href="/review"
-              target="_blank"
-              rel="noreferrer"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/review')
+              }}
               className="text-white/70 hover:text-[#CCFF00] transition-colors"
             >
               REVIEWS
             </a>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => openDrawer('MENU')}
-              className="md:hidden font-mono text-[11px] tracking-widest uppercase px-2.5 py-2 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] cursor-pointer"
+              className="md:hidden font-mono text-[10px] sm:text-[11px] tracking-wider sm:tracking-widest uppercase px-2 sm:px-2.5 py-1.5 sm:py-2 border border-white/25 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] cursor-pointer"
             >
               MENU
             </button>
             <button
               type="button"
               onClick={() => setAppointmentOpen(true)}
-              className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs tracking-widest uppercase px-3 sm:px-4 py-2 sm:py-2.5 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-2 font-mono text-[10px] sm:text-xs tracking-wider sm:tracking-widest uppercase px-2.5 sm:px-4 py-1.5 sm:py-2.5 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors cursor-pointer whitespace-nowrap"
             >
-              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <WhatsAppIcon className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
               BOOK APPOINTMENT
             </button>
           </div>
@@ -1169,8 +1171,10 @@ export function App() {
           <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] text-white/60">
             <a
               href="/review"
-              target="_blank"
-              rel="noreferrer"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/review')
+              }}
               className="text-[#CCFF00] hover:underline"
             >
               Leave a Review
@@ -1251,6 +1255,7 @@ export function App() {
         onClose={() => setDrawerOpen(false)}
         onOpenAbout={() => setAboutOpen(true)}
         onOpenAppointment={() => setAppointmentOpen(true)}
+        onNavigate={navigate}
       />
     </div>
   )

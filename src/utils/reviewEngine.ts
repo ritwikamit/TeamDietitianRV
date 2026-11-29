@@ -172,6 +172,56 @@ const HINGLISH_WORD_MAP: Record<string, string> = {
   का: 'ka',
   की: 'ki',
   के: 'ke',
+  वेट: 'weight',
+  लॉस: 'loss',
+  फैट: 'fat',
+  रिजल्ट: 'result',
+  रिजल्ट्स: 'results',
+  ऑनलाइन: 'online',
+  कंसल्टेशन: 'consultation',
+  थैंक: 'thank',
+  यू: 'you',
+  बेस्ट: 'best',
+  सुपर: 'super',
+  हेल्दी: 'healthy',
+  टेस्टी: 'tasty',
+  आसान: 'aasan',
+  मुश्किल: 'mushkil',
+  हमेशा: 'hamesha',
+  बिल्कुल: 'bilkul',
+  जरूर: 'zaroor',
+  ज़्यादा: 'zyada',
+  ज्यादा: 'zyada',
+  जल्दी: 'jaldi',
+  अभी: 'abhi',
+  लेकिन: 'lekin',
+  क्योंकि: 'kyunki',
+  तो: 'toh',
+  भी: 'bhi',
+  सब: 'sab',
+  कुछ: 'kuch',
+  सकते: 'sakte',
+  सकता: 'sakta',
+  सकती: 'sakti',
+  रहा: 'raha',
+  रही: 'rahi',
+  रहे: 'rahe',
+  गया: 'gaya',
+  गई: 'gayi',
+  हुआ: 'hua',
+  हुई: 'hui',
+  होता: 'hota',
+  होती: 'hoti',
+  करते: 'karte',
+  करता: 'karta',
+  करती: 'karti',
+  लगा: 'laga',
+  लगी: 'lagi',
+  रोटी: 'roti',
+  दाल: 'dal',
+  सब्जी: 'sabzi',
+  चंडीगढ़: 'chandigarh',
+  थैंक्यू: 'thank you',
 }
 
 export function devanagariToLatin(str: string): string {
@@ -265,9 +315,8 @@ export function mergeSpeechChunks(existing: string, incoming: string): string {
   const b = incoming.trim()
   if (!a) return b
   if (!b) return a
-  if (a === b || a.endsWith(b)) return a
+  if (a === b) return a
   if (b.startsWith(a)) return b
-  if (a.toLowerCase().includes(b.toLowerCase())) return a
 
   const aWords = a.split(/\s+/)
   const bWords = b.split(/\s+/)

@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink, Mic, MicOff, RotateCcw, Sparkles, Star, Wand2 } from 'lucide-react'
+import { Check, Copy, ExternalLink, Heart, Mic, MicOff, RotateCcw, Sparkles, Wand2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import {
   copyToClipboardRobust,
@@ -32,7 +32,7 @@ type SpeechRec = {
   continuous: boolean
   interimResults: boolean
   maxAlternatives: number
-  onresult: ((e: { results: ArrayLike<SpeechResultItem> }) => void) | null
+  onresult: ((e: { resultIndex?: number; results: ArrayLike<SpeechResultItem> }) => void) | null
   onerror: ((e: { error?: string }) => void) | null
   onend: (() => void) | null
   start: () => void
@@ -51,33 +51,58 @@ export function ReviewBooster() {
   const [reviewTargetUrl] = useState(() => getGoogleReviewUrl())
 
   const typeTimerRef = useRef<number | null>(null)
+  const copyTimerRef = useRef<number | null>(null)
   const recRef = useRef<SpeechRec | null>(null)
   const baseTextRef = useRef('')
+  const committedRef = useRef('')
+
+  const stopTypewriter = () => {
+    if (typeTimerRef.current) {
+      window.clearInterval(typeTimerRef.current)
+      typeTimerRef.current = null
+    }
+  }
+
+  const stopVoiceTyping = () => {
+    if (recRef.current) {
+      recRef.current.stop()
+      recRef.current = null
+    }
+    setListening(false)
+  }
+
+  const markCopied = () => {
+    setCopied(true)
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 2500)
+  }
 
   useEffect(() => {
     return () => {
-      if (typeTimerRef.current) window.clearInterval(typeTimerRef.current)
+      stopTypewriter()
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current)
       recRef.current?.stop()
     }
   }, [])
 
   // Fast typewriter effect: 2 chars every 12ms
   const streamTypewriter = (fullText: string) => {
-    if (typeTimerRef.current) window.clearInterval(typeTimerRef.current)
+    stopTypewriter()
     setReviewText('')
     let idx = 0
     typeTimerRef.current = window.setInterval(() => {
       idx += 2
       setReviewText(fullText.slice(0, idx))
-      if (idx >= fullText.length && typeTimerRef.current) {
-        window.clearInterval(typeTimerRef.current)
-        typeTimerRef.current = null
+      if (idx >= fullText.length) {
+        stopTypewriter()
       }
     }, 12)
   }
 
   const runHybridEngine = async (action: 'generate' | 'improve') => {
     if (action === 'improve' && !reviewText.trim()) return
+    stopVoiceTyping()
+    stopTypewriter()
     setLoading(true)
     setCopied(false)
 
@@ -121,8 +146,7 @@ export function ReviewBooster() {
 
   const toggleVoiceTyping = () => {
     if (listening) {
-      recRef.current?.stop()
-      setListening(false)
+      stopVoiceTyping()
       return
     }
     const win = window as unknown as {
@@ -135,8 +159,11 @@ export function ReviewBooster() {
       return
     }
 
+    stopTypewriter()
     setSpeechError(null)
+    setCopied(false)
     baseTextRef.current = reviewText.trim()
+    committedRef.current = ''
 
     const rec = new SpeechCtor()
     rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN'
@@ -145,63 +172,82 @@ export function ReviewBooster() {
     rec.maxAlternatives = 1
 
     rec.onresult = (e) => {
-      let finalChunk = ''
+      const startIdx = typeof e.resultIndex === 'number' ? e.resultIndex : 0
       let interimChunk = ''
-      for (let i = 0; i < e.results.length; i++) {
+      for (let i = startIdx; i < e.results.length; i++) {
         const res = e.results[i]
         const raw = res[0]?.transcript ?? ''
         const normalized = devanagariToLatin(raw).toLowerCase().trim()
         if (!normalized) continue
         if (res.isFinal) {
-          finalChunk = mergeSpeechChunks(finalChunk, normalized)
+          committedRef.current = mergeSpeechChunks(committedRef.current, normalized)
         } else {
           interimChunk = mergeSpeechChunks(interimChunk, normalized)
         }
       }
-      const combined = mergeSpeechChunks(baseTextRef.current, mergeSpeechChunks(finalChunk, interimChunk))
+      const spoken = mergeSpeechChunks(committedRef.current, interimChunk)
+      const combined = mergeSpeechChunks(baseTextRef.current, spoken)
       setReviewText(combined.toLowerCase())
     }
 
     rec.onerror = (ev) => {
       setListening(false)
+      recRef.current = null
       if (ev.error === 'not-allowed') {
         setSpeechError('Microphone permission denied.')
+      } else if (ev.error === 'audio-capture') {
+        setSpeechError('No microphone detected.')
+      } else if (ev.error === 'network') {
+        setSpeechError('Network error during voice typing.')
       }
     }
     rec.onend = () => {
       setListening(false)
+      recRef.current = null
     }
 
     recRef.current = rec
-    rec.start()
-    setListening(true)
+    try {
+      rec.start()
+      setListening(true)
+    } catch {
+      recRef.current = null
+      setSpeechError('Could not start voice typing. Please try again.')
+    }
   }
 
   const handleCopyBeforeOpen = () => {
+    stopVoiceTyping()
     let textToCopy = reviewText.trim().toLowerCase()
     if (!textToCopy) {
       textToCopy = generateOfflineHumanReview(lang)
       setReviewText(textToCopy)
     }
     copyToClipboardRobust(textToCopy)
-    setCopied(true)
+    markCopied()
+  }
+
+  const switchLang = (nextLang: ReviewLang) => {
+    if (nextLang === lang) return
+    stopVoiceTyping()
+    setLang(nextLang)
   }
 
   return (
     <div className="border border-white/15 bg-[#333333]/50 backdrop-blur-md p-4 sm:p-8 md:p-10 space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        {/* Star Rating */}
-        <div className="flex items-center gap-1.5" role="group" aria-label="Select star rating">
-          {[1, 2, 3, 4, 5].map((star) => (
+        {/* Experience Rating */}
+        <div className="flex items-center gap-1.5" role="group" aria-label="Select experience rating">
+          {[1, 2, 3, 4, 5].map((level) => (
             <button
-              key={star}
+              key={level}
               type="button"
-              onClick={() => setRating(star)}
-              aria-label={`${star} star${star > 1 ? 's' : ''}`}
+              onClick={() => setRating(level)}
+              aria-label={`Rate ${level} out of 5`}
               className="p-1 cursor-pointer transition-transform hover:scale-110"
             >
-              <Star
-                className={`w-6 h-6 ${star <= rating ? 'fill-[#CCFF00] text-[#CCFF00]' : 'text-white/25'}`}
+              <Heart
+                className={`w-6 h-6 ${level <= rating ? 'fill-[#CCFF00] text-[#CCFF00]' : 'text-white/25'}`}
               />
             </button>
           ))}
@@ -211,7 +257,7 @@ export function ReviewBooster() {
         <div className="inline-flex border border-white/20">
           <button
             type="button"
-            onClick={() => setLang('hi')}
+            onClick={() => switchLang('hi')}
             className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
               lang === 'hi' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
             }`}
@@ -220,7 +266,7 @@ export function ReviewBooster() {
           </button>
           <button
             type="button"
-            onClick={() => setLang('en')}
+            onClick={() => switchLang('en')}
             className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
               lang === 'en' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
             }`}
@@ -235,7 +281,11 @@ export function ReviewBooster() {
         <textarea
           rows={4}
           value={reviewText}
-          onChange={(e) => setReviewText(e.target.value.toLowerCase())}
+          onChange={(e) => {
+            stopTypewriter()
+            setCopied(false)
+            setReviewText(e.target.value.toLowerCase())
+          }}
           placeholder="tap 'generate review' or speak/type your experience in your own words..."
           aria-label="Your review text"
           className="w-full bg-black/40 border border-white/20 p-4 pr-12 text-sm sm:text-base text-white placeholder:text-white/35 focus:outline-none focus:border-[#CCFF00] transition-colors resize-none"
@@ -288,8 +338,8 @@ export function ReviewBooster() {
           <button
             type="button"
             onClick={() => {
-              copyToClipboardRobust(reviewText)
-              setCopied(true)
+              copyToClipboardRobust(reviewText.trim())
+              markCopied()
             }}
             disabled={!reviewText.trim()}
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/25 text-white/80 font-mono text-xs uppercase hover:border-[#CCFF00] hover:text-[#CCFF00] disabled:opacity-40 transition-colors cursor-pointer"
@@ -301,10 +351,16 @@ export function ReviewBooster() {
           <button
             type="button"
             onClick={() => {
+              stopVoiceTyping()
+              stopTypewriter()
+              baseTextRef.current = ''
+              committedRef.current = ''
+              setSpeechError(null)
               setReviewText('')
               setCopied(false)
             }}
             aria-label="Reset review"
+            title="Clear review"
             className="p-2.5 border border-white/20 text-white/60 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />

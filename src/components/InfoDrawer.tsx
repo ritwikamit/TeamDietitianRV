@@ -12,6 +12,7 @@ interface InfoDrawerProps {
   onClose: () => void
   onOpenAbout?: () => void
   onOpenAppointment?: () => void
+  onNavigate?: (to: string) => void
 }
 
 const NAV_LINKS = [
@@ -19,7 +20,7 @@ const NAV_LINKS = [
   { label: 'TRANSFORMATIONS', href: '#transformations', external: false, isAbout: false },
   { label: 'SERVICES', href: '#services', external: false, isAbout: false },
   { label: 'FAQ', href: '#faq', external: false, isAbout: false },
-  { label: 'REVIEWS', href: '/review', external: true, isAbout: false },
+  { label: 'REVIEWS', href: '/review', external: false, isAbout: false },
 ]
 
 const SERVICES = [
@@ -88,7 +89,7 @@ const SOCIAL_LINKS = {
     'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
 }
 
-export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbout, onOpenAppointment }: InfoDrawerProps) {
+export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbout, onOpenAppointment, onNavigate }: InfoDrawerProps) {
   const [section, setSection] = useState<DrawerSection>(initialSection)
   const [selectedGoal, setSelectedGoal] = useState(SERVICES[0].id)
   const [interest, setInterest] = useState('everyday-nutrition')
@@ -188,6 +189,12 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                             e.preventDefault()
                             onClose()
                             onOpenAbout()
+                            return
+                          }
+                          if (item.href.startsWith('/') && onNavigate) {
+                            e.preventDefault()
+                            onClose()
+                            onNavigate(item.href)
                             return
                           }
                           onClose()

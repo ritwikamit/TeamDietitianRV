@@ -63,6 +63,12 @@ body::-webkit-scrollbar {
 }
 
 @media print {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+  }
   body * {
     visibility: hidden;
   }

@@ -25,6 +25,82 @@ export function ReviewStandee() {
     window.print()
   }
 
+  const handleDownloadImage = () => {
+    if (!qrDataUrl) return
+    const canvas = document.createElement('canvas')
+    canvas.width = 760
+    canvas.height = 1040
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    ctx.fillStyle = '#030014'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.strokeStyle = '#CCFF00'
+    ctx.lineWidth = 8
+    ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32)
+
+    const qrImg = new Image()
+    qrImg.onload = () => {
+      const logoImg = new Image()
+      logoImg.onload = () => {
+        const logoH = 96
+        const logoW = (logoImg.width / logoImg.height) * logoH
+        ctx.drawImage(logoImg, (canvas.width - logoW) / 2, 64, logoW, logoH)
+        drawTextAndQr()
+      }
+      logoImg.onerror = () => drawTextAndQr()
+      logoImg.src = '/images/logo-white.webp'
+
+      function drawTextAndQr() {
+        if (!ctx) return
+        ctx.textAlign = 'center'
+        ctx.fillStyle = '#CCFF00'
+        ctx.font = '600 20px monospace'
+        ctx.fillText('SCAN TO SHARE YOUR REVIEW', canvas.width / 2, 210)
+
+        ctx.fillStyle = '#FFFFFF'
+        ctx.font = 'bold 46px sans-serif'
+        ctx.fillText('LOVED YOUR', canvas.width / 2, 275)
+        ctx.fillText('CONSULTATION?', canvas.width / 2, 330)
+
+        const qrSize = 400
+        const qrX = (canvas.width - qrSize) / 2
+        const qrY = 375
+        ctx.fillStyle = '#CCFF00'
+        ctx.fillRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32)
+        ctx.fillStyle = '#FFFFFF'
+        ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16)
+        ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize)
+
+        ctx.fillStyle = '#CCCCCC'
+        ctx.font = '22px sans-serif'
+        ctx.fillText('Point your phone camera at the QR code', canvas.width / 2, 855)
+        ctx.fillText('to share your review in Hinglish or English.', canvas.width / 2, 888)
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)'
+        ctx.lineWidth = 2
+        ctx.beginPath()
+        ctx.moveTo(64, 935)
+        ctx.lineTo(canvas.width - 64, 935)
+        ctx.stroke()
+
+        ctx.font = '18px monospace'
+        ctx.textAlign = 'left'
+        ctx.fillStyle = '#999999'
+        ctx.fillText('CHANDIGARH, INDIA', 64, 978)
+        ctx.textAlign = 'right'
+        ctx.fillStyle = '#CCFF00'
+        ctx.fillText('+91 79865 07960', canvas.width - 64, 978)
+
+        const link = document.createElement('a')
+        link.download = 'Team-Dietitian-Ranbir-Virk-Standee.png'
+        link.href = canvas.toDataURL('image/png')
+        link.click()
+      }
+    }
+    qrImg.src = qrDataUrl
+  }
+
   return (
     <section className="mt-14 pt-12 border-t border-white/10 flex flex-col items-center text-center">
       <div className="mb-6 space-y-2">
@@ -72,11 +148,12 @@ export function ReviewStandee() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3 print:hidden">
         <button
           type="button"
-          onClick={handlePrintPdf}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
+          onClick={handleDownloadImage}
+          disabled={!qrDataUrl}
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
         >
           <Download className="w-4 h-4" />
-          DOWNLOAD STANDEE PDF
+          DOWNLOAD STANDEE (PNG)
         </button>
         <button
           type="button"
@@ -84,7 +161,7 @@ export function ReviewStandee() {
           className="inline-flex items-center gap-2 px-5 py-3 border border-white/25 text-white font-mono text-xs uppercase tracking-widest hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4" />
-          PRINT STANDEE
+          SAVE PDF / PRINT
         </button>
       </div>
     </section>
