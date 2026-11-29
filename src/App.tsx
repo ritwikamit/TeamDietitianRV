@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, ExternalLink, MapPin, Phone, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { AboutModal } from './components/AboutModal'
+import { AppointmentModal } from './components/AppointmentModal'
 import { AutoPlayVideoCard } from './components/AutoPlayVideoCard'
 import { BlurReveal } from './components/BlurReveal'
 import { BrandLogo } from './components/BrandLogo'
@@ -240,6 +241,7 @@ export function App() {
   const [insightFilter, setInsightFilter] = useState<InsightFilter>('ALL')
   const [activeArticle, setActiveArticle] = useState<(typeof INSIGHTS)[number] | null>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [appointmentOpen, setAppointmentOpen] = useState(false)
   const [legalDoc, setLegalDoc] = useState<LegalDocType | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
@@ -258,6 +260,7 @@ export function App() {
         setActiveArticle(null)
         setLegalDoc(null)
         setAboutOpen(false)
+        setAppointmentOpen(false)
       }
     }
     let lastY = window.scrollY
@@ -436,15 +439,14 @@ export function App() {
             >
               MENU
             </button>
-            <a
-              href={WHATSAPP_DIRECT}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs tracking-widest uppercase px-3 sm:px-4 py-2 sm:py-2.5 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors"
+            <button
+              type="button"
+              onClick={() => setAppointmentOpen(true)}
+              className="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs tracking-widest uppercase px-3 sm:px-4 py-2 sm:py-2.5 border border-[#CCFF00] text-[#CCFF00] hover:bg-[#CCFF00] hover:text-black transition-colors cursor-pointer"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              ENQUIRE
-            </a>
+              BOOK APPOINTMENT
+            </button>
           </div>
         </div>
       </header>
@@ -1204,6 +1206,7 @@ export function App() {
 
       <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
       <AboutModal isOpen={aboutOpen} onClose={() => setAboutOpen(false)} />
+      <AppointmentModal isOpen={appointmentOpen} onClose={() => setAppointmentOpen(false)} />
       <CookieBanner onOpenPolicy={() => setLegalDoc('cookies')} />
       <ScrollToTop />
 
@@ -1247,6 +1250,7 @@ export function App() {
         initialSection={drawerSection}
         onClose={() => setDrawerOpen(false)}
         onOpenAbout={() => setAboutOpen(true)}
+        onOpenAppointment={() => setAppointmentOpen(true)}
       />
     </div>
   )

@@ -11,6 +11,7 @@ interface InfoDrawerProps {
   initialSection?: DrawerSection
   onClose: () => void
   onOpenAbout?: () => void
+  onOpenAppointment?: () => void
 }
 
 const NAV_LINKS = [
@@ -87,7 +88,7 @@ const SOCIAL_LINKS = {
     'https://docs.google.com/forms/d/e/1FAIpQLSc2GvfCpdKxSiTy4tEkMQud0JZTHTP3y2VqpyTo7hMblvCXtg/viewform',
 }
 
-export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbout }: InfoDrawerProps) {
+export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbout, onOpenAppointment }: InfoDrawerProps) {
   const [section, setSection] = useState<DrawerSection>(initialSection)
   const [selectedGoal, setSelectedGoal] = useState(SERVICES[0].id)
   const [interest, setInterest] = useState('everyday-nutrition')
@@ -174,34 +175,51 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
 
             <div className="p-6 md:p-10 flex-1">
               {section === 'MENU' && (
-                <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-white/10">
-                  {NAV_LINKS.map((item, idx) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noreferrer' : undefined}
-                      onClick={(e) => {
-                        if (item.isAbout && onOpenAbout) {
-                          e.preventDefault()
+                <>
+                  <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-white/10">
+                    {NAV_LINKS.map((item, idx) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noreferrer' : undefined}
+                        onClick={(e) => {
+                          if (item.isAbout && onOpenAbout) {
+                            e.preventDefault()
+                            onClose()
+                            onOpenAbout()
+                            return
+                          }
                           onClose()
-                          onOpenAbout()
-                          return
-                        }
-                        onClose()
-                      }}
-                      className="group flex items-center justify-between py-4 text-left"
-                    >
-                      <span className="font-display text-3xl sm:text-4xl tracking-wide text-white group-hover:text-[#CCFF00] transition-colors">
-                        {item.label}
-                      </span>
-                      <span className="font-mono text-xs text-white/50 group-hover:text-[#CCFF00] flex items-center gap-2">
-                        0{idx + 1}
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </a>
-                  ))}
-                </nav>
+                        }}
+                        className="group flex items-center justify-between py-4 text-left"
+                      >
+                        <span className="font-display text-3xl sm:text-4xl tracking-wide text-white group-hover:text-[#CCFF00] transition-colors">
+                          {item.label}
+                        </span>
+                        <span className="font-mono text-xs text-white/50 group-hover:text-[#CCFF00] flex items-center gap-2">
+                          0{idx + 1}
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </a>
+                    ))}
+                  </nav>
+                  {onOpenAppointment && (
+                    <div className="pt-6 border-t border-white/10 mt-6">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose()
+                          onOpenAppointment()
+                        }}
+                        className="w-full inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase px-4 py-3.5 bg-[#CCFF00] text-black hover:bg-white transition-colors cursor-pointer"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                        BOOK APPOINTMENT
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
 
               {section === 'SERVICES' && (
