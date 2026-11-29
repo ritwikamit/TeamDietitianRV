@@ -50,6 +50,30 @@ export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
     return () => playObserver.disconnect()
   }, [shouldLoad])
 
+  useEffect(() => {
+    const onOtherUnmute = (e: Event) => {
+      const source = (e as CustomEvent<HTMLVideoElement | null>).detail
+      if (source !== videoRef.current) {
+        if (videoRef.current) videoRef.current.muted = true
+        setMuted(true)
+      }
+    }
+    window.addEventListener('rv-video-unmute', onOtherUnmute)
+    return () => window.removeEventListener('rv-video-unmute', onOtherUnmute)
+  }, [])
+
+  const toggleMute = () => {
+    const nextMuted = !muted
+    if (!nextMuted) {
+      window.dispatchEvent(new CustomEvent('rv-video-unmute', { detail: videoRef.current }))
+    }
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted
+      if (!nextMuted) videoRef.current.play().catch(() => {})
+    }
+    setMuted(nextMuted)
+  }
+
   return (
     <div
       ref={containerRef}
@@ -69,7 +93,7 @@ export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
         <span className="font-mono text-[11px] text-white/85 uppercase tracking-wider">{label}</span>
         <button
           type="button"
-          onClick={() => setMuted((m) => !m)}
+          onClick={toggleMute}
           aria-label={muted ? `Unmute ${label}` : `Mute ${label}`}
           className="pointer-events-auto p-1.5 bg-black/60 border border-white/20 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
         >

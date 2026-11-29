@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink, Heart, Mic, MicOff, RotateCcw, Sparkles, Wand2 } from 'lucide-react'
+import { Check, Copy, ExternalLink, Mic, MicOff, RotateCcw, Sparkles, Star, Wand2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import {
   copyToClipboardRobust,
@@ -236,18 +236,18 @@ export function ReviewBooster() {
   return (
     <div className="border border-white/15 bg-[#333333]/50 backdrop-blur-md p-4 sm:p-8 md:p-10 space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        {/* Experience Rating */}
-        <div className="flex items-center gap-1.5" role="group" aria-label="Select experience rating">
-          {[1, 2, 3, 4, 5].map((level) => (
+        {/* Star Rating */}
+        <div className="flex items-center gap-1.5" role="group" aria-label="Select star rating">
+          {[1, 2, 3, 4, 5].map((star) => (
             <button
-              key={level}
+              key={star}
               type="button"
-              onClick={() => setRating(level)}
-              aria-label={`Rate ${level} out of 5`}
+              onClick={() => setRating(star)}
+              aria-label={`${star} star${star > 1 ? 's' : ''}`}
               className="p-1 cursor-pointer transition-transform hover:scale-110"
             >
-              <Heart
-                className={`w-6 h-6 ${level <= rating ? 'fill-[#CCFF00] text-[#CCFF00]' : 'text-white/25'}`}
+              <Star
+                className={`w-6 h-6 ${star <= rating ? 'fill-[#CCFF00] text-[#CCFF00]' : 'text-white/25'}`}
               />
             </button>
           ))}
