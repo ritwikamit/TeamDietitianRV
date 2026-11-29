@@ -46,7 +46,7 @@ const LEGAL_CONTENT: Record<LegalDocType, { title: string; updated: string; sect
     sections: [
       {
         heading: '1. General Information Only',
-        body: 'All content, videos, and articles on this website by Dietitian Ranbir Virk (Team Dieticial) are for general educational purposes only and do not constitute medical diagnosis or treatment.',
+        body: 'All content, videos, and articles on this website by Team Dietitian Ranbir Virk are for general educational purposes only and do not constitute medical diagnosis or treatment.',
       },
       {
         heading: '2. Consultation Enquiries',
@@ -54,7 +54,7 @@ const LEGAL_CONTENT: Record<LegalDocType, { title: string; updated: string; sect
       },
       {
         heading: '3. Intellectual Property',
-        body: 'All brand logos, original copy, and media displayed on this site belong to Dietitian Ranbir Virk / Team Dieticial.',
+        body: 'All brand logos, original copy, and media displayed on this site belong to Team Dietitian Ranbir Virk.',
       },
     ],
   },

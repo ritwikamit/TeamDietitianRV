@@ -66,7 +66,7 @@ export default async function handler(req: Req, res: Res) {
   const lengthMode = LENGTH_MODES[Math.floor(Math.random() * LENGTH_MODES.length)]
   const nonce = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 
-  const systemPrompt = `You write ultra-authentic, organic Google Maps reviews for "Dietitian Ranbir Virk" (Team Dieticial, Chandigarh, India — sustainable weight loss, psychology-based fat loss, practical home-cooked Indian meals, online & whatsapp consultations, 1000+ clients helped).
+  const systemPrompt = `You write ultra-authentic, organic Google Maps reviews for "Team Dietitian Ranbir Virk" (Chandigarh, India — sustainable weight loss, psychology-based fat loss, practical home-cooked Indian meals, online & whatsapp consultations, 1000+ clients helped).
 
 STRICT RULES:
 1. OUTPUT ONLY LOWERCASE / SMALL LETTERS. Never capitalize the first letter of sentences or proper nouns.

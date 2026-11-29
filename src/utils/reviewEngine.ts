@@ -12,7 +12,7 @@ const EN_LAZY = [
 
 const EN_OPENERS = [
   'took online consultaion with ranbir virk last month',
-  'started my weight loss journey with team dieticial',
+  'started my weight loss journey with team dietitian ranbir virk',
   'was tired of crash diets so tried ranbir sir',
   'friend suggested ranbir sir for fat loss',
   'booked the free consultation from chandigarh',
@@ -48,7 +48,7 @@ const HI_LAZY = [
 const HI_OPENERS = [
   'last month ranbir virk sir se online consultation li thi',
   'pehle bohot diets try ki par kuch tikta ni tha',
-  'dost ke kehne pe team dieticial join kiya',
+  'dost ke kehne pe team dietitian ranbir virk join kiya',
   'office ki wajah se khana peena sab bigda hua tha',
   'weight management ke liye ranbir sir se baat ki',
 ]

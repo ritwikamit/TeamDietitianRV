@@ -143,7 +143,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDra
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 280, damping: 30 }}
             className="fixed top-0 right-0 z-50 h-full w-full sm:max-w-xl md:max-w-2xl bg-[#333333] border-l border-white/5 text-white overflow-y-auto flex flex-col"
-            aria-label="Team Dieticial navigation and consultation drawer"
+            aria-label="Team Dietitian Ranbir Virk navigation and consultation drawer"
           >
             <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-5 bg-[#333333]/90 backdrop-blur-md border-b border-white/10">
               <button
@@ -272,9 +272,9 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose }: InfoDra
                 <div className="space-y-5">
                   <h2 className="font-display text-4xl text-[#CCFF00]">RANBIR VIRK</h2>
                   <p className="text-white/85 leading-relaxed">
-                    Welcome to <strong>Team Dieticial</strong>. Nutrition is personal—what works for one person may not
-                    fit another&apos;s routine, preferences, or circumstances. Keep it practical, make space for the
-                    foods you enjoy, and focus on habits that fit your everyday life.
+                    Welcome to <strong>Team Dietitian Ranbir Virk</strong>. Nutrition is personal—what works for one
+                    person may not fit another&apos;s routine, preferences, or circumstances. Keep it practical, make
+                    space for the foods you enjoy, and focus on habits that fit your everyday life.
                   </p>
                   <div className="pt-3 flex flex-wrap gap-3">
                     <a
