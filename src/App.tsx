@@ -287,8 +287,8 @@ export function App() {
 
   useEffect(() => {
     document.title = isReviewPage
-      ? 'Leave a Review — Dietitian Ranbir Virk | Team Dieticial'
-      : 'Dietitian Ranbir Virk — Team Dieticial | Sustainable & Psychology-Based Nutrition'
+      ? 'Leave a Review — Team Dietitian Ranbir Virk'
+      : 'Team Dietitian Ranbir Virk | Sustainable & Psychology-Based Nutrition'
   }, [isReviewPage])
 
   const navigate = (to: string) => {
@@ -456,7 +456,7 @@ export function App() {
         <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-10 h-[92svh] sm:h-[92vh] md:h-[96vh] lg:h-[100vh] w-full sm:max-w-5xl sm:left-1/2 sm:-translate-x-1/2 flex items-end justify-center">
           <img
             src="/images/trans.webp"
-            alt="Ranbir Virk, Team Dieticial"
+            alt="Team Dietitian Ranbir Virk"
             fetchPriority="high"
             className="h-full w-full sm:w-auto object-cover object-top sm:object-contain sm:object-bottom brightness-95 grayscale contrast-125 drop-shadow-[0_25px_50px_rgba(0,0,0,0.65)] hover:scale-[1.04] transition-transform duration-700 ease-out"
           />
@@ -491,9 +491,9 @@ export function App() {
 
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 overflow-hidden pb-1">
           <div className="animate-marquee whitespace-nowrap font-display text-4xl sm:text-7xl md:text-8xl uppercase tracking-wider text-stroke-marquee">
-            <span className="pr-8">RANBIR VIRK // TEAM DIETICIAL // NUTRITION, ONE DAY AT A TIME //</span>
+            <span className="pr-8">TEAM DIETITIAN RANBIR VIRK // NUTRITION, ONE DAY AT A TIME //</span>
             <span className="pr-8" aria-hidden="true">
-              RANBIR VIRK // TEAM DIETICIAL // NUTRITION, ONE DAY AT A TIME //
+              TEAM DIETITIAN RANBIR VIRK // NUTRITION, ONE DAY AT A TIME //
             </span>
           </div>
         </div>
