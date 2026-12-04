@@ -29,7 +29,7 @@ export function ParticleBackground() {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
     renderer.setSize(width, height)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.setClearColor(0xff971d, 1)
+    renderer.setClearColor(0x000000, 0)
     container.appendChild(renderer.domElement)
 
     const composer = new EffectComposer(renderer)
