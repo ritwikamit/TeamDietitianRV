@@ -377,7 +377,7 @@ export function App() {
           <ReviewStandee />
         </main>
 
-        <footer className="relative z-20 border-t border-[#FFE8D6] bg-[#FF971D]/95 py-8 text-center">
+        <footer className="relative z-20 border-t border-[#FFE8D6] bg-[#FF971D] py-8 text-center">
           <p className="font-mono text-xs text-white/75">© 2026 Dietitian | Ranbir Virk. All Rights Reserved.</p>
         </footer>
         <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
@@ -1111,7 +1111,7 @@ export function App() {
       </section>
 
       {/* Redesigned Footer */}
-      <footer className="relative z-20 border-t border-[#FFE8D6] bg-[#FF971D]/95 py-12">
+      <footer className="relative z-20 border-t border-[#FFE8D6] bg-[#FF971D] py-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <a href="#top" className="-ml-1 sm:ml-0 self-start">
             <BrandLogo size="footer" />

@@ -3,9 +3,6 @@ import * as THREE from 'three'
 import { Line2 } from 'three/examples/jsm/lines/Line2.js'
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 
 const PARTICLE_COUNT = 15000
 const LINE_COUNT = 530
@@ -31,11 +28,6 @@ export function ParticleBackground() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setClearColor(0x000000, 0)
     container.appendChild(renderer.domElement)
-
-    const composer = new EffectComposer(renderer)
-    composer.addPass(new RenderPass(scene, camera))
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.8, 0.1, 1.0)
-    composer.addPass(bloomPass)
 
     // 15,000 interactive particles
     const positions = new Float32Array(PARTICLE_COUNT * 3)
@@ -116,8 +108,6 @@ export function ParticleBackground() {
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
-      composer.setSize(w, h)
-      bloomPass.resolution.set(w, h)
       lineMaterial.resolution.set(w, h)
     }
 
@@ -182,7 +172,7 @@ export function ParticleBackground() {
         }
       }
 
-      composer.render()
+      renderer.render(scene, camera)
     }
 
     animate()
@@ -197,8 +187,6 @@ export function ParticleBackground() {
         line.geo.dispose()
       }
       lineMaterial.dispose()
-      bloomPass.dispose()
-      composer.dispose()
       renderer.dispose()
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement)
