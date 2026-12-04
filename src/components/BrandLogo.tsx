@@ -6,7 +6,7 @@ export function BrandLogo({ size = 'header' }: BrandLogoProps) {
   const heightClass =
     size === 'footer'
       ? 'h-24 sm:h-28 md:h-32 max-w-[280px] sm:max-w-none'
-      : 'h-9 sm:h-14 md:h-20 max-w-[115px] sm:max-w-none'
+      : 'h-12 sm:h-16 md:h-24 max-w-[145px] sm:max-w-none'
 
   return (
     <span className="group inline-flex items-center">

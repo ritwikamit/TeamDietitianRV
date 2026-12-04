@@ -13,7 +13,7 @@ export function ReviewStandee() {
       width: 560,
       margin: 2,
       color: {
-        dark: '#FFFFFF',
+        dark: '#1A1A1A',
         light: '#FFFFFF',
       },
     })
@@ -49,16 +49,16 @@ export function ReviewStandee() {
         drawTextAndQr()
       }
       logoImg.onerror = () => drawTextAndQr()
-      logoImg.src = '/images/logo-white.webp'
+      logoImg.src = '/images/orange-logo.png'
 
       function drawTextAndQr() {
         if (!ctx) return
         ctx.textAlign = 'center'
         ctx.fillStyle = '#FF971D'
-        ctx.font = '600 20px monospace'
+        ctx.font = 'bold 20px sans-serif'
         ctx.fillText('SCAN TO SHARE YOUR REVIEW', canvas.width / 2, 210)
 
-        ctx.fillStyle = '#FFFFFF'
+        ctx.fillStyle = '#1A1A1A'
         ctx.font = 'bold 46px sans-serif'
         ctx.fillText('LOVED YOUR', canvas.width / 2, 275)
         ctx.fillText('CONSULTATION?', canvas.width / 2, 330)
@@ -72,21 +72,21 @@ export function ReviewStandee() {
         ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16)
         ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize)
 
-        ctx.fillStyle = '#CCCCCC'
+        ctx.fillStyle = '#4A4A4A'
         ctx.font = '22px sans-serif'
         ctx.fillText('Point your phone camera at the QR code', canvas.width / 2, 855)
         ctx.fillText('to share your review in Hinglish or English.', canvas.width / 2, 888)
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.2)'
+        ctx.strokeStyle = '#FFE8D6'
         ctx.lineWidth = 2
         ctx.beginPath()
         ctx.moveTo(64, 935)
         ctx.lineTo(canvas.width - 64, 935)
         ctx.stroke()
 
-        ctx.font = '18px monospace'
+        ctx.font = 'bold 18px sans-serif'
         ctx.textAlign = 'left'
-        ctx.fillStyle = '#999999'
+        ctx.fillStyle = '#555555'
         ctx.fillText('CHANDIGARH, INDIA', 64, 978)
         ctx.textAlign = 'right'
         ctx.fillStyle = '#FF971D'
@@ -104,25 +104,25 @@ export function ReviewStandee() {
   return (
     <section className="mt-14 pt-12 border-t border-[#FFE8D6] flex flex-col items-center text-center">
       <div className="mb-6 space-y-2">
-        <p className="font-mono text-xs tracking-widest text-[#FF971D] uppercase">COUNTER DISPLAY // QR STANDEE</p>
-        <h2 className="font-display text-3xl sm:text-4xl uppercase">PRINTABLE CLINIC STANDEE</h2>
-        <p className="text-[#1A1A1A]/65 text-xs sm:text-sm max-w-md mx-auto">
-          Download as PDF or print this standee for your desk. Scanning the QR opens this review page directly.
+        <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">COUNTER DISPLAY // QR STANDEE</p>
+        <h2 className="font-display text-3xl sm:text-4xl uppercase text-white">PRINTABLE CLINIC STANDEE</h2>
+        <p className="text-white/90 text-xs sm:text-sm max-w-md mx-auto">
+          Download as PNG or save as PDF for your desk. Scanning the QR opens this review page directly.
         </p>
       </div>
 
       {/* Centered Counter Standee Card */}
       <div
         id="printable-standee"
-        className="mx-auto w-full max-w-[380px] bg-[#FFFFFF] border-2 border-[#FF971D] p-7 sm:p-9 flex flex-col items-center text-center shadow-[0_25px_70px_rgba(204,255,0,0.12)]"
+        className="mx-auto w-full max-w-[380px] bg-[#FFFFFF] border-2 border-[#FFE8D6] p-7 sm:p-9 flex flex-col items-center text-center shadow-2xl"
       >
         <img
-          src="/images/logo-white.webp"
+          src="/images/orange-logo.png"
           alt="Dietitian Ranbir Virk — Transform With Nutrition"
           className="h-14 sm:h-16 w-auto object-contain mb-5"
         />
 
-        <p className="font-mono text-[11px] tracking-[0.25em] text-[#FF971D] uppercase">SCAN TO SHARE YOUR REVIEW</p>
+        <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-[#FF971D] uppercase">SCAN TO SHARE YOUR REVIEW</p>
         <h3 className="font-display text-3xl uppercase text-[#1A1A1A] mt-1.5 leading-tight">
           LOVED YOUR CONSULTATION?
         </h3>
@@ -139,7 +139,7 @@ export function ReviewStandee() {
           Point your phone camera at the QR code to write or speak a quick review in Hinglish or English.
         </p>
 
-        <div className="mt-5 pt-4 border-t border-[#FFE8D6] w-full flex items-center justify-between font-mono text-[10px] text-[#1A1A1A]/60 uppercase">
+        <div className="mt-5 pt-4 border-t border-[#FFE8D6] w-full flex items-center justify-between font-mono text-[10px] font-semibold text-[#1A1A1A]/65 uppercase">
           <span>CHANDIGARH, INDIA</span>
           <span className="text-[#FF971D]">+91 79865 07960</span>
         </div>
@@ -150,7 +150,7 @@ export function ReviewStandee() {
           type="button"
           onClick={handleDownloadImage}
           disabled={!qrDataUrl}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#FF971D] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-[#FFE8D6] disabled:opacity-50 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFFFFF] text-[#FF971D] font-mono text-xs font-bold uppercase tracking-widest shadow-md hover:bg-[#1A1A1A] hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
         >
           <Download className="w-4 h-4" />
           DOWNLOAD STANDEE (PNG)
@@ -158,7 +158,7 @@ export function ReviewStandee() {
         <button
           type="button"
           onClick={handlePrintPdf}
-          className="inline-flex items-center gap-2 px-5 py-3 border border-[#FF971D]/40 text-[#1A1A1A] font-mono text-xs uppercase tracking-widest hover:border-[#FF971D] hover:text-[#FF971D] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-3 border-2 border-white text-white font-mono text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-[#FF971D] transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           SAVE PDF / PRINT

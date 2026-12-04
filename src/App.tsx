@@ -132,7 +132,7 @@ const DIET_VIDEOS = [
   { id: 'Dac6tvUMt-f', label: 'Diet Guide // 01', src: '/videos/opt/Dac6tvUMt-f.mp4' },
   { id: 'DaaYOvgtoGg', label: 'Diet Guide // 02', src: '/videos/opt/DaaYOvgtoGg.mp4' },
   { id: 'DZ91BiKtSgc', label: 'Diet Guide // 03', src: '/videos/opt/DZ91BiKtSgc.mp4' },
-  { id: 'Da4U8QEx4Ep', label: 'Diet Guide // 04', src: '/transformations/opt/Da4U8QEx4Ep.mp4' },
+  { id: 'DfuQX11BmvY', label: 'Diet Guide // 04', src: '/videos/opt/DfuQX11BmvY.mp4' },
 ]
 
 const TRANSFORMATION_SLIDES = [
@@ -357,7 +357,7 @@ export function App() {
               e.preventDefault()
               navigate('/')
             }}
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase px-4 py-2.5 border border-[#FF971D]/40 text-white hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest uppercase px-4 py-2.5 border-2 border-white text-white hover:bg-white hover:text-[#FF971D] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> HOME
           </a>
@@ -470,14 +470,14 @@ export function App() {
             <span className="block text-stroke-white text-[22px] sm:text-[36px] md:text-[52px] lg:text-[70px]">
               BETTER EATING. HEALTHIER
             </span>
-            <span className="block text-[#E84A00] [text-shadow:0_2px_0_#FFFFFF,0_6px_24px_rgba(0,0,0,0.3)] text-[56px] sm:text-[96px] md:text-[135px] lg:text-[180px]">
+            <span className="block font-normal bg-gradient-to-b from-[#FFE8D6] via-[#FF7A00] to-[#D9480F] bg-clip-text text-transparent [-webkit-text-stroke:1.5px_#FFFFFF] drop-shadow-[0_6px_20px_rgba(0,0,0,0.22)] text-[56px] sm:text-[96px] md:text-[135px] lg:text-[180px]">
               <ScrambleText text={ROTATING_WORDS[wordIndex]} />
             </span>
           </h1>
 
           <p
             key={bioKey}
-            className="mt-4 sm:mt-6 max-w-[92vw] sm:max-w-xl text-xs sm:text-base text-[#1A1A1A] font-sans font-medium leading-relaxed bg-[#FFFFFF]/95 backdrop-blur-[2px] px-3.5 sm:px-4 py-2.5 rounded shadow-md"
+            className="mt-4 sm:mt-6 max-w-[92vw] sm:max-w-xl text-xs sm:text-base text-white font-sans font-medium leading-relaxed bg-black/25 backdrop-blur-md border border-white/30 px-4 sm:px-5 py-2.5 rounded shadow-lg"
           >
             {BIO_TEXT.split('').map((char, index) => (
               <motion.span
