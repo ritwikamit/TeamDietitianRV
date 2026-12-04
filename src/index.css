@@ -18,8 +18,8 @@ body::-webkit-scrollbar {
 }
 
 ::selection {
-  background-color: #ccff00;
-  color: #000000;
+  background-color: #ff971d;
+  color: #ffffff;
 }
 
 @keyframes marquee {
@@ -39,18 +39,18 @@ body::-webkit-scrollbar {
 
 .text-stroke-white {
   color: transparent;
-  -webkit-text-stroke: 1px #ffffff;
+  -webkit-text-stroke: 1px #1a1a1a;
 }
 
 @media (min-width: 768px) {
   .text-stroke-white {
-    -webkit-text-stroke: 2px #ffffff;
+    -webkit-text-stroke: 2px #1a1a1a;
   }
 }
 
 .text-stroke-marquee {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+  -webkit-text-stroke: 1px rgba(255, 151, 29, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

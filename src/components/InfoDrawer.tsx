@@ -141,10 +141,10 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 280, damping: 30 }}
-            className="fixed top-0 right-0 z-50 h-full w-full sm:max-w-xl md:max-w-2xl bg-[#333333] border-l border-white/5 text-white overflow-y-auto flex flex-col"
+            className="fixed top-0 right-0 z-50 h-full w-full sm:max-w-xl md:max-w-2xl bg-[#F9F6F7] border-l border-white/5 text-[#1A1A1A] overflow-y-auto flex flex-col"
             aria-label="Team Dietitian Ranbir Virk navigation and consultation drawer"
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-5 bg-[#333333]/90 backdrop-blur-md border-b border-white/10">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-5 bg-[#F9F6F7]/90 backdrop-blur-md border-b border-[#FFE8D6]">
               <button
                 type="button"
                 onClick={() => {
@@ -152,7 +152,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                   setError(null)
                   setSection('MENU')
                 }}
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-white/70 hover:text-[#CCFF00] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-[#1A1A1A]/70 hover:text-[#FF971D] transition-colors cursor-pointer"
               >
                 {section !== 'MENU' ? (
                   <>
@@ -168,7 +168,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="p-2 text-white/70 hover:text-[#CCFF00] transition-colors cursor-pointer"
+                className="p-2 text-[#1A1A1A]/70 hover:text-[#FF971D] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -201,10 +201,10 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                         }}
                         className="group flex items-center justify-between py-4 text-left"
                       >
-                        <span className="font-display text-3xl sm:text-4xl tracking-wide text-white group-hover:text-[#CCFF00] transition-colors">
+                        <span className="font-display text-3xl sm:text-4xl tracking-wide text-[#1A1A1A] group-hover:text-[#FF971D] transition-colors">
                           {item.label}
                         </span>
-                        <span className="font-mono text-xs text-white/50 group-hover:text-[#CCFF00] flex items-center gap-2">
+                        <span className="font-mono text-xs text-[#1A1A1A]/50 group-hover:text-[#FF971D] flex items-center gap-2">
                           0{idx + 1}
                           <ArrowUpRight className="w-4 h-4" />
                         </span>
@@ -212,14 +212,14 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                     ))}
                   </nav>
                   {onOpenAppointment && (
-                    <div className="pt-6 border-t border-white/10 mt-6">
+                    <div className="pt-6 border-t border-[#FFE8D6] mt-6">
                       <button
                         type="button"
                         onClick={() => {
                           onClose()
                           onOpenAppointment()
                         }}
-                        className="w-full inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase px-4 py-3.5 bg-[#CCFF00] text-black hover:bg-white transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase px-4 py-3.5 bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors cursor-pointer"
                       >
                         <WhatsAppIcon className="w-4 h-4" />
                         BOOK APPOINTMENT
@@ -231,16 +231,16 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
 
               {section === 'SERVICES' && (
                 <div className="space-y-6">
-                  <h2 className="font-display text-4xl text-[#CCFF00]">NUTRITION SERVICES</h2>
+                  <h2 className="font-display text-4xl text-[#FF971D]">NUTRITION SERVICES</h2>
                   {SERVICES.map((s) => (
-                    <div key={s.id} className="border-b border-white/10 pb-5">
-                      <p className="font-mono text-xs text-white/50">{s.tag}</p>
+                    <div key={s.id} className="border-b border-[#FFE8D6] pb-5">
+                      <p className="font-mono text-xs text-[#1A1A1A]/50">{s.tag}</p>
                       <h3 className="font-display text-2xl mt-1">{s.title}</h3>
-                      <p className="text-sm text-white/80 mt-2 leading-relaxed">{s.desc}</p>
+                      <p className="text-sm text-[#1A1A1A]/80 mt-2 leading-relaxed">{s.desc}</p>
                       <button
                         type="button"
                         onClick={() => jumpToEnquiry(s.id)}
-                        className="mt-3 font-mono text-xs text-[#CCFF00] hover:underline cursor-pointer"
+                        className="mt-3 font-mono text-xs text-[#FF971D] hover:underline cursor-pointer"
                       >
                         ENQUIRE ON WHATSAPP →
                       </button>
@@ -251,7 +251,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
 
               {section === 'GOAL EXPLORER' && (
                 <div className="space-y-6">
-                  <h2 className="font-display text-4xl text-[#CCFF00]">WHAT WOULD YOU LIKE TO WORK ON?</h2>
+                  <h2 className="font-display text-4xl text-[#FF971D]">WHAT WOULD YOU LIKE TO WORK ON?</h2>
                   <div className="flex flex-col gap-3" role="radiogroup" aria-label="Select nutrition goal">
                     {SERVICES.map((s) => (
                       <button
@@ -262,22 +262,22 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                         onClick={() => setSelectedGoal(s.id)}
                         className={`p-4 text-left border transition-colors cursor-pointer ${
                           selectedGoal === s.id
-                            ? 'border-[#CCFF00] bg-black/30 text-[#CCFF00]'
-                            : 'border-white/15 text-white/80 hover:border-white/40'
+                            ? 'border-[#FF971D] bg-[#FFE8D6]/50 text-[#FF971D]'
+                            : 'border-[#FFE8D6] text-[#1A1A1A]/80 hover:border-white/40'
                         }`}
                       >
                         <span className="font-display text-xl block">{s.title}</span>
-                        <span className="font-mono text-xs text-white/60">{s.tag}</span>
+                        <span className="font-mono text-xs text-[#1A1A1A]/60">{s.tag}</span>
                       </button>
                     ))}
                   </div>
-                  <div className="p-5 bg-black/25 border border-white/10 space-y-4">
+                  <div className="p-5 bg-[#FFE8D6]/40 border border-[#FFE8D6] space-y-4">
                     <h3 className="font-display text-2xl">{activeGoal.title}</h3>
-                    <p className="text-sm text-white/80 leading-relaxed">{activeGoal.desc}</p>
+                    <p className="text-sm text-[#1A1A1A]/80 leading-relaxed">{activeGoal.desc}</p>
                     <button
                       type="button"
                       onClick={() => jumpToEnquiry(activeGoal.id)}
-                      className="bg-[#CCFF00] text-black font-mono text-xs font-semibold tracking-widest uppercase px-5 py-3 hover:bg-white transition-colors cursor-pointer"
+                      className="bg-[#FF971D] text-black font-mono text-xs font-semibold tracking-widest uppercase px-5 py-3 hover:bg-[#FFE8D6] transition-colors cursor-pointer"
                     >
                       ENQUIRE ON WHATSAPP
                     </button>
@@ -287,12 +287,12 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
 
               {section === 'INSIGHTS' && (
                 <div className="space-y-6">
-                  <h2 className="font-display text-4xl text-[#CCFF00]">INSIGHTS JOURNAL</h2>
+                  <h2 className="font-display text-4xl text-[#FF971D]">INSIGHTS JOURNAL</h2>
                   {INSIGHTS.map((item) => (
-                    <article key={item.title} className="border-b border-white/10 pb-5">
-                      <p className="font-mono text-xs text-white/50">{item.tag}</p>
+                    <article key={item.title} className="border-b border-[#FFE8D6] pb-5">
+                      <p className="font-mono text-xs text-[#1A1A1A]/50">{item.tag}</p>
                       <h3 className="font-display text-2xl mt-1">{item.title}</h3>
-                      <p className="text-sm text-white/80 mt-2 leading-relaxed">{item.desc}</p>
+                      <p className="text-sm text-[#1A1A1A]/80 mt-2 leading-relaxed">{item.desc}</p>
                     </article>
                   ))}
                 </div>
@@ -300,8 +300,8 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
 
               {section === 'ABOUT' && (
                 <div className="space-y-5">
-                  <h2 className="font-display text-4xl text-[#CCFF00]">RANBIR VIRK</h2>
-                  <p className="text-white/85 leading-relaxed">
+                  <h2 className="font-display text-4xl text-[#FF971D]">RANBIR VIRK</h2>
+                  <p className="text-[#1A1A1A]/85 leading-relaxed">
                     Welcome to <strong>Team Dietitian Ranbir Virk</strong>. Nutrition is personal—what works for one
                     person may not fit another&apos;s routine, preferences, or circumstances. Keep it practical, make
                     space for the foods you enjoy, and focus on habits that fit your everyday life.
@@ -311,7 +311,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                       href={SOCIAL_LINKS.instagram}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-white/25 hover:border-[#CCFF00] hover:text-[#CCFF00]"
+                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-[#FF971D]/40 hover:border-[#FF971D] hover:text-[#FF971D]"
                     >
                       <InstagramIcon className="w-4 h-4" /> INSTAGRAM
                     </a>
@@ -319,7 +319,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                       href={SOCIAL_LINKS.facebook}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-white/25 hover:border-[#CCFF00] hover:text-[#CCFF00]"
+                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-[#FF971D]/40 hover:border-[#FF971D] hover:text-[#FF971D]"
                     >
                       <FacebookIcon className="w-4 h-4" /> FACEBOOK
                     </a>
@@ -327,7 +327,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                       href={WHATSAPP_DIRECT}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-white/25 hover:border-[#CCFF00] hover:text-[#CCFF00]"
+                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-[#FF971D]/40 hover:border-[#FF971D] hover:text-[#FF971D]"
                     >
                       <WhatsAppIcon className="w-4 h-4" /> WHATSAPP
                     </a>
@@ -335,7 +335,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                       href={SOCIAL_LINKS.googleForm}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-white/25 hover:border-[#CCFF00] hover:text-[#CCFF00]"
+                      className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2 border border-[#FF971D]/40 hover:border-[#FF971D] hover:text-[#FF971D]"
                     >
                       <MapPin className="w-4 h-4" /> FREE CONSULTATION FORM
                     </a>
@@ -345,11 +345,11 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
 
               {section === 'FAQ' && (
                 <div className="space-y-4">
-                  <h2 className="font-display text-4xl text-[#CCFF00] mb-4">COMMON QUESTIONS</h2>
+                  <h2 className="font-display text-4xl text-[#FF971D] mb-4">COMMON QUESTIONS</h2>
                   {FAQS.map((item, idx) => {
                     const expanded = openFaq === idx
                     return (
-                      <div key={item.q} className="border-b border-white/10 pb-3">
+                      <div key={item.q} className="border-b border-[#FFE8D6] pb-3">
                         <button
                           type="button"
                           aria-expanded={expanded}
@@ -357,9 +357,9 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                           className="w-full flex items-center justify-between py-2 text-left font-medium cursor-pointer"
                         >
                           <span>{item.q}</span>
-                          <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180 text-[#CCFF00]' : ''}`} />
+                          <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180 text-[#FF971D]' : ''}`} />
                         </button>
-                        {expanded && <p className="text-sm text-white/75 pt-1 pb-2 leading-relaxed">{item.a}</p>}
+                        {expanded && <p className="text-sm text-[#1A1A1A]/75 pt-1 pb-2 leading-relaxed">{item.a}</p>}
                       </div>
                     )
                   })}
@@ -368,18 +368,18 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
 
               {section === "LET'S WORK" && (
                 <div>
-                  <h2 className="font-display text-4xl text-[#CCFF00] mb-2">WHATSAPP CONSULTATION ENQUIRY</h2>
-                  <p className="text-sm text-white/70 mb-6">
+                  <h2 className="font-display text-4xl text-[#FF971D] mb-2">WHATSAPP CONSULTATION ENQUIRY</h2>
+                  <p className="text-sm text-[#1A1A1A]/70 mb-6">
                     Tell us how to reach you and what you are interested in. Submitting redirects to WhatsApp (+91 79865
                     07960).
                   </p>
 
                   {submittedUrl ? (
-                    <div className="p-6 border border-[#CCFF00]/40 bg-black/20 flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#CCFF00] shrink-0 mt-0.5" />
+                    <div className="p-6 border border-[#FF971D]/40 bg-[#FFE8D6]/40 flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-[#FF971D] shrink-0 mt-0.5" />
                       <div className="space-y-2">
-                        <p className="font-mono text-sm text-[#CCFF00]">OPENING WHATSAPP (+91 79865 07960)</p>
-                        <p className="text-sm text-white/80">
+                        <p className="font-mono text-sm text-[#FF971D]">OPENING WHATSAPP (+91 79865 07960)</p>
+                        <p className="text-sm text-[#1A1A1A]/80">
                           Thanks for reaching out. Your enquiry has been prepared for WhatsApp. This is not a confirmed
                           appointment.
                         </p>
@@ -387,7 +387,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                           href={submittedUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 font-mono text-xs text-[#CCFF00] underline"
+                          className="inline-flex items-center gap-2 font-mono text-xs text-[#FF971D] underline"
                         >
                           <WhatsAppIcon className="w-4 h-4" /> OPEN WHATSAPP MANUALLY
                         </a>
@@ -402,7 +402,7 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                       )}
 
                       <div>
-                        <label htmlFor="client-name" className="block font-mono text-xs text-white/60 mb-2">
+                        <label htmlFor="client-name" className="block font-mono text-xs text-[#1A1A1A]/60 mb-2">
                           YOUR NAME
                         </label>
                         <input
@@ -411,12 +411,12 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Enter your name"
-                          className="w-full bg-transparent border-b border-white/40 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[#CCFF00] transition-colors"
+                          className="w-full bg-transparent border-b border-white/40 py-2.5 text-[#1A1A1A] placeholder:text-[#1A1A1A]/30 focus:outline-none focus:border-[#FF971D] transition-colors"
                         />
                       </div>
 
                       <div>
-                        <label htmlFor="client-contact" className="block font-mono text-xs text-white/60 mb-2">
+                        <label htmlFor="client-contact" className="block font-mono text-xs text-[#1A1A1A]/60 mb-2">
                           EMAIL ADDRESS OR PHONE NUMBER
                         </label>
                         <input
@@ -425,48 +425,48 @@ export function InfoDrawer({ isOpen, initialSection = 'MENU', onClose, onOpenAbo
                           value={contact}
                           onChange={(e) => setContact(e.target.value)}
                           placeholder="you@example.com or +91 98765 43210"
-                          className="w-full bg-transparent border-b border-white/40 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[#CCFF00] transition-colors"
+                          className="w-full bg-transparent border-b border-white/40 py-2.5 text-[#1A1A1A] placeholder:text-[#1A1A1A]/30 focus:outline-none focus:border-[#FF971D] transition-colors"
                         />
                       </div>
 
                       <div>
-                        <label htmlFor="project-scope" className="block font-mono text-xs text-white/60 mb-2">
+                        <label htmlFor="project-scope" className="block font-mono text-xs text-[#1A1A1A]/60 mb-2">
                           WHAT ARE YOU INTERESTED IN?
                         </label>
                         <select
                           id="project-scope"
                           value={interest}
                           onChange={(e) => setInterest(e.target.value)}
-                          className="w-full bg-transparent border-b border-white/40 py-2.5 text-white focus:outline-none focus:border-[#CCFF00] transition-colors"
+                          className="w-full bg-transparent border-b border-white/40 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#FF971D] transition-colors"
                         >
-                          <option value="everyday-nutrition" className="bg-[#333333] text-white">
+                          <option value="everyday-nutrition" className="bg-[#F9F6F7] text-[#1A1A1A]">
                             Everyday nutrition
                           </option>
-                          <option value="weight-management" className="bg-[#333333] text-white">
+                          <option value="weight-management" className="bg-[#F9F6F7] text-[#1A1A1A]">
                             Weight management
                           </option>
-                          <option value="fitness-nutrition" className="bg-[#333333] text-white">
+                          <option value="fitness-nutrition" className="bg-[#F9F6F7] text-[#1A1A1A]">
                             Fitness nutrition
                           </option>
-                          <option value="not-sure" className="bg-[#333333] text-white">
+                          <option value="not-sure" className="bg-[#F9F6F7] text-[#1A1A1A]">
                             Not sure yet
                           </option>
                         </select>
                       </div>
 
-                      <label className="flex items-start gap-3 text-xs text-white/75 cursor-pointer pt-1">
+                      <label className="flex items-start gap-3 text-xs text-[#1A1A1A]/75 cursor-pointer pt-1">
                         <input
                           type="checkbox"
                           checked={consent}
                           onChange={(e) => setConsent(e.target.checked)}
-                          className="mt-0.5 accent-[#CCFF00] w-4 h-4"
+                          className="mt-0.5 accent-[#FF971D] w-4 h-4"
                         />
                         <span>I agree to be contacted on WhatsApp about this enquiry.</span>
                       </label>
 
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#CCFF00] text-black font-mono font-semibold text-sm tracking-widest uppercase py-3.5 hover:bg-white transition-colors cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#FF971D] text-black font-mono font-semibold text-sm tracking-widest uppercase py-3.5 hover:bg-[#FFE8D6] transition-colors cursor-pointer"
                       >
                         <WhatsAppIcon className="w-4 h-4" />
                         CONTINUE TO WHATSAPP

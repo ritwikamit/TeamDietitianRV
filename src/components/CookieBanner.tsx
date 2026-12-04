@@ -42,12 +42,12 @@ export function CookieBanner({ onOpenPolicy }: CookieBannerProps) {
   return (
     <aside
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 bg-[#030014]/95 backdrop-blur-md border border-[#CCFF00]/40 p-5 shadow-2xl"
+      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 bg-[#FFFFFF]/95 backdrop-blur-md border border-[#FF971D]/40 p-5 shadow-2xl"
     >
-      <p className="font-mono text-xs text-[#CCFF00] uppercase tracking-widest mb-1.5">COOKIE PREFERENCES</p>
-      <p className="text-xs text-white/80 leading-relaxed">
+      <p className="font-mono text-xs text-[#FF971D] uppercase tracking-widest mb-1.5">COOKIE PREFERENCES</p>
+      <p className="text-xs text-[#1A1A1A]/80 leading-relaxed">
         We use essential cookies to remember your preferences and keep the site fast.{' '}
-        <button type="button" onClick={onOpenPolicy} className="text-[#CCFF00] underline cursor-pointer">
+        <button type="button" onClick={onOpenPolicy} className="text-[#FF971D] underline cursor-pointer">
           Read Cookies Policy
         </button>
       </p>

@@ -234,7 +234,7 @@ export function ReviewBooster() {
   }
 
   return (
-    <div className="border border-white/15 bg-[#333333]/50 backdrop-blur-md p-4 sm:p-8 md:p-10 space-y-5 sm:space-y-6">
+    <div className="border border-[#FFE8D6] bg-[#F9F6F7]/50 backdrop-blur-md p-4 sm:p-8 md:p-10 space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Star Rating */}
         <div className="flex items-center gap-1.5" role="group" aria-label="Select star rating">
@@ -247,19 +247,19 @@ export function ReviewBooster() {
               className="p-1 cursor-pointer transition-transform hover:scale-110"
             >
               <Star
-                className={`w-6 h-6 ${star <= rating ? 'fill-[#CCFF00] text-[#CCFF00]' : 'text-white/25'}`}
+                className={`w-6 h-6 ${star <= rating ? 'fill-[#FF971D] text-[#FF971D]' : 'text-[#1A1A1A]/25'}`}
               />
             </button>
           ))}
         </div>
 
         {/* Language Switcher */}
-        <div className="inline-flex border border-white/20">
+        <div className="inline-flex border border-[#FFE8D6]">
           <button
             type="button"
             onClick={() => switchLang('hi')}
             className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
-              lang === 'hi' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
+              lang === 'hi' ? 'bg-[#FF971D] text-black font-semibold' : 'text-[#1A1A1A]/70 hover:text-[#1A1A1A]'
             }`}
           >
             Hinglish
@@ -268,7 +268,7 @@ export function ReviewBooster() {
             type="button"
             onClick={() => switchLang('en')}
             className={`px-3.5 py-1.5 font-mono text-xs uppercase cursor-pointer transition-colors ${
-              lang === 'en' ? 'bg-[#CCFF00] text-black font-semibold' : 'text-white/70 hover:text-white'
+              lang === 'en' ? 'bg-[#FF971D] text-black font-semibold' : 'text-[#1A1A1A]/70 hover:text-[#1A1A1A]'
             }`}
           >
             English
@@ -288,7 +288,7 @@ export function ReviewBooster() {
           }}
           placeholder="tap 'generate review' or speak/type your experience in your own words..."
           aria-label="Your review text"
-          className="w-full bg-black/40 border border-white/20 p-4 pr-12 text-sm sm:text-base text-white placeholder:text-white/35 focus:outline-none focus:border-[#CCFF00] transition-colors resize-none"
+          className="w-full bg-[#F9F6F7] border border-[#FFE8D6] p-4 pr-12 text-sm sm:text-base text-[#1A1A1A] placeholder:text-[#1A1A1A]/35 focus:outline-none focus:border-[#FF971D] transition-colors resize-none"
         />
         <button
           type="button"
@@ -297,8 +297,8 @@ export function ReviewBooster() {
           title={listening ? 'Stop voice typing' : 'Voice typing'}
           className={`absolute top-3 right-3 p-2 border transition-colors cursor-pointer ${
             listening
-              ? 'border-[#CCFF00] bg-[#CCFF00] text-black animate-pulse'
-              : 'border-white/20 text-white/70 hover:border-[#CCFF00] hover:text-[#CCFF00]'
+              ? 'border-[#FF971D] bg-[#FF971D] text-black animate-pulse'
+              : 'border-[#FFE8D6] text-[#1A1A1A]/70 hover:border-[#FF971D] hover:text-[#FF971D]'
           }`}
         >
           {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -306,7 +306,7 @@ export function ReviewBooster() {
       </div>
 
       {listening && (
-        <p className="font-mono text-[11px] text-[#CCFF00]">
+        <p className="font-mono text-[11px] text-[#FF971D]">
           LISTENING ({lang === 'hi' ? 'HINGLISH' : 'ENGLISH'})... SPEAK NATURALLY
         </p>
       )}
@@ -319,7 +319,7 @@ export function ReviewBooster() {
             type="button"
             disabled={loading}
             onClick={() => runHybridEngine('generate')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#CCFF00] disabled:opacity-60 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-black font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#FF971D] disabled:opacity-60 transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             {loading ? 'WRITING...' : 'GENERATE REVIEW'}
@@ -329,7 +329,7 @@ export function ReviewBooster() {
             type="button"
             disabled={loading || !reviewText.trim()}
             onClick={() => runHybridEngine('improve')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-white font-mono text-xs uppercase tracking-wider hover:border-[#CCFF00] hover:text-[#CCFF00] disabled:opacity-40 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#FF971D]/40 text-[#1A1A1A] font-mono text-xs uppercase tracking-wider hover:border-[#FF971D] hover:text-[#FF971D] disabled:opacity-40 transition-colors cursor-pointer"
           >
             <Wand2 className="w-3.5 h-3.5" />
             AI POLISH
@@ -342,9 +342,9 @@ export function ReviewBooster() {
               markCopied()
             }}
             disabled={!reviewText.trim()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-white/25 text-white/80 font-mono text-xs uppercase hover:border-[#CCFF00] hover:text-[#CCFF00] disabled:opacity-40 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-[#FF971D]/40 text-[#1A1A1A]/80 font-mono text-xs uppercase hover:border-[#FF971D] hover:text-[#FF971D] disabled:opacity-40 transition-colors cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-[#CCFF00]" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#FF971D]" /> : <Copy className="w-3.5 h-3.5" />}
             {copied ? 'COPIED' : 'COPY'}
           </button>
 
@@ -361,7 +361,7 @@ export function ReviewBooster() {
             }}
             aria-label="Reset review"
             title="Clear review"
-            className="p-2.5 border border-white/20 text-white/60 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
+            className="p-2.5 border border-[#FFE8D6] text-[#1A1A1A]/60 hover:text-[#1A1A1A] hover:border-white/50 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -372,7 +372,7 @@ export function ReviewBooster() {
           target="_blank"
           rel="noreferrer"
           onClick={handleCopyBeforeOpen}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#FF971D] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-[#FFE8D6] transition-colors cursor-pointer"
         >
           COPY &amp; POST ON GOOGLE <ExternalLink className="w-3.5 h-3.5" />
         </a>

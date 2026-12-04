@@ -9,8 +9,8 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 
 const PARTICLE_COUNT = 15000
 const LINE_COUNT = 530
-const BASE_COLOR = new THREE.Color(0x001f3f)
-const ACCENT_COLOR = new THREE.Color(0xccff00)
+const BASE_COLOR = new THREE.Color(0xffe8d6)
+const ACCENT_COLOR = new THREE.Color(0xff971d)
 
 export function ParticleBackground() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -29,7 +29,7 @@ export function ParticleBackground() {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
     renderer.setSize(width, height)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.setClearColor(0x030014, 1)
+    renderer.setClearColor(0xffffff, 1)
     container.appendChild(renderer.domElement)
 
     const composer = new EffectComposer(renderer)
@@ -60,10 +60,10 @@ export function ParticleBackground() {
     particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 
     const particleMat = new THREE.PointsMaterial({
-      size: 0.5,
-      opacity: 0.2,
+      size: 0.55,
+      opacity: 0.45,
       transparent: true,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       vertexColors: true,
       depthWrite: false,
     })
@@ -73,9 +73,9 @@ export function ParticleBackground() {
 
     // 530 energy lines moving forward in Z-space
     const lineMaterial = new LineMaterial({
-      color: 0x88aaff,
+      color: 0xff971d,
       linewidth: 0.005,
-      opacity: 0.2,
+      opacity: 0.14,
       transparent: true,
       dashed: true,
       dashSize: 2,

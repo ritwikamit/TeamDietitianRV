@@ -29,18 +29,18 @@ export function ScrollToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll back to top"
-      className={`fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#030014]/90 backdrop-blur-md flex items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 ${
+      className={`fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#FFFFFF]/95 shadow-lg border border-[#FFE8D6] backdrop-blur-md flex items-center justify-center transition-all duration-300 cursor-pointer hover:scale-110 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >
       <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r={RADIUS} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="2.5" />
+        <circle cx="24" cy="24" r={RADIUS} fill="none" stroke="#FFE8D6" strokeWidth="2.5" />
         <circle
           cx="24"
           cy="24"
           r={RADIUS}
           fill="none"
-          stroke="#CCFF00"
+          stroke="#FF971D"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}

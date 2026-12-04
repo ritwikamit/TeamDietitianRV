@@ -13,7 +13,7 @@ export function ReviewStandee() {
       width: 560,
       margin: 2,
       color: {
-        dark: '#030014',
+        dark: '#FFFFFF',
         light: '#FFFFFF',
       },
     })
@@ -33,9 +33,9 @@ export function ReviewStandee() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    ctx.fillStyle = '#030014'
+    ctx.fillStyle = '#FFFFFF'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.strokeStyle = '#CCFF00'
+    ctx.strokeStyle = '#FF971D'
     ctx.lineWidth = 8
     ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32)
 
@@ -54,7 +54,7 @@ export function ReviewStandee() {
       function drawTextAndQr() {
         if (!ctx) return
         ctx.textAlign = 'center'
-        ctx.fillStyle = '#CCFF00'
+        ctx.fillStyle = '#FF971D'
         ctx.font = '600 20px monospace'
         ctx.fillText('SCAN TO SHARE YOUR REVIEW', canvas.width / 2, 210)
 
@@ -66,7 +66,7 @@ export function ReviewStandee() {
         const qrSize = 400
         const qrX = (canvas.width - qrSize) / 2
         const qrY = 375
-        ctx.fillStyle = '#CCFF00'
+        ctx.fillStyle = '#FF971D'
         ctx.fillRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32)
         ctx.fillStyle = '#FFFFFF'
         ctx.fillRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16)
@@ -89,7 +89,7 @@ export function ReviewStandee() {
         ctx.fillStyle = '#999999'
         ctx.fillText('CHANDIGARH, INDIA', 64, 978)
         ctx.textAlign = 'right'
-        ctx.fillStyle = '#CCFF00'
+        ctx.fillStyle = '#FF971D'
         ctx.fillText('+91 79865 07960', canvas.width - 64, 978)
 
         const link = document.createElement('a')
@@ -102,11 +102,11 @@ export function ReviewStandee() {
   }
 
   return (
-    <section className="mt-14 pt-12 border-t border-white/10 flex flex-col items-center text-center">
+    <section className="mt-14 pt-12 border-t border-[#FFE8D6] flex flex-col items-center text-center">
       <div className="mb-6 space-y-2">
-        <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">COUNTER DISPLAY // QR STANDEE</p>
+        <p className="font-mono text-xs tracking-widest text-[#FF971D] uppercase">COUNTER DISPLAY // QR STANDEE</p>
         <h2 className="font-display text-3xl sm:text-4xl uppercase">PRINTABLE CLINIC STANDEE</h2>
-        <p className="text-white/65 text-xs sm:text-sm max-w-md mx-auto">
+        <p className="text-[#1A1A1A]/65 text-xs sm:text-sm max-w-md mx-auto">
           Download as PDF or print this standee for your desk. Scanning the QR opens this review page directly.
         </p>
       </div>
@@ -114,7 +114,7 @@ export function ReviewStandee() {
       {/* Centered Counter Standee Card */}
       <div
         id="printable-standee"
-        className="mx-auto w-full max-w-[380px] bg-[#030014] border-2 border-[#CCFF00] p-7 sm:p-9 flex flex-col items-center text-center shadow-[0_25px_70px_rgba(204,255,0,0.12)]"
+        className="mx-auto w-full max-w-[380px] bg-[#FFFFFF] border-2 border-[#FF971D] p-7 sm:p-9 flex flex-col items-center text-center shadow-[0_25px_70px_rgba(204,255,0,0.12)]"
       >
         <img
           src="/images/logo-white.webp"
@@ -122,12 +122,12 @@ export function ReviewStandee() {
           className="h-14 sm:h-16 w-auto object-contain mb-5"
         />
 
-        <p className="font-mono text-[11px] tracking-[0.25em] text-[#CCFF00] uppercase">SCAN TO SHARE YOUR REVIEW</p>
-        <h3 className="font-display text-3xl uppercase text-white mt-1.5 leading-tight">
+        <p className="font-mono text-[11px] tracking-[0.25em] text-[#FF971D] uppercase">SCAN TO SHARE YOUR REVIEW</p>
+        <h3 className="font-display text-3xl uppercase text-[#1A1A1A] mt-1.5 leading-tight">
           LOVED YOUR CONSULTATION?
         </h3>
 
-        <div className="my-6 p-3.5 bg-white border-4 border-[#CCFF00] inline-flex items-center justify-center">
+        <div className="my-6 p-3.5 bg-white border-4 border-[#FF971D] inline-flex items-center justify-center">
           {qrDataUrl ? (
             <img src={qrDataUrl} alt="Scan to leave a review for Dietitian Ranbir Virk" className="w-48 h-48 sm:w-52 sm:h-52" />
           ) : (
@@ -135,13 +135,13 @@ export function ReviewStandee() {
           )}
         </div>
 
-        <p className="text-xs text-white/80 leading-relaxed max-w-[260px]">
+        <p className="text-xs text-[#1A1A1A]/80 leading-relaxed max-w-[260px]">
           Point your phone camera at the QR code to write or speak a quick review in Hinglish or English.
         </p>
 
-        <div className="mt-5 pt-4 border-t border-white/15 w-full flex items-center justify-between font-mono text-[10px] text-white/60 uppercase">
+        <div className="mt-5 pt-4 border-t border-[#FFE8D6] w-full flex items-center justify-between font-mono text-[10px] text-[#1A1A1A]/60 uppercase">
           <span>CHANDIGARH, INDIA</span>
-          <span className="text-[#CCFF00]">+91 79865 07960</span>
+          <span className="text-[#FF971D]">+91 79865 07960</span>
         </div>
       </div>
 
@@ -150,7 +150,7 @@ export function ReviewStandee() {
           type="button"
           onClick={handleDownloadImage}
           disabled={!qrDataUrl}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#CCFF00] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#FF971D] text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-[#FFE8D6] disabled:opacity-50 transition-colors cursor-pointer"
         >
           <Download className="w-4 h-4" />
           DOWNLOAD STANDEE (PNG)
@@ -158,7 +158,7 @@ export function ReviewStandee() {
         <button
           type="button"
           onClick={handlePrintPdf}
-          className="inline-flex items-center gap-2 px-5 py-3 border border-white/25 text-white font-mono text-xs uppercase tracking-widest hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-3 border border-[#FF971D]/40 text-[#1A1A1A] font-mono text-xs uppercase tracking-widest hover:border-[#FF971D] hover:text-[#FF971D] transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           SAVE PDF / PRINT

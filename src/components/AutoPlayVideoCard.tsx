@@ -77,7 +77,7 @@ export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
   return (
     <div
       ref={containerRef}
-      className="group relative aspect-[9/16] bg-black/50 border border-white/15 overflow-hidden hover:border-[#CCFF00] transition-colors"
+      className="group relative aspect-[9/16] bg-black/50 border border-[#FFE8D6] overflow-hidden hover:border-[#FF971D] transition-colors"
     >
       <video
         ref={videoRef}
@@ -90,12 +90,12 @@ export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
         className="w-full h-full object-cover"
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-between">
-        <span className="font-mono text-[11px] text-white/85 uppercase tracking-wider">{label}</span>
+        <span className="font-mono text-[11px] text-[#1A1A1A]/85 uppercase tracking-wider">{label}</span>
         <button
           type="button"
           onClick={toggleMute}
           aria-label={muted ? `Unmute ${label}` : `Mute ${label}`}
-          className="pointer-events-auto p-1.5 bg-black/60 border border-white/20 text-white hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors cursor-pointer"
+          className="pointer-events-auto p-1.5 bg-black/60 border border-[#FFE8D6] text-[#1A1A1A] hover:border-[#FF971D] hover:text-[#FF971D] transition-colors cursor-pointer"
         >
           {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
         </button>

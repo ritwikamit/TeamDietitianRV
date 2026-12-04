@@ -73,12 +73,12 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="legal-modal-title"
-        className="bg-[#333333] border border-white/15 max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-9 space-y-5"
+        className="bg-[#F9F6F7] border border-[#FFE8D6] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 md:p-9 space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#FFE8D6] pb-4">
           <div>
-            <p className="font-mono text-xs text-[#CCFF00]">{data.updated}</p>
+            <p className="font-mono text-xs text-[#FF971D]">{data.updated}</p>
             <h2 id="legal-modal-title" className="font-display text-3xl md:text-4xl mt-1">
               {data.title}
             </h2>
@@ -87,7 +87,7 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close legal dialog"
-            className="p-1.5 text-white/70 hover:text-[#CCFF00] cursor-pointer"
+            className="p-1.5 text-[#1A1A1A]/70 hover:text-[#FF971D] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -96,8 +96,8 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
         <div className="space-y-4">
           {data.sections.map((s) => (
             <div key={s.heading} className="space-y-1.5">
-              <h3 className="font-mono text-xs text-[#CCFF00] uppercase tracking-wider">{s.heading}</h3>
-              <p className="text-sm text-white/85 leading-relaxed">{s.body}</p>
+              <h3 className="font-mono text-xs text-[#FF971D] uppercase tracking-wider">{s.heading}</h3>
+              <p className="text-sm text-[#1A1A1A]/85 leading-relaxed">{s.body}</p>
             </div>
           ))}
         </div>

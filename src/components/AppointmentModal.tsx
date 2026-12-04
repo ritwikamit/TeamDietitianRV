@@ -92,17 +92,17 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="appointment-modal-title"
-        className="bg-[#030014] border border-[#CCFF00]/40 max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 shadow-2xl relative"
+        className="bg-[#FFFFFF] border border-[#FF971D]/40 max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4 mb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#FFE8D6] pb-4 mb-5">
           <div>
-            <p className="font-mono text-[11px] text-[#CCFF00] uppercase tracking-widest flex items-center gap-1.5">
+            <p className="font-mono text-[11px] text-[#FF971D] uppercase tracking-widest flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               DIRECT CONSULTATION BOOKING
             </p>
-            <h2 id="appointment-modal-title" className="font-display text-2xl sm:text-3xl uppercase mt-1 text-white">
+            <h2 id="appointment-modal-title" className="font-display text-2xl sm:text-3xl uppercase mt-1 text-[#1A1A1A]">
               {isBooked ? 'APPOINTMENT BOOKED!' : 'BOOK APPOINTMENT'}
             </h2>
           </div>
@@ -110,7 +110,7 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
             type="button"
             onClick={handleResetAndClose}
             aria-label="Close dialog"
-            className="p-1.5 text-white/70 hover:text-[#CCFF00] transition-colors cursor-pointer"
+            className="p-1.5 text-[#1A1A1A]/70 hover:text-[#FF971D] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -120,38 +120,38 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
         {isBooked ? (
           <div className="space-y-5 py-2">
             <div className="flex flex-col items-center text-center space-y-3">
-              <div className="w-16 h-16 rounded-full bg-[#CCFF00]/15 border-2 border-[#CCFF00] flex items-center justify-center text-[#CCFF00] animate-pulse">
+              <div className="w-16 h-16 rounded-full bg-[#FF971D]/15 border-2 border-[#FF971D] flex items-center justify-center text-[#FF971D] animate-pulse">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
-              <p className="font-mono text-xs tracking-widest text-[#CCFF00] uppercase">
+              <p className="font-mono text-xs tracking-widest text-[#FF971D] uppercase">
                 DETAILS FORWARDED TO WHATSAPP
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl text-white">
+              <h3 className="font-display text-2xl sm:text-3xl text-[#1A1A1A]">
                 WE LOOK FORWARD TO CONSULTING WITH YOU
               </h3>
-              <p className="text-white/80 text-xs sm:text-sm leading-relaxed max-w-md">
+              <p className="text-[#1A1A1A]/80 text-xs sm:text-sm leading-relaxed max-w-md">
                 Your consultation request has been prepared and sent to{' '}
-                <strong className="text-[#CCFF00]">Team Dietitian Ranbir Virk</strong> (+91 79865 07960). Once you hit send on WhatsApp, our team will confirm your scheduled slot.
+                <strong className="text-[#FF971D]">Team Dietitian Ranbir Virk</strong> (+91 79865 07960). Once you hit send on WhatsApp, our team will confirm your scheduled slot.
               </p>
             </div>
 
             {/* Booking Summary Box */}
-            <div className="bg-white/5 border border-white/10 p-4 space-y-2 text-xs sm:text-sm font-mono">
-              <div className="flex justify-between border-b border-white/10 pb-2">
-                <span className="text-white/50">NAME:</span>
-                <span className="text-white font-sans font-medium">{name}</span>
+            <div className="bg-[#F9F6F7] border border-[#FFE8D6] p-4 space-y-2 text-xs sm:text-sm font-mono">
+              <div className="flex justify-between border-b border-[#FFE8D6] pb-2">
+                <span className="text-[#1A1A1A]/50">NAME:</span>
+                <span className="text-[#1A1A1A] font-sans font-medium">{name}</span>
               </div>
-              <div className="flex justify-between border-b border-white/10 pb-2">
-                <span className="text-white/50">CONTACT:</span>
-                <span className="text-white font-sans">{phone}</span>
+              <div className="flex justify-between border-b border-[#FFE8D6] pb-2">
+                <span className="text-[#1A1A1A]/50">CONTACT:</span>
+                <span className="text-[#1A1A1A] font-sans">{phone}</span>
               </div>
-              <div className="flex justify-between border-b border-white/10 pb-2">
-                <span className="text-white/50">CONSULTATION:</span>
-                <span className="text-[#CCFF00] font-sans font-medium">{service}</span>
+              <div className="flex justify-between border-b border-[#FFE8D6] pb-2">
+                <span className="text-[#1A1A1A]/50">CONSULTATION:</span>
+                <span className="text-[#FF971D] font-sans font-medium">{service}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-white/50">PREFERRED SLOT:</span>
-                <span className="text-white font-sans">
+                <span className="text-[#1A1A1A]/50">PREFERRED SLOT:</span>
+                <span className="text-[#1A1A1A] font-sans">
                   {slot} {preferredDate ? `(${preferredDate})` : ''}
                 </span>
               </div>
@@ -163,7 +163,7 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
                   href={lastWhatsAppUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase px-4 py-3 bg-[#CCFF00] text-black hover:bg-white transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase px-4 py-3 bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   RE-OPEN WHATSAPP CHAT
@@ -173,7 +173,7 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="w-full font-mono text-xs tracking-widest uppercase px-4 py-2.5 border border-white/20 text-white/80 hover:border-white/50 hover:text-white transition-colors cursor-pointer"
+                className="w-full font-mono text-xs tracking-widest uppercase px-4 py-2.5 border border-[#FFE8D6] text-[#1A1A1A]/80 hover:border-white/50 hover:text-[#1A1A1A] transition-colors cursor-pointer"
               >
                 DONE / CLOSE
               </button>
@@ -182,7 +182,7 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
         ) : (
           /* State 2: Booking Form */
           <form onSubmit={handleSubmit} className="space-y-4">
-            <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#1A1A1A]/70 leading-relaxed">
               Fill in your details below. We will instantly format your appointment request and connect you with Dietitian Ranbir Virk on WhatsApp to confirm your slot.
             </p>
 
@@ -193,8 +193,8 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
             )}
 
             <div className="space-y-1.5">
-              <label htmlFor="apt-name" className="block font-mono text-xs text-white/70 uppercase tracking-wider">
-                Full Name <span className="text-[#CCFF00]">*</span>
+              <label htmlFor="apt-name" className="block font-mono text-xs text-[#1A1A1A]/70 uppercase tracking-wider">
+                Full Name <span className="text-[#FF971D]">*</span>
               </label>
               <input
                 id="apt-name"
@@ -203,13 +203,13 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Gurpreet Singh"
-                className="w-full bg-white/5 border border-white/20 focus:border-[#CCFF00] focus:outline-hidden px-3.5 py-2.5 text-sm text-white placeholder-white/30 transition-colors"
+                className="w-full bg-[#F9F6F7] border border-[#FFE8D6] focus:border-[#FF971D] focus:outline-hidden px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder-white/30 transition-colors"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="apt-phone" className="block font-mono text-xs text-white/70 uppercase tracking-wider">
-                WhatsApp / Phone Number <span className="text-[#CCFF00]">*</span>
+              <label htmlFor="apt-phone" className="block font-mono text-xs text-[#1A1A1A]/70 uppercase tracking-wider">
+                WhatsApp / Phone Number <span className="text-[#FF971D]">*</span>
               </label>
               <input
                 id="apt-phone"
@@ -218,22 +218,22 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. +91 98765 43210"
-                className="w-full bg-white/5 border border-white/20 focus:border-[#CCFF00] focus:outline-hidden px-3.5 py-2.5 text-sm text-white placeholder-white/30 transition-colors"
+                className="w-full bg-[#F9F6F7] border border-[#FFE8D6] focus:border-[#FF971D] focus:outline-hidden px-3.5 py-2.5 text-sm text-[#1A1A1A] placeholder-white/30 transition-colors"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="apt-service" className="block font-mono text-xs text-white/70 uppercase tracking-wider">
+              <label htmlFor="apt-service" className="block font-mono text-xs text-[#1A1A1A]/70 uppercase tracking-wider">
                 Consultation Goal / Category
               </label>
               <select
                 id="apt-service"
                 value={service}
                 onChange={(e) => setService(e.target.value)}
-                className="w-full bg-[#0a0620] border border-white/20 focus:border-[#CCFF00] focus:outline-hidden px-3.5 py-2.5 text-sm text-white transition-colors"
+                className="w-full bg-[#FFFFFF] border border-[#FFE8D6] focus:border-[#FF971D] focus:outline-hidden px-3.5 py-2.5 text-sm text-[#1A1A1A] transition-colors"
               >
                 {CONSULTATION_TYPES.map((type) => (
-                  <option key={type} value={type} className="bg-[#0a0620] text-white">
+                  <option key={type} value={type} className="bg-[#FFFFFF] text-[#1A1A1A]">
                     {type}
                   </option>
                 ))}
@@ -242,17 +242,17 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label htmlFor="apt-slot" className="block font-mono text-xs text-white/70 uppercase tracking-wider">
+                <label htmlFor="apt-slot" className="block font-mono text-xs text-[#1A1A1A]/70 uppercase tracking-wider">
                   Preferred Time Slot
                 </label>
                 <select
                   id="apt-slot"
                   value={slot}
                   onChange={(e) => setSlot(e.target.value)}
-                  className="w-full bg-[#0a0620] border border-white/20 focus:border-[#CCFF00] focus:outline-hidden px-3.5 py-2.5 text-sm text-white transition-colors"
+                  className="w-full bg-[#FFFFFF] border border-[#FFE8D6] focus:border-[#FF971D] focus:outline-hidden px-3.5 py-2.5 text-sm text-[#1A1A1A] transition-colors"
                 >
                   {TIME_SLOTS.map((s) => (
-                    <option key={s} value={s} className="bg-[#0a0620] text-white">
+                    <option key={s} value={s} className="bg-[#FFFFFF] text-[#1A1A1A]">
                       {s}
                     </option>
                   ))}
@@ -260,7 +260,7 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="apt-date" className="block font-mono text-xs text-white/70 uppercase tracking-wider">
+                <label htmlFor="apt-date" className="block font-mono text-xs text-[#1A1A1A]/70 uppercase tracking-wider">
                   Preferred Date (Optional)
                 </label>
                 <input
@@ -268,13 +268,13 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
                   type="date"
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
-                  className="w-full bg-white/5 border border-white/20 focus:border-[#CCFF00] focus:outline-hidden px-3.5 py-2 text-sm text-white transition-colors"
+                  className="w-full bg-[#F9F6F7] border border-[#FFE8D6] focus:border-[#FF971D] focus:outline-hidden px-3.5 py-2 text-sm text-[#1A1A1A] transition-colors"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="apt-notes" className="block font-mono text-xs text-white/70 uppercase tracking-wider">
+              <label htmlFor="apt-notes" className="block font-mono text-xs text-[#1A1A1A]/70 uppercase tracking-wider">
                 Specific Health Goal or Questions (Optional)
               </label>
               <textarea
@@ -283,17 +283,17 @@ export function AppointmentModal({ isOpen, onClose }: AppointmentModalProps) {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Weight loss with Indian vegetarian diet, desk job routine..."
-                className="w-full bg-white/5 border border-white/20 focus:border-[#CCFF00] focus:outline-hidden px-3.5 py-2 text-sm text-white placeholder-white/30 resize-none transition-colors"
+                className="w-full bg-[#F9F6F7] border border-[#FFE8D6] focus:border-[#FF971D] focus:outline-hidden px-3.5 py-2 text-sm text-[#1A1A1A] placeholder-white/30 resize-none transition-colors"
               />
             </div>
 
-            <p className="text-[11px] font-mono text-white/50 leading-relaxed">
+            <p className="text-[11px] font-mono text-[#1A1A1A]/50 leading-relaxed">
               By submitting, your details will be opened in WhatsApp to message Team Dietitian Ranbir Virk (+91 79865 07960) for instant appointment scheduling.
             </p>
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase px-4 py-3.5 bg-[#CCFF00] text-black hover:bg-white transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold tracking-widest uppercase px-4 py-3.5 bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors cursor-pointer"
             >
               <WhatsAppIcon className="w-4 h-4" />
               CONFIRM &amp; BOOK VIA WHATSAPP
