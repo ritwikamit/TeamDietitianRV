@@ -3,7 +3,7 @@
 @theme {
   --font-display: "Anton", "Impact", "Arial Black", sans-serif;
   --font-sans: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --font-mono: "Space Grotesk", "Inter", system-ui, sans-serif;
 }
 
 html {

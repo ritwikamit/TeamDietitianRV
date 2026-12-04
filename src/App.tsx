@@ -129,9 +129,10 @@ const INFORMATIVE_VIDEOS = [
 ]
 
 const DIET_VIDEOS = [
-  { id: 'Dac6tvUMt-f', label: 'Diet Guide // 01' },
-  { id: 'DaaYOvgtoGg', label: 'Diet Guide // 02' },
-  { id: 'DZ91BiKtSgc', label: 'Diet Guide // 03' },
+  { id: 'Dac6tvUMt-f', label: 'Diet Guide // 01', src: '/videos/opt/Dac6tvUMt-f.mp4' },
+  { id: 'DaaYOvgtoGg', label: 'Diet Guide // 02', src: '/videos/opt/DaaYOvgtoGg.mp4' },
+  { id: 'DZ91BiKtSgc', label: 'Diet Guide // 03', src: '/videos/opt/DZ91BiKtSgc.mp4' },
+  { id: 'Da4U8QEx4Ep', label: 'Diet Guide // 04', src: '/transformations/opt/Da4U8QEx4Ep.mp4' },
 ]
 
 const TRANSFORMATION_SLIDES = [
@@ -404,7 +405,7 @@ export function App() {
             <BrandLogo />
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 font-mono text-xs font-bold tracking-widest">
             <button
               type="button"
               onClick={() => setAboutOpen(true)}
@@ -469,14 +470,14 @@ export function App() {
             <span className="block text-stroke-white text-[22px] sm:text-[36px] md:text-[52px] lg:text-[70px]">
               BETTER EATING. HEALTHIER
             </span>
-            <span className="block text-[#FFE8D6] text-[56px] sm:text-[96px] md:text-[135px] lg:text-[180px]">
+            <span className="block text-[#E84A00] [text-shadow:0_2px_0_#FFFFFF,0_6px_24px_rgba(0,0,0,0.3)] text-[56px] sm:text-[96px] md:text-[135px] lg:text-[180px]">
               <ScrambleText text={ROTATING_WORDS[wordIndex]} />
             </span>
           </h1>
 
           <p
             key={bioKey}
-            className="mt-4 sm:mt-6 max-w-[92vw] sm:max-w-xl text-xs sm:text-base text-white/90 font-sans leading-relaxed bg-[#FFFFFF]/60 backdrop-blur-[2px] px-3.5 sm:px-4 py-2 rounded"
+            className="mt-4 sm:mt-6 max-w-[92vw] sm:max-w-xl text-xs sm:text-base text-[#1A1A1A] font-sans font-medium leading-relaxed bg-[#FFFFFF]/95 backdrop-blur-[2px] px-3.5 sm:px-4 py-2.5 rounded shadow-md"
           >
             {BIO_TEXT.split('').map((char, index) => (
               <motion.span
@@ -517,23 +518,23 @@ export function App() {
 
           <div className="lg:col-span-6 space-y-6">
             <BlurReveal>
-              <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">01 // DIETITIAN RANBIR VIRK</p>
+              <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">01 // DIETITIAN RANBIR VIRK</p>
               <h2 className="font-display text-4xl md:text-6xl uppercase leading-[0.95] mt-2">
                 FOOD SHOULD FIT YOUR LIFE, NOT THE OTHER WAY AROUND.
               </h2>
             </BlurReveal>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div className="border border-[#FFE8D6] bg-[#F9F6F7] p-3">
-                <p className="font-display text-2xl text-[#FFE8D6]">1000+</p>
-                <p className="font-mono text-[11px] text-white/85 uppercase">Clients Helped</p>
+              <div className="border border-[#FFE8D6] bg-[#FFFFFF] p-3.5 shadow-sm">
+                <p className="font-display text-2xl text-[#FF971D]">1000+</p>
+                <p className="font-mono text-[11px] font-semibold text-[#1A1A1A]/75 uppercase">Clients Helped</p>
               </div>
-              <div className="border border-[#FFE8D6] bg-[#F9F6F7] p-3">
-                <p className="font-display text-lg text-white">SUSTAINABLE</p>
-                <p className="font-mono text-[11px] text-white/85 uppercase">Weight Loss</p>
+              <div className="border border-[#FFE8D6] bg-[#FFFFFF] p-3.5 shadow-sm">
+                <p className="font-display text-lg text-[#1A1A1A]">SUSTAINABLE</p>
+                <p className="font-mono text-[11px] font-semibold text-[#1A1A1A]/75 uppercase">Weight Loss</p>
               </div>
-              <div className="border border-[#FFE8D6] bg-[#F9F6F7] p-3">
-                <p className="font-display text-lg text-white">PSYCHOLOGY</p>
-                <p className="font-mono text-[11px] text-white/85 uppercase">Based Fat Loss</p>
+              <div className="border border-[#FFE8D6] bg-[#FFFFFF] p-3.5 shadow-sm">
+                <p className="font-display text-lg text-[#1A1A1A]">PSYCHOLOGY</p>
+                <p className="font-mono text-[11px] font-semibold text-[#1A1A1A]/75 uppercase">Based Fat Loss</p>
               </div>
             </div>
             <p className="text-white/90 leading-relaxed">
@@ -554,7 +555,7 @@ export function App() {
                 href={SOCIAL_LINKS.googleForm}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-4 py-2.5 bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs font-bold px-4 py-2.5 bg-[#FFFFFF] text-[#FF971D] hover:bg-[#FFE8D6] transition-colors shadow-sm"
               >
                 BOOK FREE ONLINE CONSULTATION <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -600,7 +601,7 @@ export function App() {
       <section id="videos" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-[#FFE8D6] space-y-12">
         <div>
           <BlurReveal>
-            <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">02 // INFORMATIVE VIDEOS</p>
+            <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">02 // INFORMATIVE VIDEOS</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">NUTRITION INSIGHTS IN MOTION.</h2>
           </BlurReveal>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
@@ -611,11 +612,11 @@ export function App() {
         </div>
 
         <div>
-          <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">02B // DIET VIDEOS</p>
+          <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">02B // DIET VIDEOS</p>
           <h3 className="font-display text-2xl sm:text-3xl md:text-5xl uppercase mt-2">PRACTICAL MEAL GUIDES.</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 sm:mt-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
             {DIET_VIDEOS.map((v) => (
-              <AutoPlayVideoCard key={v.id} src={`/videos/opt/${v.id}.mp4`} label={v.label} />
+              <AutoPlayVideoCard key={v.id} src={v.src} label={v.label} />
             ))}
           </div>
         </div>
@@ -625,15 +626,15 @@ export function App() {
       <section id="transformations" className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 md:px-10 py-12 sm:py-16 border-t border-[#FFE8D6]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <BlurReveal>
-            <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">02C // CLIENT TRANSFORMATIONS</p>
+            <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">02C // CLIENT TRANSFORMATIONS</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl uppercase mt-1.5">REAL PEOPLE. REAL RESULTS.</h2>
-            <p className="text-white/80 mt-1 text-xs sm:text-sm">
+            <p className="text-white/90 mt-1 text-xs sm:text-sm">
               1000+ clients helped with sustainable, psychology-based nutrition.
             </p>
           </BlurReveal>
 
           <div className="flex items-center gap-2.5 self-end sm:self-auto shrink-0">
-            <span className="font-mono text-xs text-white/75 mr-1">
+            <span className="font-mono text-xs font-semibold text-white mr-1">
               0{transformIdx + 1} / 0{TRANSFORMATION_SLIDES.length}
             </span>
             <button
@@ -642,7 +643,7 @@ export function App() {
               onClick={() =>
                 setTransformIdx((prev) => (prev - 1 + TRANSFORMATION_SLIDES.length) % TRANSFORMATION_SLIDES.length)
               }
-              className="w-11 h-11 flex items-center justify-center border border-[#FF971D]/40 text-white hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors cursor-pointer"
+              className="w-11 h-11 flex items-center justify-center border border-white/60 text-white hover:bg-white hover:text-[#FF971D] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -650,20 +651,20 @@ export function App() {
               type="button"
               aria-label="Next transformation"
               onClick={() => setTransformIdx((prev) => (prev + 1) % TRANSFORMATION_SLIDES.length)}
-              className="w-11 h-11 flex items-center justify-center border border-[#FF971D] bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors cursor-pointer"
+              className="w-11 h-11 flex items-center justify-center border border-white bg-[#FFFFFF] text-[#FF971D] hover:bg-[#FFE8D6] transition-colors cursor-pointer shadow-sm"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center border border-[#FFE8D6] bg-[#F9F6F7] p-4 sm:p-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center border-2 border-[#FFE8D6] bg-[#FFFFFF] text-[#1A1A1A] p-4 sm:p-6 shadow-xl">
           <div className="md:col-span-4 flex justify-center">
             <div className="w-full max-w-[230px] sm:max-w-[260px] max-h-[340px] sm:max-h-[400px] overflow-hidden">
               {activeSlide.type === 'video' ? (
                 <AutoPlayVideoCard src={`/transformations/opt/${activeSlide.id}.mp4`} label={activeSlide.tag} />
               ) : (
-                <div className="relative aspect-[4/5] bg-[#FFFFFF] border border-[#FFE8D6] overflow-hidden">
+                <div className="relative aspect-[4/5] bg-[#F9F6F7] border border-[#FFE8D6] overflow-hidden">
                   <img
                     src={`/transformations/${activeSlide.id}.webp`}
                     alt={activeSlide.title}
@@ -677,17 +678,17 @@ export function App() {
 
           <div className="md:col-span-8 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <span className="font-mono text-xs text-[#FFE8D6] uppercase tracking-widest">{activeSlide.tag}</span>
-              <h3 className="font-display text-2xl sm:text-3xl md:text-4xl uppercase leading-tight">{activeSlide.title}</h3>
-              <p className="font-mono text-xs text-white/80 uppercase tracking-wider">
-                FOCUS: <span className="text-white">{activeSlide.focus}</span>
+              <span className="font-mono text-xs sm:text-sm font-bold text-[#FF971D] uppercase tracking-widest">{activeSlide.tag}</span>
+              <h3 className="font-display text-2xl sm:text-3xl md:text-4xl uppercase leading-tight text-[#1A1A1A]">{activeSlide.title}</h3>
+              <p className="font-mono text-xs text-[#1A1A1A]/70 uppercase tracking-wider">
+                FOCUS: <span className="text-[#1A1A1A] font-semibold">{activeSlide.focus}</span>
               </p>
-              <p className="text-white/90 text-sm sm:text-base leading-relaxed">{activeSlide.summary}</p>
+              <p className="text-[#1A1A1A]/85 text-sm sm:text-base leading-relaxed">{activeSlide.summary}</p>
 
               <ul className="space-y-1.5 pt-1">
                 {activeSlide.highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-xs sm:text-sm text-white/90 font-mono">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FFE8D6] shrink-0" />
+                  <li key={item} className="flex items-center gap-2 text-xs sm:text-sm text-[#1A1A1A] font-mono">
+                    <CheckCircle2 className="w-4 h-4 text-[#FF971D] shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -700,7 +701,7 @@ export function App() {
                   href={activeSlide.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-xs px-4 py-2.5 border border-[#FF971D]/40 text-white hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-4 py-2.5 border border-[#FF971D] text-[#FF971D] hover:bg-[#FF971D] hover:text-white transition-colors"
                 >
                   VIEW ORIGINAL POST <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -708,7 +709,7 @@ export function App() {
                   href={SOCIAL_LINKS.googleForm}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-4 py-2.5 bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-bold px-4 py-2.5 bg-[#FF971D] text-white hover:bg-[#1A1A1A] transition-colors"
                 >
                   BOOK FREE CONSULTATION <ArrowRight className="w-3.5 h-3.5" />
                 </a>
@@ -723,7 +724,7 @@ export function App() {
                       aria-label={`Go to transformation ${idx + 1}`}
                       onClick={() => setTransformIdx(idx)}
                       className={`h-1.5 transition-all cursor-pointer ${
-                        idx === transformIdx ? 'w-7 bg-[#FF971D]' : 'w-2.5 bg-white/25 hover:bg-[#F9F6F7]0'
+                        idx === transformIdx ? 'w-7 bg-[#FF971D]' : 'w-2.5 bg-[#FFE8D6] hover:bg-[#FF971D]/60'
                       }`}
                     />
                   ))}
@@ -736,7 +737,7 @@ export function App() {
                     onClick={() =>
                       setTransformIdx((prev) => (prev - 1 + TRANSFORMATION_SLIDES.length) % TRANSFORMATION_SLIDES.length)
                     }
-                    className="w-11 h-11 flex items-center justify-center border border-[#FF971D]/40 text-white hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center border border-[#1A1A1A]/20 text-[#1A1A1A] hover:border-[#FF971D] hover:text-[#FF971D] transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
@@ -744,7 +745,7 @@ export function App() {
                     type="button"
                     aria-label="Next transformation"
                     onClick={() => setTransformIdx((prev) => (prev + 1) % TRANSFORMATION_SLIDES.length)}
-                    className="w-11 h-11 flex items-center justify-center border border-[#FF971D] bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center border border-[#FF971D] bg-[#FF971D] text-white hover:bg-[#1A1A1A] hover:border-[#1A1A1A] transition-colors cursor-pointer"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -758,9 +759,9 @@ export function App() {
       {/* SECTION 3: Interactive Goal Explorer */}
       <section id="goals" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-[#FFE8D6]">
         <BlurReveal className="mb-8 sm:mb-12">
-          <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">02 // GOAL EXPLORER</p>
+          <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">02 // GOAL EXPLORER</p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">WHAT WOULD YOU LIKE TO WORK ON?</h2>
-          <p className="text-white/80 mt-2 text-sm">Pick a topic to explore. You can always change your mind.</p>
+          <p className="text-white/90 mt-2 text-sm">Pick a topic to explore. You can always change your mind.</p>
         </BlurReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -776,13 +777,13 @@ export function App() {
                   onClick={() => setSelectedGoal(s.id)}
                   className={`p-5 text-left border transition-all cursor-pointer ${
                     selected
-                      ? 'border-[#FF971D] bg-[#FF971D]/10 text-white'
-                      : 'border-[#FFE8D6] bg-[#FFE8D6]/50 text-white/85 hover:border-white/40'
+                      ? 'border-white bg-[#FFFFFF] text-[#1A1A1A] shadow-lg'
+                      : 'border-white/40 bg-[#FFE8D6]/20 text-white hover:bg-[#FFE8D6]/35'
                   }`}
                 >
-                  <span className="font-mono text-xs text-[#FFE8D6] block">{s.tag}</span>
+                  <span className={`font-mono text-xs font-bold block ${selected ? 'text-[#FF971D]' : 'text-[#FFE8D6]'}`}>{s.tag}</span>
                   <span className="font-display text-2xl block mt-1">{s.title}</span>
-                  <span className="text-xs text-white/80 block mt-1">{s.goalPrompt}</span>
+                  <span className={`text-xs block mt-1 ${selected ? 'text-[#1A1A1A]/75' : 'text-white/85'}`}>{s.goalPrompt}</span>
                 </button>
               )
             })}
@@ -790,19 +791,19 @@ export function App() {
 
           <div
             aria-live="polite"
-            className="lg:col-span-7 border border-[#FFE8D6] bg-[#F9F6F7]/40 backdrop-blur-md p-8 md:p-10 flex flex-col justify-between"
+            className="lg:col-span-7 border-2 border-[#FFE8D6] bg-[#FFFFFF] text-[#1A1A1A] shadow-xl p-8 md:p-10 flex flex-col justify-between"
           >
             <div className="space-y-4">
-              <span className="font-mono text-xs text-[#FFE8D6]">SELECTED FOCUS // {activeGoal.tag}</span>
-              <h3 className="font-display text-3xl md:text-5xl">{activeGoal.title}</h3>
-              <p className="text-white/85 text-base md:text-lg leading-relaxed">{activeGoal.summary}</p>
-              <p className="text-white/80 text-sm leading-relaxed">{activeGoal.details}</p>
+              <span className="font-mono text-xs sm:text-sm font-bold text-[#FF971D]">SELECTED FOCUS // {activeGoal.tag}</span>
+              <h3 className="font-display text-3xl md:text-5xl text-[#1A1A1A]">{activeGoal.title}</h3>
+              <p className="text-[#1A1A1A]/85 text-base md:text-lg leading-relaxed">{activeGoal.summary}</p>
+              <p className="text-[#1A1A1A]/75 text-sm leading-relaxed">{activeGoal.details}</p>
             </div>
             <div className="pt-8">
               <button
                 type="button"
                 onClick={() => jumpToEnquiry(activeGoal.id)}
-                className="inline-flex items-center gap-2 bg-[#FF971D] text-black font-mono text-xs font-semibold tracking-widest uppercase px-6 py-3.5 hover:bg-[#FFE8D6] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#FF971D] text-white font-mono text-xs font-bold tracking-widest uppercase px-6 py-3.5 hover:bg-[#1A1A1A] transition-colors cursor-pointer"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 ENQUIRE ABOUT {activeGoal.title}
@@ -815,7 +816,7 @@ export function App() {
       {/* SECTION 4: Services + 3-Step Process */}
       <section id="services" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-[#FFE8D6]">
         <BlurReveal className="mb-8 sm:mb-12">
-          <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">03 // SERVICES &amp; PROCESS</p>
+          <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">03 // SERVICES &amp; PROCESS</p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">FIND AN APPROACH THAT FEELS RIGHT FOR YOU.</h2>
         </BlurReveal>
 
@@ -823,17 +824,17 @@ export function App() {
           {SERVICES.map((s) => (
             <div
               key={s.id}
-              className="border border-[#FFE8D6] bg-black/35 p-7 flex flex-col justify-between hover:border-[#FF971D] transition-colors"
+              className="border-2 border-[#FFE8D6] bg-[#FFFFFF] text-[#1A1A1A] p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-all"
             >
               <div className="space-y-3">
-                <p className="font-mono text-xs text-[#FFE8D6]">{s.tag}</p>
-                <h3 className="font-display text-3xl">{s.title}</h3>
-                <p className="text-sm text-white/85 leading-relaxed">{s.summary}</p>
+                <p className="font-mono text-xs font-bold text-[#FF971D]">{s.tag}</p>
+                <h3 className="font-display text-3xl text-[#1A1A1A]">{s.title}</h3>
+                <p className="text-sm text-[#1A1A1A]/80 leading-relaxed">{s.summary}</p>
               </div>
               <button
                 type="button"
                 onClick={() => jumpToEnquiry(s.id)}
-                className="mt-6 inline-flex items-center gap-2 font-mono text-xs text-[#FFE8D6] hover:underline cursor-pointer"
+                className="mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold text-[#FF971D] hover:underline cursor-pointer"
               >
                 ENQUIRE ON WHATSAPP <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -856,7 +857,7 @@ export function App() {
       <section id="insights" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-14 sm:py-20 md:py-24 border-t border-[#FFE8D6]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
           <BlurReveal>
-            <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">04 // INSIGHTS JOURNAL</p>
+            <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">04 // INSIGHTS JOURNAL</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase mt-2">A LITTLE FOOD FOR THOUGHT.</h2>
           </BlurReveal>
 
@@ -870,8 +871,8 @@ export function App() {
                 onClick={() => setInsightFilter(cat)}
                 className={`font-mono text-xs px-4 py-2 border transition-colors cursor-pointer ${
                   insightFilter === cat
-                    ? 'bg-[#FF971D] text-black border-[#FF971D] font-semibold'
-                    : 'border-[#FFE8D6] text-white/85 hover:border-white/50'
+                    ? 'bg-[#FFFFFF] text-[#FF971D] border-white font-bold shadow-sm'
+                    : 'border-white/50 text-white hover:bg-white/10'
                 }`}
               >
                 {cat}
@@ -884,20 +885,20 @@ export function App() {
           {filteredInsights.map((article) => (
             <article
               key={article.id}
-              className="border border-[#FFE8D6] bg-black/35 p-7 flex flex-col justify-between hover:border-[#FF971D]/60 transition-colors"
+              className="border-2 border-[#FFE8D6] bg-[#FFFFFF] text-[#1A1A1A] p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-all"
             >
               <div>
-                <div className="flex items-center justify-between font-mono text-xs text-[#FFE8D6]">
+                <div className="flex items-center justify-between font-mono text-xs font-bold text-[#FF971D]">
                   <span>{article.category}</span>
-                  <span className="text-white/70">{article.readTime}</span>
+                  <span className="text-[#1A1A1A]/60">{article.readTime}</span>
                 </div>
-                <h3 className="font-display text-2xl md:text-3xl mt-3">{article.title}</h3>
-                <p className="text-sm text-white/85 mt-2 leading-relaxed">{article.excerpt}</p>
+                <h3 className="font-display text-2xl md:text-3xl mt-3 text-[#1A1A1A]">{article.title}</h3>
+                <p className="text-sm text-[#1A1A1A]/80 mt-2 leading-relaxed">{article.excerpt}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveArticle(article)}
-                className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-[#FFE8D6] hover:underline cursor-pointer"
+                className="mt-5 inline-flex items-center gap-2 font-mono text-xs font-bold text-[#FF971D] hover:underline cursor-pointer"
               >
                 READ ARTICLE <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -911,12 +912,12 @@ export function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
             <BlurReveal>
-              <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">06 // CONSULTATION ENQUIRY</p>
+              <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">06 // CONSULTATION ENQUIRY</p>
               <h2 className="font-display text-3xl sm:text-4xl md:text-6xl uppercase leading-[0.95] mt-2">
                 LET&apos;S START WITH A CONVERSATION.
               </h2>
             </BlurReveal>
-            <p className="text-white/85 leading-relaxed">
+            <p className="text-white/90 leading-relaxed">
               Tell us how to reach you and what you are interested in. Every enquiry opens directly on WhatsApp (+91
               79865 07960), or you can fill out the free online consultation form directly.
             </p>
@@ -925,20 +926,20 @@ export function App() {
                 href={SOCIAL_LINKS.googleForm}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs px-5 py-3 border border-white text-white hover:bg-white hover:text-[#FFE8D6] transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs font-bold px-5 py-3 border border-white text-white hover:bg-white hover:text-[#FF971D] transition-colors"
               >
                 BOOK FREE ONLINE CONSULTATION (FORM) <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-[#F9F6F7]/60 backdrop-blur-md border border-[#FFE8D6] p-7 md:p-10">
+          <div className="lg:col-span-7 bg-[#FFFFFF] text-[#1A1A1A] border-2 border-[#FFE8D6] shadow-xl p-7 md:p-10">
             {submittedUrl ? (
-              <div className="p-6 border border-[#FF971D]/40 bg-[#FFE8D6]/50 flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#FFE8D6] shrink-0 mt-0.5" />
+              <div className="p-6 border border-[#FF971D]/40 bg-[#FFE8D6]/40 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#FF971D] shrink-0 mt-0.5" />
                 <div className="space-y-2">
-                  <p className="font-mono text-sm text-[#FFE8D6]">REDIRECTING TO WHATSAPP (+91 79865 07960)</p>
-                  <p className="text-sm text-white/90">
+                  <p className="font-mono text-sm font-bold text-[#FF971D]">REDIRECTING TO WHATSAPP (+91 79865 07960)</p>
+                  <p className="text-sm text-[#1A1A1A]/85">
                     Thanks for reaching out. Your enquiry has been prepared for WhatsApp. This is not a confirmed
                     appointment.
                   </p>
@@ -947,7 +948,7 @@ export function App() {
                       href={submittedUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs text-[#FFE8D6] underline"
+                      className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#FF971D] underline"
                     >
                       <WhatsAppIcon className="w-4 h-4" /> OPEN WHATSAPP
                     </a>
@@ -959,7 +960,7 @@ export function App() {
                         setContact('')
                         setConsent(false)
                       }}
-                      className="font-mono text-xs text-white/80 underline cursor-pointer"
+                      className="font-mono text-xs text-[#1A1A1A]/75 underline cursor-pointer"
                     >
                       SEND ANOTHER ENQUIRY
                     </button>
@@ -969,13 +970,13 @@ export function App() {
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 {formError && (
-                  <div role="alert" className="p-3 border border-red-400/50 bg-red-950/40 font-mono text-xs text-red-200">
+                  <div role="alert" className="p-3 border border-red-400 bg-red-50 font-mono text-xs text-red-700">
                     {formError}
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="contact-name" className="block font-mono text-xs text-white/75 mb-2">
+                  <label htmlFor="contact-name" className="block font-mono text-xs font-semibold text-[#1A1A1A]/75 mb-2">
                     YOUR NAME
                   </label>
                   <input
@@ -984,12 +985,12 @@ export function App() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full bg-transparent border-b border-white/40 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[#FF971D] transition-colors"
+                    className="w-full bg-transparent border-b border-[#1A1A1A]/25 py-2.5 text-[#1A1A1A] placeholder:text-[#1A1A1A]/40 focus:outline-none focus:border-[#FF971D] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-method" className="block font-mono text-xs text-white/75 mb-2">
+                  <label htmlFor="contact-method" className="block font-mono text-xs font-semibold text-[#1A1A1A]/75 mb-2">
                     EMAIL ADDRESS OR PHONE NUMBER
                   </label>
                   <input
@@ -998,36 +999,36 @@ export function App() {
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                     placeholder="you@example.com or +91 98765 43210"
-                    className="w-full bg-transparent border-b border-white/40 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[#FF971D] transition-colors"
+                    className="w-full bg-transparent border-b border-[#1A1A1A]/25 py-2.5 text-[#1A1A1A] placeholder:text-[#1A1A1A]/40 focus:outline-none focus:border-[#FF971D] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-interest" className="block font-mono text-xs text-white/75 mb-2">
+                  <label htmlFor="contact-interest" className="block font-mono text-xs font-semibold text-[#1A1A1A]/75 mb-2">
                     WHAT ARE YOU INTERESTED IN?
                   </label>
                   <select
                     id="contact-interest"
                     value={interest}
                     onChange={(e) => setInterest(e.target.value)}
-                    className="w-full bg-transparent border-b border-white/40 py-2.5 text-white focus:outline-none focus:border-[#FF971D] transition-colors"
+                    className="w-full bg-transparent border-b border-[#1A1A1A]/25 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#FF971D] transition-colors"
                   >
-                    <option value="everyday-nutrition" className="bg-[#F9F6F7] text-white">
+                    <option value="everyday-nutrition" className="bg-white text-[#1A1A1A]">
                       Everyday nutrition
                     </option>
-                    <option value="weight-management" className="bg-[#F9F6F7] text-white">
+                    <option value="weight-management" className="bg-white text-[#1A1A1A]">
                       Weight management
                     </option>
-                    <option value="fitness-nutrition" className="bg-[#F9F6F7] text-white">
+                    <option value="fitness-nutrition" className="bg-white text-[#1A1A1A]">
                       Fitness nutrition
                     </option>
-                    <option value="not-sure" className="bg-[#F9F6F7] text-white">
+                    <option value="not-sure" className="bg-white text-[#1A1A1A]">
                       Not sure yet
                     </option>
                   </select>
                 </div>
 
-                <label className="flex items-start gap-3 text-xs text-white/85 cursor-pointer">
+                <label className="flex items-start gap-3 text-xs text-[#1A1A1A]/80 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consent}
@@ -1039,7 +1040,7 @@ export function App() {
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#FF971D] text-black font-mono font-semibold text-sm tracking-widest uppercase py-3.5 hover:bg-[#FFE8D6] transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#FF971D] text-white font-mono font-bold text-sm tracking-widest uppercase py-3.5 hover:bg-[#1A1A1A] transition-colors cursor-pointer"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   SEND ENQUIRY ON WHATSAPP
@@ -1054,16 +1055,16 @@ export function App() {
       <section id="location" className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-16 border-t border-[#FFE8D6]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <BlurReveal>
-            <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">LOCATION</p>
+            <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">LOCATION</p>
             <h2 className="font-display text-3xl md:text-5xl uppercase mt-2">FIND US ON THE MAP.</h2>
-            <p className="text-white/80 mt-1 text-sm">Team Dietitian Ranbir Virk · Chandigarh, India</p>
+            <p className="text-white/90 mt-1 text-sm">Team Dietitian Ranbir Virk · Chandigarh, India</p>
           </BlurReveal>
 
           <a
             href={SOCIAL_LINKS.maps}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-5 py-3 bg-[#FF971D] text-black hover:bg-[#FFE8D6] transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-2 font-mono text-xs font-bold px-5 py-3 bg-[#FFFFFF] text-[#FF971D] hover:bg-[#FFE8D6] transition-colors self-start md:self-auto shadow-sm"
           >
             <MapPin className="w-4 h-4" />
             OPEN IN GOOGLE MAPS
@@ -1085,7 +1086,7 @@ export function App() {
       {/* LAST SECTION: FAQ */}
       <section id="faq" className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 md:px-12 py-20 border-t border-[#FFE8D6]">
         <BlurReveal>
-          <p className="font-mono text-xs tracking-widest text-[#FFE8D6] uppercase">FAQ</p>
+          <p className="font-mono text-sm sm:text-base font-bold tracking-widest text-[#FFE8D6] uppercase">FAQ</p>
           <h2 className="font-display text-4xl md:text-5xl uppercase mt-2 mb-10">FREQUENTLY ASKED QUESTIONS</h2>
         </BlurReveal>
 
@@ -1224,10 +1225,10 @@ export function App() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-article-title"
-            className="bg-[#F9F6F7] border border-[#FFE8D6] max-w-xl w-full p-7 md:p-9 space-y-4"
+            className="bg-[#FFFFFF] text-[#1A1A1A] border-2 border-[#FF971D] max-w-xl w-full p-7 md:p-9 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between font-mono text-xs text-[#FFE8D6]">
+            <div className="flex items-center justify-between font-mono text-xs font-bold text-[#FF971D]">
               <span>
                 {activeArticle.category} · {activeArticle.readTime}
               </span>
@@ -1235,15 +1236,15 @@ export function App() {
                 type="button"
                 onClick={() => setActiveArticle(null)}
                 aria-label="Close article"
-                className="p-1 text-white/85 hover:text-[#FFE8D6] cursor-pointer"
+                className="p-1 text-[#1A1A1A]/70 hover:text-[#FF971D] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <h3 id="modal-article-title" className="font-display text-3xl">
+            <h3 id="modal-article-title" className="font-display text-3xl text-[#1A1A1A]">
               {activeArticle.title}
             </h3>
-            <p className="text-white/85 leading-relaxed text-sm md:text-base">{activeArticle.body}</p>
+            <p className="text-[#1A1A1A]/85 leading-relaxed text-sm md:text-base">{activeArticle.body}</p>
           </div>
         </div>
       )}

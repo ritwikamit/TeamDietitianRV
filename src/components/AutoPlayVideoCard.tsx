@@ -89,13 +89,13 @@ export function AutoPlayVideoCard({ src, label }: AutoPlayVideoCardProps) {
         aria-label={label}
         className="w-full h-full object-cover"
       />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-between">
-        <span className="font-mono text-[11px] text-[#1A1A1A]/85 uppercase tracking-wider">{label}</span>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between">
+        <span className="font-mono text-xs font-semibold text-white uppercase tracking-wider">{label}</span>
         <button
           type="button"
           onClick={toggleMute}
           aria-label={muted ? `Unmute ${label}` : `Mute ${label}`}
-          className="pointer-events-auto p-1.5 bg-black/60 border border-[#FFE8D6] text-[#1A1A1A] hover:border-[#FF971D] hover:text-[#FF971D] transition-colors cursor-pointer"
+          className="pointer-events-auto p-1.5 bg-black/70 border border-white/40 text-white hover:border-[#FF971D] hover:text-[#FF971D] transition-colors cursor-pointer"
         >
           {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
         </button>
