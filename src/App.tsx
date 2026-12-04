@@ -103,11 +103,26 @@ const INSIGHTS = [
 ]
 
 const FAQS = [
-  { q: 'How do I get started?', a: 'Send an enquiry through the WhatsApp form below. The team can explain the available options and next steps.' },
-  { q: 'Do I need to choose a service first?', a: 'No. You can select "Not sure yet" when you enquire.' },
-  { q: 'Are online consultations available?', a: 'Please get in touch on WhatsApp (+91 79865 07960) to confirm current consultation options.' },
-  { q: 'How much does a consultation cost?', a: 'Contact the team via WhatsApp for current consultation options and pricing.' },
-  { q: 'Is this website a substitute for medical advice?', a: 'No. Website information is general education and is not a diagnosis or a replacement for care from your healthcare professional.' },
+  {
+    q: 'Do I have to give up roti, rice, or chai to lose weight?',
+    a: 'No. Your plan is built around everyday home-cooked Indian meals—dal, roti, rice, sabzi, paneer, curd, and your regular chai—so you never have to cook separate fancy meals or starve.',
+  },
+  {
+    q: 'How do online consultations and WhatsApp follow-ups work?',
+    a: 'All consultations are available online. After your session, you get practical WhatsApp support (+91 79865 07960) for meal doubts, eating-out swaps, and travel adjustments.',
+  },
+  {
+    q: 'Do you recommend fat burners, shakes, or expensive supplements?',
+    a: 'Never. We focus on sustainable, psychology-based fat loss using real kitchen food and realistic daily habits—not temporary powders, pills, or crash diets.',
+  },
+  {
+    q: 'Can you help with PCOD/PCOS, thyroid, or desk-job weight gain?',
+    a: 'Yes. Meal structure, portions, and craving habits are tailored around your work schedule, sleep, and lifestyle goals. (For medical diagnosis or medication, please continue care with your doctor.)',
+  },
+  {
+    q: 'How do I book an appointment and check consultation plans?',
+    a: 'Click "Book Appointment" in the top bar or message us directly on WhatsApp (+91 79865 07960) to view current consultation options and pick a convenient time slot.',
+  },
 ]
 
 const SOCIAL_LINKS = {
@@ -445,7 +460,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setAppointmentOpen(true)}
-              className="inline-flex items-center gap-1 sm:gap-2 font-mono text-[10px] sm:text-xs tracking-wider sm:tracking-widest uppercase px-2.5 sm:px-4 py-1.5 sm:py-2.5 border border-white text-white hover:bg-white hover:text-[#FFE8D6] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-2 font-mono text-[10px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase px-2.5 sm:px-4 py-1.5 sm:py-2.5 border-2 border-white text-white hover:bg-white hover:text-[#FF971D] transition-colors cursor-pointer whitespace-nowrap"
             >
               <WhatsAppIcon className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
               BOOK APPOINTMENT
@@ -470,7 +485,7 @@ export function App() {
             <span className="block text-stroke-white text-[22px] sm:text-[36px] md:text-[52px] lg:text-[70px]">
               BETTER EATING. HEALTHIER
             </span>
-            <span className="block font-normal bg-gradient-to-b from-[#FFE8D6] via-[#FF7A00] to-[#D9480F] bg-clip-text text-transparent [-webkit-text-stroke:1.5px_#FFFFFF] drop-shadow-[0_6px_20px_rgba(0,0,0,0.22)] text-[56px] sm:text-[96px] md:text-[135px] lg:text-[180px]">
+            <span className="block text-[#FFFFFF] [text-shadow:0_4px_24px_rgba(0,0,0,0.22)] text-[56px] sm:text-[96px] md:text-[135px] lg:text-[180px]">
               <ScrambleText text={ROTATING_WORDS[wordIndex]} />
             </span>
           </h1>
@@ -1118,13 +1133,13 @@ export function App() {
             <BrandLogo size="footer" />
           </a>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono text-xs text-white/85">
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-white">
             <a
               href={SOCIAL_LINKS.facebook}
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
-              className="p-2 border border-[#FFE8D6] hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors"
+              className="p-2.5 border border-[#FFE8D6] text-white hover:bg-white hover:text-[#FF971D] transition-colors"
             >
               <FacebookIcon className="w-5 h-5" />
             </a>
@@ -1133,7 +1148,7 @@ export function App() {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
-              className="p-2 border border-[#FFE8D6] hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors"
+              className="p-2.5 border border-[#FFE8D6] text-white hover:bg-white hover:text-[#FF971D] transition-colors"
             >
               <InstagramIcon className="w-5 h-5" />
             </a>
@@ -1142,7 +1157,7 @@ export function App() {
               target="_blank"
               rel="noreferrer"
               aria-label="Threads"
-              className="p-2 border border-[#FFE8D6] hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors"
+              className="p-2.5 border border-[#FFE8D6] text-white hover:bg-white hover:text-[#FF971D] transition-colors"
             >
               <ThreadsIcon className="w-5 h-5" />
             </a>
@@ -1151,7 +1166,7 @@ export function App() {
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"
-              className="p-2 border border-[#FF971D]/50 text-[#FFE8D6] hover:bg-[#FF971D] hover:text-black transition-colors"
+              className="p-2.5 border border-[#FFE8D6] text-white hover:bg-white hover:text-[#FF971D] transition-colors"
             >
               <WhatsAppIcon className="w-5 h-5" />
             </a>
@@ -1160,16 +1175,31 @@ export function App() {
               target="_blank"
               rel="noreferrer"
               aria-label="Location on Google Maps"
-              className="inline-flex items-center gap-1.5 p-2 px-3 border border-[#FFE8D6] text-white/85 hover:border-[#FF971D] hover:text-[#FFE8D6] transition-colors"
+              className="inline-flex items-center gap-1.5 p-2.5 px-3 border border-[#FFE8D6] text-white hover:bg-white hover:text-[#FF971D] transition-colors"
             >
-              <MapPin className="w-5 h-5 text-[#FFE8D6]" />
+              <MapPin className="w-5 h-5" />
               <span>CHANDIGARH, INDIA</span>
             </a>
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 md:px-12 mt-10 pt-6 border-t border-[#FFE8D6] flex flex-col items-center text-center gap-3">
-          <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] text-white/75">
+        <div className="max-w-6xl mx-auto px-6 md:px-12 mt-10 pt-6 border-t border-[#FFE8D6] flex flex-col items-center text-center gap-4">
+          <nav aria-label="Footer quick navigation" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs font-bold uppercase tracking-wider text-white">
+            <button type="button" onClick={() => setAboutOpen(true)} className="hover:text-[#FFE8D6] cursor-pointer">
+              About
+            </button>
+            <a href="#transformations" className="hover:text-[#FFE8D6]">
+              Transformations
+            </a>
+            <a href="#services" className="hover:text-[#FFE8D6]">
+              Services
+            </a>
+            <a href="#faq" className="hover:text-[#FFE8D6]">
+              FAQ
+            </a>
+            <button type="button" onClick={() => setAppointmentOpen(true)} className="hover:text-[#FFE8D6] cursor-pointer">
+              Book Appointment
+            </button>
             <a
               href="/review"
               onClick={(e) => {
@@ -1180,13 +1210,16 @@ export function App() {
             >
               Leave a Review
             </a>
-            <button type="button" onClick={() => setLegalDoc('privacy')} className="hover:text-[#FFE8D6] cursor-pointer">
+          </nav>
+
+          <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px] text-white/80">
+            <button type="button" onClick={() => setLegalDoc('privacy')} className="hover:text-white cursor-pointer">
               Privacy Policy
             </button>
-            <button type="button" onClick={() => setLegalDoc('cookies')} className="hover:text-[#FFE8D6] cursor-pointer">
+            <button type="button" onClick={() => setLegalDoc('cookies')} className="hover:text-white cursor-pointer">
               Cookies Policy
             </button>
-            <button type="button" onClick={() => setLegalDoc('terms')} className="hover:text-[#FFE8D6] cursor-pointer">
+            <button type="button" onClick={() => setLegalDoc('terms')} className="hover:text-white cursor-pointer">
               Terms &amp; Conditions
             </button>
           </div>

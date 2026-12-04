@@ -47,7 +47,7 @@ export function ScrollToTop() {
           strokeDashoffset={dashOffset}
         />
       </svg>
-      <ArrowUp className="w-4 h-4 text-[#CCFF00] relative z-10" />
+      <ArrowUp className="w-4 h-4 text-[#FF971D] relative z-10" />
     </button>
   )
 }
