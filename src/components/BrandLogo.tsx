@@ -11,7 +11,7 @@ export function BrandLogo({ size = 'header' }: BrandLogoProps) {
   return (
     <span className="group inline-flex items-center">
       <img
-        src="/images/orange-logo.png"
+        src="/images/logo-white.webp"
         alt="Dietitian Ranbir Virk — Transform With Nutrition"
         className={`${heightClass} w-auto object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]`}
       />

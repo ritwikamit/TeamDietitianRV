@@ -10,7 +10,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 const PARTICLE_COUNT = 15000
 const LINE_COUNT = 530
 const BASE_COLOR = new THREE.Color(0xffe8d6)
-const ACCENT_COLOR = new THREE.Color(0xff971d)
+const ACCENT_COLOR = new THREE.Color(0xffffff)
 
 export function ParticleBackground() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -29,7 +29,7 @@ export function ParticleBackground() {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
     renderer.setSize(width, height)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.setClearColor(0xffffff, 1)
+    renderer.setClearColor(0xff971d, 1)
     container.appendChild(renderer.domElement)
 
     const composer = new EffectComposer(renderer)
@@ -73,9 +73,9 @@ export function ParticleBackground() {
 
     // 530 energy lines moving forward in Z-space
     const lineMaterial = new LineMaterial({
-      color: 0xff971d,
+      color: 0xffffff,
       linewidth: 0.005,
-      opacity: 0.14,
+      opacity: 0.16,
       transparent: true,
       dashed: true,
       dashSize: 2,
